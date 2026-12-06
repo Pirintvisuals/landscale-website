@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-import { Star, MessageCircle, Search, LayoutDashboard, Phone } from "lucide-react";
+import { Star, MessageCircle, Search, LayoutDashboard } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/i18n";
@@ -45,7 +45,7 @@ const content = {
         desc: "For general contractors and estimators pricing houses and apartment buildings. It reads the architectural, structural and MEP drawings, measures rooms, walls, openings, slabs and rebar schedules, and compares every line with the designer's bill of quantities, so missing or miscounted items show up before you price.",
         features: ["Architectural, structural & MEP drawings", "Rooms, walls, openings, slabs, rebar", "Line-by-line check against the BoQ", "Sheet, calculation and confidence for every number", "Marked on the drawing with a red frame", "Excel in the usual cost-estimate layout"],
         stats: [{ label: "Every number", val: "Sourced" }, { label: "Shown on", val: "The drawing" }, { label: "Output", val: "Excel" }],
-        href: "/services/tender-review", cta: "See How It Works",
+        href: "/services/plan-reader", cta: "See How It Works",
       },
       {
         num: "04", tag: "New · AI Receptionist", tagPulse: true,
@@ -164,7 +164,7 @@ const content = {
         desc: "Generálkivitelezőknek és költségvetés-készítőknek, akik családi házat vagy társasházat áraznak. Beolvassa az építészeti, statikai és gépészeti terveket, kiméri a helyiségeket, falakat, nyílászárókat, födémeket és a vaslistákat, majd soronként összeveti a tervező költségvetésével, így a kimaradt vagy elszámolt tételek még árazás előtt előkerülnek.",
         features: ["Építészeti, statikai és gépészeti tervek", "Helyiségek, falak, nyílászárók, födémek, vasalás", "Soronkénti összevetés a költségvetéssel", "Minden szám mellett a tervlap, a számítás és a biztonság", "A rajzon piros kerettel megjelölve", "Excel a megszokott költségvetési formában"],
         stats: [{ label: "Minden szám", val: "Forrással" }, { label: "Megjelölve", val: "A rajzon" }, { label: "Eredmény", val: "Excel" }],
-        href: "/services/tender-review", cta: "Nézd meg, hogyan működik",
+        href: "/services/plan-reader", cta: "Nézd meg, hogyan működik",
       },
       {
         num: "04", tag: "Új · AI recepciós", tagPulse: true,
@@ -439,62 +439,6 @@ export default function ServicesPage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
-      {/* ── PRICING ── */}
-      <section className="py-16 md:py-28 bg-[#0A0A0A] relative overflow-hidden">
-        <div className="absolute rounded-full orb-2 pointer-events-none" style={{ width: 700, height: 700, top: "50%", right: "-15%", transform: "translateY(-50%)", background: "radial-gradient(circle, rgba(212,175,55,0.11) 0%, transparent 60%)", filter: "blur(90px)" }} />
-
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 relative z-10">
-          <Reveal className="mb-10 md:mb-14 max-w-2xl">
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-6"><span className="w-8 h-px bg-gold" />{c.pricingEyebrow}</span>
-            <h2 className="font-grotesk font-bold text-[clamp(32px,4vw,60px)] text-cream leading-[0.92] tracking-[-0.03em] mb-5">
-              {c.pricingTitleA}<br /><span className="text-gradient-gold">{c.pricingTitleB}</span>
-            </h2>
-            <p className="font-inter text-text-muted text-base leading-relaxed">{c.pricingDesc}</p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {c.plans.map((plan, i) => (
-              <Reveal key={plan.name} delay={i * 0.07} className="h-full">
-                <div className="relative bg-[#111111] border border-gold/15 hover:border-gold/40 rounded-3xl p-7 md:p-8 h-full flex flex-col overflow-hidden transition-colors duration-300">
-                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/35 to-transparent" />
-                  <h3 className="font-grotesk font-bold text-xl text-cream mb-1">{plan.name}</h3>
-                  <p className="font-inter text-sm text-text-muted mb-6">{plan.desc}</p>
-                  <div className="font-grotesk font-bold text-[clamp(28px,3vw,40px)] text-gradient-gold leading-none tracking-[-0.03em]">{plan.price}</div>
-                  <div className="font-inter text-xs text-text-muted mt-2 min-h-[1rem]">{plan.priceNote}</div>
-                  <div className="font-grotesk font-semibold text-sm text-cream mt-3 mb-6">{plan.monthly}</div>
-                  <ul className="space-y-2.5 border-t border-white/[0.06] pt-6">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2.5 font-inter text-sm text-text-muted">
-                        <span className="w-1 h-1 rounded-full bg-gold/60 flex-shrink-0 mt-2" />{f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          {c.foundingOffer && (
-            <Reveal className="mt-5">
-              <div className="bg-gold/[0.06] border border-gold/30 rounded-2xl px-6 py-4 font-inter text-sm text-cream">{c.foundingOffer}</div>
-            </Reveal>
-          )}
-
-          <Reveal className="mt-8">
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 bg-gold text-deep-black font-grotesk font-bold text-sm px-8 py-4 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:-translate-y-0.5">
-                {c.pricingCta}
-              </a>
-              <a href={phone.href}
-                className="flex items-center justify-center gap-3 border border-white/[0.1] hover:border-gold/40 text-cream hover:text-gold font-grotesk font-medium text-sm px-8 py-4 transition-all duration-300">
-                <Phone size={16} className="text-gold" aria-hidden="true" />
-                {c.callNote} {phone.display}
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
       {/* ── CTA ── */}
       <section className="relative py-20 md:py-44 bg-[#060606] overflow-hidden text-center">

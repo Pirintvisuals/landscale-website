@@ -82,6 +82,11 @@ const content = {
 
 type CallDict = (typeof content)[Locale]["call"];
 
+/** Scripted call demo, reused in the homepage hero (?for=recepcios). */
+export function ReceptionistCallVisual({ lang }: { lang: Locale }) {
+  return <CallVisual c={content[lang].call} />;
+}
+
 /** Scripted call: lines appear one by one, then the CRM update. Loops. */
 function CallVisual({ c }: { c: CallDict }) {
   const [step, setStep] = useState(0);
@@ -101,8 +106,8 @@ function CallVisual({ c }: { c: CallDict }) {
           <p className="font-grotesk font-bold text-[12px] text-[#F5F1E8]/90">{c.title}</p>
         </div>
         <div className="flex items-center gap-1.5">
-          <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="font-inter text-[10px] text-emerald-400">{c.live}</span>
+          <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="w-1.5 h-1.5 rounded-full bg-gold" />
+          <span className="font-inter text-[10px] text-gold">{c.live}</span>
         </div>
       </div>
       <div className="flex-1 flex flex-col gap-2.5 justify-end">
@@ -121,10 +126,10 @@ function CallVisual({ c }: { c: CallDict }) {
           {step === total - 1 && (
             <motion.div key="crm" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
               className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5"
-              style={{ background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.35)" }}>
-              <Database size={14} className="text-emerald-400 flex-shrink-0" />
+              style={{ background: "rgba(212,175,55,0.08)", border: "1px solid rgba(212,175,55,0.35)" }}>
+              <Database size={14} className="text-gold flex-shrink-0" />
               <div className="flex-1">
-                <p className="font-grotesk font-bold text-[11px] text-emerald-400 flex items-center gap-1">{c.crm} <Check size={11} strokeWidth={3} /></p>
+                <p className="font-grotesk font-bold text-[11px] text-gold flex items-center gap-1">{c.crm} <Check size={11} strokeWidth={3} /></p>
                 <p className="font-inter text-[10px] text-[#F5F1E8]/55">{c.crmNote}</p>
               </div>
             </motion.div>

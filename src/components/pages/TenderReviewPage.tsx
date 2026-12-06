@@ -6,7 +6,8 @@ import { Reveal } from "@/components/Reveal";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/i18n";
 import { ARTICLES } from "@/content/tudastar";
-import { ContractorDemos } from "@/components/ui/contractor-demos";
+import { TenderVisual } from "@/components/ui/tender-visual";
+import { PlanReaderVisual } from "@/components/ui/plan-reader-visual";
 
 const SPRING = [0.16, 1, 0.3, 1] as const;
 
@@ -24,7 +25,7 @@ const content: Record<Locale, {
   faqTitle: string; faq: { q: string; a: string }[];
 }> = {
   en: {
-    eyebrow: "Tender & plan review for contractors",
+    eyebrow: "Tender Prep · tender review for contractors",
     h1a: "TENDER REVIEW, ",
     h1b: "BEFORE YOU PRICE.",
     sub: "Two tools that check drawings, bills of quantities and tender packages before you price, and show you every difference, gap and open question, each one traced back to its source.",
@@ -105,7 +106,7 @@ const content: Record<Locale, {
     ],
   },
   hu: {
-    eyebrow: "Kiírás- és tervellenőrzés kivitelezőknek",
+    eyebrow: "Ajánlat-előkészítő · kiírás-ellenőrzés kivitelezőknek",
     h1a: "KIÍRÁS-ELLENŐRZÉS, ",
     h1b: "MIELŐTT BEÁRAZOD.",
     sub: "Két eszköz, amely árazás előtt átnézi a tervrajzokat, a költségvetést és az ajánlatkérést, és megmutat minden eltérést, hiányt és tisztázandó kérdést, mindegyiket a forrásával együtt.",
@@ -187,8 +188,50 @@ const content: Record<Locale, {
   },
 };
 
-export default function TenderReviewPage({ lang }: { lang: Locale }) {
-  const c = content[lang];
+/**
+ * Tervolvasó gets its own page (/hu/tervolvaso) for the "quantities from plans" searches.
+ * Same layout, its own hero, definition, FAQ and demo; the tools section shows it first.
+ */
+const planContent: Record<Locale, Pick<typeof content["hu"], "eyebrow" | "h1a" | "h1b" | "sub" | "defTitle" | "def" | "faq" | "ctaNote">> = {
+  hu: {
+    eyebrow: "Tervolvasó · mennyiségek a tervből",
+    h1a: "MENNYISÉGEK A TERVBŐL, ",
+    h1b: "FORRÁSSAL.",
+    sub: "Beolvassa az építészeti, statikai és gépészeti terveket, kiméri a mennyiségeket, és soronként összeveti a tervezői költségvetéssel. Minden szám mellett a tervlap és a számítás.",
+    ctaNote: "A demó mintaadatokkal fut. A saját tervcsomagodon ingyen kipróbálhatod: egy rövid hívásban vagy egy elküldött részleten, teljes titoktartással.",
+    defTitle: "Mi az a Tervolvasó?",
+    def: "Fix áras ajánlatnál a tervezői költségvetés mennyiségei az alapod, de ezek sem tévedhetetlenek. Ha valami kimaradt vagy kevesebb, mint a terven, a különbözetet te fizeted. A Tervolvasó kiméri a mennyiségeket a tervből (helyiségek, falak, nyílászárók, födémek, vaslisták, gépészeti tételek), és soronként összeveti a költségvetéssel: mi egyezik, mi tér el, mi hiányzik. Minden szám mellé odaírja a tervlapot és a számítást, a rajzon meg is jelöli, az eredményt pedig Excelben adja ki. A döntés a költségvetés-készítőé marad.",
+    faq: [
+      { q: "Milyen terveket olvas be?", a: "Építészeti, statikai és gépészeti tervlapokat PDF-ben, a műszaki leírást és a tervezői költségvetést. A rossz minőségű, beszkennelt PDF-eknél gyengébb az eredmény." },
+      { q: "Honnan tudom, hogy jó a szám?", a: "Minden mennyiség mellett ott a tervlap és a számítás, a rajzon pedig piros kerettel megjelölve. Ahol becsülni kell, leírja a képletet és a feltételezést." },
+      { q: "Mit talált eddig?", a: "Egy valódi családi ház tervezői költségvetéséből kiszúrta, hogy teljesen kimaradt az egyik helyiség padlószigetelése." },
+      { q: "Helyettesíti a költségvetés-készítőt?", a: "Nem. Egy ellenőrzött első változatot ad, a kolléga az eltéréseket és a bizonytalan tételeket nézi át." },
+      { q: "Milyen formában kapom meg?", a: "Excelben, a megszokott költségvetési formában, eltérésekkel és forrásokkal." },
+      { q: "Mennyibe kerül?", a: "A próba ingyenes. Az ár a munkáid méretétől és számától függ, ezért egy rövid hívás után mondom meg." },
+    ],
+  },
+  en: {
+    eyebrow: "Plan Reader · quantities from drawings",
+    h1a: "QUANTITIES FROM THE DRAWINGS, ",
+    h1b: "WITH SOURCES.",
+    sub: "It reads the architectural, structural and MEP drawings, measures the quantities and compares them line by line with the designer's bill of quantities. Every number shows its sheet and its calculation.",
+    ctaNote: "The demo runs on sample data. Try it free on your own plan set: on a short call, or on an excerpt you email over, in full confidence.",
+    defTitle: "What Is Plan Reader?",
+    def: "On a fixed-price bid the designer's bill of quantities is your basis, but it isn't infallible. If something is missing or lower than on the drawings, you pay the difference. Plan Reader measures the quantities from the drawings (rooms, walls, openings, slabs, rebar schedules, MEP items) and compares them line by line with the bill of quantities: what matches, what differs, what's missing. Every number shows its sheet and calculation, it's marked on the drawing, and the result comes out in Excel. The decision stays with your estimator.",
+    faq: [
+      { q: "What drawings does it read?", a: "Architectural, structural and MEP sheets as PDF, the specification and the designer's bill of quantities. Poor-quality scans give weaker results." },
+      { q: "How do I know a number is right?", a: "Every quantity shows its sheet and calculation and is marked on the drawing. Where it has to estimate, it writes down the formula and the assumption." },
+      { q: "What has it found so far?", a: "On a real family house it caught that the designer's bill of quantities had left out one room's floor insulation entirely." },
+      { q: "Does it replace my estimator?", a: "No. It gives a checked first version; your estimator reviews the differences and the uncertain items." },
+      { q: "What format do I get?", a: "Excel, in the usual cost-estimate layout, with differences and sources." },
+      { q: "How much does it cost?", a: "The trial is free. The price depends on the size and number of your jobs, so I give it after a short call." },
+    ],
+  },
+};
+
+export default function TenderReviewPage({ lang, tool = "tender" }: { lang: Locale; tool?: "tender" | "plans" }) {
+  const base = content[lang];
+  const c = tool === "plans" ? { ...base, ...planContent[lang], tools: [base.tools[0], base.tools[1]] } : { ...base, tools: [base.tools[1], base.tools[0]] };
   return (
     <>
       {/* Hero */}
@@ -218,7 +261,7 @@ export default function TenderReviewPage({ lang }: { lang: Locale }) {
           </div>
           <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.5, ease: SPRING }}
             className="w-full h-[570px] bg-white/[0.025] border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(212,175,55,0.07)] flex flex-col">
-            <ContractorDemos lang={lang} />
+            {tool === "plans" ? <PlanReaderVisual lang={lang} /> : <TenderVisual lang={lang} />}
           </motion.div>
         </div>
       </section>

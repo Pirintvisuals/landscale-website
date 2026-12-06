@@ -1,0 +1,52 @@
+import type { Article } from "@/content/tudastar";
+
+export const arazatlanKoltsegvetes: Article = {
+  slug: "arazatlan-koltsegvetes-arazasa",
+  title: "Árazatlan költségvetés beárazása: 7 tipp, hogy ne maradjon ki semmi",
+  metaTitle: "Árazatlan költségvetés beárazása: 7 gyakorlati tipp",
+  description: "Hogyan árazz be egy árazatlan költségvetést úgy, hogy ne maradjon üres tétel, ne legyen benne számítási hiba, és ne árazz rá egy rosszul kiírt mennyiségre.",
+  excerpt: "Üres cella, rossz mennyiség, elírt mértékegység. Hét tipp és egy beadás előtti ellenőrzőlista, hogy az árazott költségvetésed teljes legyen.",
+  keywords: ["árazatlan költségvetés", "költségvetés beárazása", "árazott költségvetés közbeszerzés", "költségvetés készítés kivitelező"],
+  published: "2026-12-06",
+  updated: "2026-12-06",
+  readMinutes: 4,
+  tldr: [
+    "Ne hagyj üres tételt. Közbeszerzésnél a hiányos ajánlat érvénytelen is lehet.",
+    "A mennyiség a megrendelőé, de a következménye a tiéd: ellenőrizd, mielőtt rá árazol.",
+    "Ne írd át a kiírás szövegét vagy mennyiségét. Ha rossz, kérdezz.",
+    "Lent egy beadás előtti ellenőrzőlista.",
+  ],
+  body: [
+    { t: "p", text: "Az árazatlan költségvetésben a megrendelő adja a tételeket és a mennyiségeket, te az egységárakat." },
+    { t: "p", text: "Egyszerűnek hangzik, mégis itt születik a legtöbb drága hiba. Nem az egységár a gond, hanem ami körülötte van." },
+    { t: "h2", text: "A 7 tipp" },
+    { t: "steps", items: [
+      { title: "Minden tételt árazz be", text: "Üres cella, kihúzott sor, „nem releváns” megjegyzés: mind kockázatos. Közbeszerzésnél a Döntőbizottság gyakorlata szerint az ajánlatnak le kell fednie a teljes műszaki tartalmat. Ha egy tételt nem tudsz beárazni, kérdezd meg ajánlatadás előtt." },
+      { title: "Az anyagot és a díjat is töltsd ki", text: "Ha külön oszlop van rájuk, mindkettő kell. A „0 Ft anyag, mert benne van a díjban” vitát szülhet." },
+      { title: "Ellenőrizd a mennyiséget, mielőtt rá árazol", text: "Ha a terven több van, mint a költségvetésben, átalányáras munkánál a különbözet könnyen többletmunka lesz. Lásd: [Pótmunka vagy többletmunka?](/hu/tudastar/potmunka-vs-tobbletmunka)" },
+      { title: "Nézd meg a mértékegységet minden sorban", text: "m² helyett m, cm helyett mm, db helyett klt. Egy valódi kiírásban egy polc mélysége 600 cm-ként szerepelt, a megengedett sáv 550–700 mm volt." },
+      { title: "Ne írd át a kiírás szövegét és mennyiségét", text: "Kötött tételjegyzéknél általában csak árazhatsz. Ha valami rossz, kérdésként jelezd. [Kérdéslevél-készítő](/hu/tudastar/kerdeslevel-ajanlatkeresre)" },
+      { title: "Számolj utána a képleteknek", text: "Rossz képlet, hiányzó összegzés, kimaradt sor a végösszegből. Ellenőrizd, hogy a tételek összege kiadja a fejezetösszesítőket és a végösszeget." },
+      { title: "Gyűjtsd ki az árat befolyásoló feltételeket", text: "Kötbér, határidő, fizetés, jótállás, előleg. Nem a költségvetésben vannak, de az árnak tükröznie kell őket. [Kötbér-kalkulátor](/hu/tudastar/kotber-epitesi-szerzodesben)" },
+    ] },
+    { t: "tip", text: "A legtöbb idő nem az egységárak beírására megy el, hanem a tételek, mennyiségek és feltételek ellenőrzésére." },
+    { t: "h2", text: "Beadás előtt" },
+    { t: "checklist", id: "arazatlan-beadas", title: "Árazott költségvetés, beadás előtt", items: [
+      "Nincs üres cella, kihúzott sor vagy „nem releváns” tétel.",
+      "Ahol külön oszlop van, az anyag és a díj is ki van töltve.",
+      "A nagy értékű tételek mennyiségét összevetettem a tervvel.",
+      "Minden sorban ellenőriztem a mértékegységet.",
+      "A kiírás szövegén és mennyiségein nem változtattam.",
+      "A tételek összege kiadja a fejezetösszesítőket és a végösszeget.",
+      "A kötbér, a határidő és a fizetési feltételek benne vannak az árban.",
+      "A nem egyértelmű tételekre időben kérdést küldtem.",
+    ] },
+    { t: "note", title: "Nem jogi tanács", text: "A közbeszerzési hiánypótlás és az érvénytelenség szabályai összetettek, és a gyakorlat is változik. Konkrét eljárásnál kérdezz közbeszerzési szakértőt." },
+    { t: "note", title: "Átnézi, mielőtt beárazod", text: "Az Ajánlat-előkészítő a költségvetést a tervekkel és a műszaki leírással együtt nézi át: jelzi az elírt mértékegységeket, az eltérő mennyiségeket és a hiányzó adatokat, és a saját áraid alapján első árvázlatot is készít Excelben. [Így működik](/hu/kiiras-ellenorzes), vagy [próbáld ki ingyen a saját anyagodon](/hu/ingyenes-proba)." },
+  ],
+  faq: [
+    { q: "Kihagyhatok egy tételt az árazott költségvetésből?", a: "Nem érdemes. Közbeszerzésnél a Döntőbizottság gyakorlata szerint az ajánlatnak le kell fednie a teljes műszaki tartalmat, a hiányos ajánlat érvénytelen is lehet. Ha egy tétel nem árazható, kérdezz rá ajánlatadás előtt." },
+    { q: "Mit tegyek, ha rossz a mennyiség a költségvetésben?", a: "Ne írd át, hanem jelezd írásban kérdésként ajánlatadás előtt. Kötött tételjegyzéknél a mennyiséget általában nem módosíthatod." },
+    { q: "Mennyi idő beárazni egy árazatlan költségvetést?", a: "A tételek számától és az átnézés mélységétől függ. A legtöbb idő nem az egységárak beírására, hanem a tételek, mennyiségek és feltételek ellenőrzésére megy el." },
+  ],
+};

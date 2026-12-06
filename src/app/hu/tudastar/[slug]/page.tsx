@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ARTICLES, AUTHOR, getArticle, type Block } from "@/content/tudastar";
+import { ARTICLES, AUTHOR, getArticle, headingId, type Block } from "@/content/tudastar";
 import { Rich } from "@/components/tudastar/Rich";
+import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker } from "@/components/tudastar/Tools";
+
+const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker } as const;
 
 const BASE = "https://www.landscale.agency";
 
@@ -40,9 +43,9 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("hu-HU", { year: "nume
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
     case "p":
-      return <p className="font-inter text-cream/75 text-[17px] leading-[1.75] mb-6"><Rich text={b.text} /></p>;
+      return <p className="font-inter text-cream/75 text-[17px] leading-[1.75] mb-5 max-w-[65ch]"><Rich text={b.text} /></p>;
     case "h2":
-      return <h2 className="font-grotesk font-bold text-2xl md:text-3xl text-cream tracking-tight mt-14 mb-5">{b.text}</h2>;
+      return <h2 id={headingId(b.text)} className="font-grotesk font-bold text-2xl md:text-3xl text-cream tracking-tight mt-16 mb-5 scroll-mt-28">{b.text}</h2>;
     case "h3":
       return <h3 className="font-grotesk font-bold text-xl text-gold mt-10 mb-3">{b.text}</h3>;
     case "ul":
@@ -72,6 +75,48 @@ function BlockView({ b }: { b: Block }) {
           <p className="font-inter text-cream/80 text-base leading-relaxed"><Rich text={b.text} /></p>
         </aside>
       );
+    case "tip":
+      return (
+        <p className="my-8 border-l-2 border-gold pl-5 font-cormorant italic text-xl md:text-2xl text-cream/90 leading-snug"><Rich text={b.text} /></p>
+      );
+    case "steps":
+      return (
+        <ol className="my-8 grid gap-3">
+          {b.items.map((it, n) => (
+            <li key={it.title} className="flex gap-4 rounded-2xl border border-white/[0.07] bg-[#111111] p-5">
+              <span className="font-grotesk font-bold text-gold text-lg w-7 flex-shrink-0 leading-tight">{n + 1}.</span>
+              <div>
+                <p className="font-grotesk font-bold text-cream text-[17px] mb-1.5 leading-snug">{it.title}</p>
+                <p className="font-inter text-cream/65 text-[15px] leading-relaxed"><Rich text={it.text} /></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+    case "table":
+      return (
+        <figure className="my-8">
+          <div className="overflow-x-auto rounded-2xl border border-white/[0.08]">
+            <table className="w-full min-w-[560px] text-left">
+              <thead className="bg-gold/[0.06]">
+                <tr>{b.head.map((h) => <th key={h} className="font-grotesk text-[11px] font-bold uppercase tracking-[0.12em] text-gold px-4 py-3">{h}</th>)}</tr>
+              </thead>
+              <tbody className="divide-y divide-white/[0.06]">
+                {b.rows.map((r, i) => (
+                  <tr key={i}>{r.map((c, j) => <td key={j} className={`px-4 py-3 align-top font-inter text-[14px] leading-relaxed ${j === 0 ? "text-cream font-semibold" : "text-cream/70"}`}><Rich text={c} /></td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {b.caption && <figcaption className="font-inter text-xs text-cream/40 mt-2.5">{b.caption}</figcaption>}
+        </figure>
+      );
+    case "checklist":
+      return <Checklist id={b.id} title={b.title} items={b.items} />;
+    case "tool": {
+      const Tool = TOOLS[b.tool];
+      return <Tool />;
+    }
     case "template":
       return (
         <figure className="my-8 rounded-2xl border border-white/[0.1] bg-[#111111] overflow-hidden">
@@ -87,6 +132,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   if (!a) notFound();
   const url = `${BASE}/hu/tudastar/${a.slug}`;
   const others = ARTICLES.filter((x) => x.slug !== a.slug);
+  const toc = a.body.flatMap((b) => (b.t === "h2" ? [b.text] : []));
   const schema = [
     {
       "@context": "https://schema.org", "@type": "Article",
@@ -122,6 +168,32 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           <p className="font-inter text-sm text-text-muted mb-12">
             <Link href="/hu/about" className="text-cream/70 hover:text-gold">{AUTHOR.name}</Link> · {fmt(a.updated)} · {a.readMinutes} perc olvasás
           </p>
+
+          <aside className="rounded-3xl border border-gold/40 bg-gold/[0.05] p-6 md:p-8 mb-6">
+            <p className="font-grotesk text-[11px] font-bold uppercase tracking-[0.22em] text-gold mb-4">Röviden</p>
+            <ul className="space-y-3">
+              {a.tldr.map((t) => (
+                <li key={t} className="flex items-start gap-3 font-inter text-cream/85 text-base leading-relaxed">
+                  <span className="text-gold font-bold mt-px" aria-hidden="true">→</span><span><Rich text={t} /></span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+
+          {toc.length > 2 && (
+            <nav aria-label="Tartalom" className="rounded-3xl border border-white/[0.07] p-6 md:p-7 mb-12">
+              <p className="font-grotesk text-[11px] font-bold uppercase tracking-[0.22em] text-cream/45 mb-3">Tartalom</p>
+              <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                {toc.map((h, n) => (
+                  <li key={h} className="flex gap-2.5 font-inter text-[15px]">
+                    <span className="text-gold/60 tabular-nums">{n + 1}.</span>
+                    <a href={`#${headingId(h)}`} className="text-cream/70 hover:text-gold transition-colors">{h}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           {a.body.map((b, i) => <BlockView key={i} b={b} />)}
 
           <section className="mt-16 pt-10 border-t border-white/[0.06]">

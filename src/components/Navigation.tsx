@@ -5,12 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ArrowRight, X, Menu, Zap, MessageCircle, Globe, TrendingUp, PhoneCall } from "lucide-react";
+import { ChevronDown, ArrowRight, X, Menu, Zap, FileSearch, Ruler, PhoneCall, Car } from "lucide-react";
 import { localeFromPathname, localize, toEnglishPath } from "@/lib/i18n";
 import LanguageSwitch from "./LanguageSwitch";
 import { NAV, PHONE } from "@/content/ui";
 
-const serviceIcons = [Zap, PhoneCall, MessageCircle, Globe, TrendingUp];
+const serviceIcons = [FileSearch, Ruler, PhoneCall, Zap, Car];
 
 const SPRING = [0.16, 1, 0.3, 1] as const;
 
@@ -31,14 +31,14 @@ export default function Navigation() {
   const relPath = toEnglishPath(pathname);
   const services = t.services.map((s, i) => ({ ...s, Icon: serviceIcons[i] }));
   const homeHref = localize("/", lang);
-  const isPrimaryActive = relPath === t.primary.href;
-  const isServicesActive = relPath.startsWith("/services") && !isPrimaryActive;
+  const isServicesActive = relPath.startsWith("/services");
   /** Active if we're on the link's page or inside its section (e.g. a Tudástár article). */
   const isActive = (href: string) => {
     const l = localize(href, lang);
     return pathname === l || pathname.startsWith(l + "/");
   };
-  const ctaHref = localize("/free-trial", lang);
+  // One clear next step for everyone: the contact page (call, message, or the contractor trial).
+  const ctaHref = localize("/contact", lang);
 
   useEffect(() => { setMenuOpen(false); setMobileServicesOpen(false); }, [pathname]);
 
@@ -98,15 +98,6 @@ export default function Navigation() {
           {/* ── Desktop Nav ── */}
           <nav className="hidden xl:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2">
 
-            {/* Contractors first (the logo already links home) */}
-            <Link href={localize(t.primary.href, lang)}
-              className={`relative px-4 py-2 rounded-full font-grotesk text-sm font-semibold tracking-wide transition-all duration-200 ${
-                isPrimaryActive
-                  ? "bg-gold text-deep-black shadow-[0_0_16px_rgba(212,175,55,0.45)]"
-                  : "text-gold hover:text-gold hover:bg-gold/[0.08] border border-gold/30 hover:border-gold/60"
-              }`}>
-              {t.primary.label}
-            </Link>
 
             {/* Services dropdown */}
             <div ref={dropdownRef} className="relative">
@@ -239,14 +230,6 @@ export default function Navigation() {
                 </Link>
               </motion.div>
 
-              {/* Contractors */}
-              <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08, ease: SPRING }}>
-                <Link href={localize(t.primary.href, lang)}
-                  className={`flex items-center justify-between py-5 border-b border-white/[0.05] group ${isPrimaryActive ? "text-gold" : "text-gold/85 hover:text-gold"}`}>
-                  <span className="font-grotesk font-bold text-3xl">{t.primary.label}</span>
-                  <ArrowRight size={18} className="text-gold/50 transition-all duration-200 group-hover:translate-x-1" />
-                </Link>
-              </motion.div>
 
               {/* Services, collapsible */}
               <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1, ease: SPRING }}>

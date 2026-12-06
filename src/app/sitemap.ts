@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/hu/services/seo-marketing`,      lastModified: "2026-08-05", changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/hu/services/mechanic-quoting`,  lastModified: "2026-09-25", changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/hu/kiiras-ellenorzes`,           lastModified: "2026-12-06", changeFrequency: "monthly", priority: 0.95 },
+    { url: `${base}/hu/tervolvaso`,                  lastModified: "2026-12-06", changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/services/plan-reader`,           lastModified: "2026-12-06", changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/hu/ingyenes-proba`,              lastModified: "2026-12-06", changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/free-trial`,                     lastModified: "2026-12-06", changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/hu/tudastar`,                    lastModified: "2026-12-06", changeFrequency: "weekly",  priority: 0.85 },

@@ -16,7 +16,7 @@ type Project = {
   linkLabel?: string; linkNote?: string; liveLabel?: string; liveUrl?: string;
 };
 
-const content = {
+export const content = {
   en: {
     eyebrow: "Featured Projects",
     h1: ["BUILT BY ME.", "LIVE RIGHT NOW."],

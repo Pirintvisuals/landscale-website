@@ -4,7 +4,9 @@ import { useState, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Phone, Mail, Globe, Clock, ChevronDown, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
+import { localize } from "@/lib/i18n";
 import { PHONE, EMAIL, MESSENGER_URL } from "@/content/ui";
 
 const SPRING = [0.16, 1, 0.3, 1] as const;
@@ -61,6 +63,9 @@ const content = {
     ],
     statLabel: "hour reply time",
     statNote: "Usually the same day.",
+    trialTag: "Contractor or manufacturer?",
+    trialText: "Try tender review free on one of your own documents. Confidential, no obligation.",
+    trialBtn: "Free trial →",
   },
   hu: {
     eyebrow: "Lépj kapcsolatba",
@@ -111,6 +116,9 @@ const content = {
     ],
     statLabel: "órán belüli válasz",
     statNote: "Általában még aznap.",
+    trialTag: "Kivitelező vagy gyártó vagy?",
+    trialText: "Próbáld ki a kiírás-ellenőrzést ingyen, a saját anyagodon. Bizalmasan, kötelezettség nélkül.",
+    trialBtn: "Ingyenes próba →",
   },
 } as const;
 
@@ -192,6 +200,18 @@ export default function ContactPage({ lang }: { lang: Locale }) {
           style={{ width: 700, height: 700, top: "0%", right: "-20%", background: "radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 60%)", filter: "blur(100px)" }} />
 
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 relative z-10">
+          {/* Third path, for contractors: the no-risk trial */}
+          <Reveal className="mb-10">
+            <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 rounded-2xl border border-gold/30 bg-gold/[0.05] px-6 py-5">
+              <div className="flex-1">
+                <p className="font-grotesk text-[11px] font-bold uppercase tracking-[0.2em] text-gold mb-1">{c.trialTag}</p>
+                <p className="font-inter text-sm text-cream/75 leading-relaxed">{c.trialText}</p>
+              </div>
+              <Link href={localize("/free-trial", lang)} className="self-start md:self-auto inline-flex items-center justify-center flex-shrink-0 border border-gold/50 text-gold font-grotesk font-semibold text-sm px-6 py-3 rounded-full hover:bg-gold/10 transition-all duration-300">
+                {c.trialBtn}
+              </Link>
+            </div>
+          </Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 md:gap-20">
 
             {/* Left: tabs */}
