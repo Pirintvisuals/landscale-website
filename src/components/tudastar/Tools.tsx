@@ -483,3 +483,142 @@ export function AiPicker() {
     </ToolFrame>
   );
 }
+
+/* ───────────────────────── 7. Rezsióradíj calculator ───────────────────────── */
+
+function NumField({ id, label, v, set, suffix, hint }: { id: string; label: string; v: string; set: (s: string) => void; suffix: string; hint?: string }) {
+  return (
+    <div>
+      <label className={labelCls} htmlFor={id}>{label}</label>
+      <div className="relative">
+        <input id={id} inputMode="decimal" className={`${inputCls} pr-16`} value={v} onChange={(e) => set(e.target.value)} />
+        <span className="absolute right-3.5 top-1/2 -translate-y-1/2 font-inter text-xs text-cream/40">{suffix}</span>
+      </div>
+      {hint && <p className="font-inter text-[11px] text-cream/35 mt-1">{hint}</p>}
+    </div>
+  );
+}
+
+export function RezsiCalc() {
+  const [wage, setWage] = useState("550 000");
+  const [tax, setTax] = useState("13");
+  const [people, setPeople] = useState("3");
+  const [overhead, setOverhead] = useState("900 000");
+  const [hours, setHours] = useState("130");
+  const [profit, setProfit] = useState("15");
+
+  const r = useMemo(() => {
+    const p = Math.max(num(people), 0);
+    const labour = num(wage) * (1 + num(tax) / 100) * p;
+    const total = labour + num(overhead);
+    const billable = num(hours) * p;
+    const cost = billable > 0 ? total / billable : 0;
+    const naive = p > 0 ? total / (168 * p) : 0;
+    return { total, billable, cost, rate: cost * (1 + num(profit) / 100), naive, gap: cost - naive };
+  }, [wage, tax, people, overhead, hours, profit]);
+
+  return (
+    <ToolFrame label="Eszköz · rezsióradíj-kalkulátor" title="Mennyi legyen az óradíjad?">
+      <div className="grid sm:grid-cols-2 gap-4 mb-7">
+        <NumField id="rz-wage" label="Bruttó bér / fő / hó" v={wage} set={setWage} suffix="Ft" />
+        <NumField id="rz-tax" label="Munkáltatói járulék" v={tax} set={setTax} suffix="%" hint="Szocho, nézd meg az aktuális mértéket" />
+        <NumField id="rz-people" label="Szakemberek száma" v={people} set={setPeople} suffix="fő" />
+        <NumField id="rz-overhead" label="Egyéb havi költség" v={overhead} set={setOverhead} suffix="Ft" hint="Autó, üzemanyag, szerszám, iroda, könyvelő, biztosítás" />
+        <NumField id="rz-hours" label="Kiszámlázható óra / fő / hó" v={hours} set={setHours} suffix="óra" hint="Nem 168: szabadság, betegség, utazás, felmérés nélkül" />
+        <NumField id="rz-profit" label="Haszon" v={profit} set={setProfit} suffix="%" />
+      </div>
+      <div className="grid sm:grid-cols-3 gap-3">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Havi összköltség</p>
+          <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{huf(r.total)}</p>
+        </div>
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Önköltség óránként</p>
+          <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{huf(r.cost)}</p>
+        </div>
+        <div className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Rezsióradíj haszonnal (nettó)</p>
+          <p className="font-grotesk font-bold text-xl text-gold tabular-nums">{huf(r.rate)}</p>
+        </div>
+      </div>
+      {r.gap > 0 && (
+        <p className="font-inter text-sm text-cream/65 mt-5">
+          → Ha 168 órával számolnál, az önköltséged <strong className="text-cream">{huf(r.naive)}</strong> jönne ki, óránként <strong className="text-[#D9675F]">{huf(r.gap)}</strong>-tal kevesebb a valósnál. Ennyit fizetnél rá minden órára.
+        </p>
+      )}
+      <p className="font-inter text-xs text-cream/35 mt-5">Egyszerűsített számítás. Az anyag ára és az anyag után számolt haszon nincs benne.</p>
+    </ToolFrame>
+  );
+}
+
+/* ───────────────────────── 8. Árrés vs haszonkulcs ───────────────────────── */
+
+export function MarginCalc() {
+  const [cost, setCost] = useState("1 000 000");
+  const [markup, setMarkup] = useState("25");
+  const [target, setTarget] = useState("20");
+
+  const r = useMemo(() => {
+    const c = num(cost), m = num(markup) / 100, t = num(target) / 100;
+    const price = c * (1 + m);
+    return {
+      price,
+      profit: price - c,
+      margin: price > 0 ? ((price - c) / price) * 100 : 0,
+      neededMarkup: t < 1 ? (t / (1 - t)) * 100 : null,
+      targetPrice: t < 1 ? c / (1 - t) : null,
+    };
+  }, [cost, markup, target]);
+
+  const pct = (n: number) => `${n.toLocaleString("hu-HU", { maximumFractionDigits: 1 })}%`;
+
+  return (
+    <ToolFrame label="Eszköz · árrés-kalkulátor" title="Haszonkulcsból árrés, árrésből ár">
+      <div className="grid sm:grid-cols-2 gap-4 mb-6">
+        <NumField id="mg-cost" label="Önköltség" v={cost} set={setCost} suffix="Ft" />
+        <NumField id="mg-markup" label="Haszonkulcs (költségre)" v={markup} set={setMarkup} suffix="%" />
+      </div>
+      <div className="grid sm:grid-cols-3 gap-3 mb-8">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Eladási ár (nettó)</p>
+          <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{huf(r.price)}</p>
+        </div>
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Haszon</p>
+          <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{huf(r.profit)}</p>
+        </div>
+        <div className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Árrés (az árból)</p>
+          <p className="font-grotesk font-bold text-xl text-gold tabular-nums">{pct(r.margin)}</p>
+        </div>
+      </div>
+      <div className="rounded-2xl border border-white/[0.08] p-5">
+        <p className="font-grotesk font-bold text-cream mb-3">Fordítva: mekkora haszonkulcs kell egy adott árréshez?</p>
+        <div className="grid sm:grid-cols-[1fr_2fr] gap-4 items-end">
+          <NumField id="mg-target" label="Kívánt árrés" v={target} set={setTarget} suffix="%" />
+          <p className="font-inter text-sm text-cream/70 pb-3">
+            {r.neededMarkup === null ? "Az árrés nem lehet 100% vagy több." : <>Ehhez <strong className="text-gold">{pct(r.neededMarkup)}</strong> haszonkulcs kell, az ár <strong className="text-cream">{huf(r.targetPrice ?? 0)}</strong>.</>}
+          </p>
+        </div>
+      </div>
+    </ToolFrame>
+  );
+}
+
+/* ───────────────────────── 9. Copyable prompts ───────────────────────── */
+
+export function PromptList({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <div className="my-10 grid gap-3 not-prose">
+      {items.map((p, i) => (
+        <div key={p.title} className="rounded-2xl border border-white/[0.08] bg-[#111111] p-5">
+          <div className="flex items-start justify-between gap-4 mb-3">
+            <p className="font-grotesk font-bold text-cream text-[17px] leading-snug"><span className="text-gold mr-2">{i + 1}.</span>{p.title}</p>
+            <CopyButton text={p.text} />
+          </div>
+          <pre className="font-inter text-[14px] text-cream/70 leading-relaxed whitespace-pre-wrap rounded-xl bg-[#0A0A0A] border border-white/[0.06] p-4">{p.text}</pre>
+        </div>
+      ))}
+    </div>
+  );
+}

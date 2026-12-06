@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTICLES, AUTHOR, getArticle, headingId, type Block } from "@/content/tudastar";
 import { Rich } from "@/components/tudastar/Rich";
-import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker } from "@/components/tudastar/Tools";
+import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList } from "@/components/tudastar/Tools";
 
-const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker } as const;
+const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker, rezsi: RezsiCalc, margin: MarginCalc } as const;
 
 const BASE = "https://www.landscale.agency";
 
@@ -111,6 +111,8 @@ function BlockView({ b }: { b: Block }) {
           {b.caption && <figcaption className="font-inter text-xs text-cream/40 mt-2.5">{b.caption}</figcaption>}
         </figure>
       );
+    case "prompts":
+      return <PromptList items={b.items} />;
     case "checklist":
       return <Checklist id={b.id} title={b.title} items={b.items} />;
     case "tool": {

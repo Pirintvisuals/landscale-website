@@ -16,6 +16,11 @@ import { potmunka } from "@/content/articles/potmunka";
 import { kotber } from "@/content/articles/kotber";
 import { arazatlanKoltsegvetes } from "@/content/articles/arazatlan-koltsegvetes";
 import { melyikAi } from "@/content/articles/melyik-ai";
+import { rezsioradij } from "@/content/articles/rezsioradij";
+import { arresHaszonkulcs } from "@/content/articles/arres-haszonkulcs";
+import { arajanlatTartalma } from "@/content/articles/arajanlat-tartalma";
+import { chatgptPromptok } from "@/content/articles/chatgpt-promptok";
+import { helysziniFelmeres } from "@/content/articles/helyszini-felmeres";
 
 export type Block =
   | { t: "p"; text: string }
@@ -27,7 +32,8 @@ export type Block =
   | { t: "steps"; items: { title: string; text: string }[] } // numbered cards
   | { t: "table"; head: string[]; rows: string[][]; caption?: string }
   | { t: "checklist"; id: string; title: string; items: string[] } // ticks saved in localStorage
-  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" }
+  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" }
+  | { t: "prompts"; items: { title: string; text: string }[] } // copyable AI prompts
   | { t: "note"; title: string; text: string }
   | { t: "template"; title: string; text: string };
 
@@ -42,6 +48,7 @@ export type Article = {
   updated: string;
   readMinutes: number;
   tldr: string[]; // "Röviden" box, 3–4 lines
+  featured?: boolean; // shown as the big card at the top of /hu/tudastar
   body: Block[];
   faq: { q: string; a: string }[];
 };
@@ -56,10 +63,35 @@ export const ARTICLES: Article[] = [
   kotber,
   arazatlanKoltsegvetes,
   melyikAi,
+  rezsioradij,
+  arresHaszonkulcs,
+  arajanlatTartalma,
+  chatgptPromptok,
+  helysziniFelmeres,
 ];
 
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
+}
+
+const TOOL_LABELS: Record<string, string> = {
+  letter: "Kérdéslevél-készítő",
+  kotber: "Kötbér-kalkulátor",
+  qty: "Mennyiség-összevető",
+  potmunka: "3 kérdéses eligazító",
+  ai: "AI-választó",
+  rezsi: "Rezsióradíj-kalkulátor",
+  margin: "Árrés-kalkulátor",
+};
+
+/** Short labels of the tools in an article, for the cards on the index. */
+export function articleTools(a: Article): string[] {
+  const out: string[] = [];
+  for (const b of a.body) {
+    const label = b.t === "tool" ? TOOL_LABELS[b.tool] : b.t === "checklist" ? "Ellenőrzőlista" : b.t === "prompts" ? "Másolható promptok" : null;
+    if (label && !out.includes(label)) out.push(label);
+  }
+  return out;
 }
 
 /** Anchor id for an H2, e.g. "Mit nézz meg árazás előtt?" → "mit-nezz-meg-arazas-elott". */

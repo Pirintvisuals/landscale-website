@@ -14,6 +14,7 @@ export const melyikAi: Article = {
   published: "2026-12-06",
   updated: "2026-12-06",
   readMinutes: 6,
+  featured: true,
   tldr: [
     "Kipróbálásra az ingyenes verziók is elegek. Napi munkához a havi kb. 20 dolláros (vagy 8 790 Ft-os) csomag a reális.",
     "ChatGPT: a legjobb mindenes. Gemini: ha Gmailben és Google Drive-ban dolgozol.",
