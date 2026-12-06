@@ -5,21 +5,21 @@ export const metadata: Metadata = {
   description:
     "Urald a helyi keresést. Google Cégprofil, kulcsszó-stratégia, tartalommarketing és havi riportok, hogy első legyél, amikor a helyi ügyfelek a szakmádra keresnek.",
   alternates: {
-    canonical: "https://landscale.agency/hu/services/seo-marketing",
+    canonical: "https://www.landscale.agency/hu/services/seo-marketing",
     languages: {
-      en: "https://landscale.agency/services/seo-marketing",
-      hu: "https://landscale.agency/hu/services/seo-marketing",
-      "x-default": "https://landscale.agency/services/seo-marketing",
+      en: "https://www.landscale.agency/services/seo-marketing",
+      hu: "https://www.landscale.agency/hu/services/seo-marketing",
+      "x-default": "https://www.landscale.agency/services/seo-marketing",
     },
   },
   openGraph: {
     title: "Helyi SEO és marketing vállalkozásoknak | Landscale",
     description: "Legyél első, amikor a helyi ügyfelek a szakmádra keresnek.",
     type: "website",
-    url: "https://landscale.agency/hu/services/seo-marketing",
+    url: "https://www.landscale.agency/hu/services/seo-marketing",
     siteName: "Landscale Agency",
     locale: "hu_HU",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

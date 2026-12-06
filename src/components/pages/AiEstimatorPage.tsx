@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/i18n";
 import { CALENDLY_URL } from "@/content/ui";
+import { HeroVisual } from "@/components/ui/hero-visual";
 
 const SPRING = [0.16, 1, 0.3, 1] as const;
 
@@ -106,13 +107,14 @@ export default function AiEstimatorPage({ lang }: { lang: Locale }) {
       {/* Hero */}
       <section className="relative pt-36 pb-24 bg-[#0A0A0A] overflow-hidden">
         <div className="absolute inset-0 opacity-[0.06]" style={{ background: "radial-gradient(ellipse at 70% 40%, #D4AF37 0%, transparent 55%)" }} />
-        <div className="relative z-10 max-w-[1400px] mx-auto px-8 md:px-16">
+        <div className="relative z-10 max-w-[1400px] mx-auto px-8 md:px-16 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
+          <div>
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="inline-flex items-center gap-3 mb-8">
             <span className="w-8 h-px bg-gold" />
             <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{c.eyebrow}</span>
           </motion.div>
           <div className="overflow-hidden mb-8">
-            <motion.h1 initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: SPRING }} className="font-grotesk font-bold text-[clamp(44px,7vw,96px)] text-cream leading-[0.95] tracking-[-0.03em] max-w-4xl">
+            <motion.h1 initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: SPRING }} className="font-grotesk font-bold text-[clamp(40px,6vw,88px)] text-cream leading-[0.95] tracking-[-0.03em] max-w-4xl">
               {c.h1a}
               <span className="text-gradient-gold">{c.h1b}</span>
             </motion.h1>
@@ -127,6 +129,11 @@ export default function AiEstimatorPage({ lang }: { lang: Locale }) {
             <Link href={localize("/case-studies", lang)} className="inline-flex items-center gap-2 border border-cream/20 text-cream font-grotesk font-medium text-sm px-8 py-4 rounded-full hover:border-gold hover:text-gold hover:bg-gold/5 transition-all duration-300">
               {c.ctaAction}
             </Link>
+          </motion.div>
+          </div>
+          <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.5, ease: SPRING }}
+            className="hidden lg:flex w-full h-[570px] bg-white/[0.025] border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(212,175,55,0.07)] flex-col">
+            <HeroVisual lang={lang} />
           </motion.div>
         </div>
       </section>

@@ -25,6 +25,10 @@ export const BUSINESS = {
 type ServiceItem = { href: string; label: string; desc: string; tag: string | null };
 
 type NavDict = {
+  home: string;
+  /** The contractor offer, first item of the menu. */
+  primary: { href: string; label: string };
+  servicesLabel: string;
   services: ServiceItem[];
   serviceTag: string; // "Core"
   links: { href: string; label: string }[];
@@ -54,48 +58,49 @@ type FooterDict = {
 export const NAV: Record<Locale, NavDict> = {
   en: {
     services: [
-      { href: "/services/ai-estimator", label: "AI Quoting Assistant", desc: "Instant estimates on your site, no call needed", tag: "Core" },
-      { href: "/services/tender-review", label: "Plan & Tender Review", desc: "Quantities and discrepancies from plans and tenders", tag: "New" },
+      { href: "/services/ai-estimator", label: "AI Quoting Assistant", desc: "Instant estimates on your site, no call needed", tag: null },
       { href: "/services/ai-receptionist", label: "AI Receptionist", desc: "Answers your calls and updates your CRM", tag: "New" },
-      { href: "/services/mechanic-quoting", label: "Quote Builder for Garages", desc: "Itemised quotes from a VIN in minutes", tag: null },
       { href: "/services/ai-chatbot", label: "AI Chatbot", desc: "Qualifies leads 24/7, filters out time-wasters", tag: null },
       { href: "/services/website-design", label: "Website Design", desc: "Fast, premium sites with local SEO built in", tag: null },
       { href: "/services/seo-marketing", label: "Local SEO", desc: "Rank #1 when local clients search for your trade", tag: null },
     ],
     serviceTag: "Core",
+    home: "Home",
+    primary: { href: "/services/tender-review", label: "For Contractors" },
+    servicesLabel: "Services",
     links: [
-      { href: "/", label: "Home" },
       { href: "/case-studies", label: "Case Studies" },
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
     ],
     viewAll: "View all services",
-    messageMe: "Book a Call",
-    messageMeLong: "Book a Free Call",
+    messageMe: "Free Trial",
+    messageMeLong: "Free Trial on Your Documents",
     switchLabel: "HU",
     otherSiteLabel: "Magyar oldal",
     otherSiteFlag: "🇭🇺",
   },
   hu: {
     services: [
-      { href: "/services/ai-estimator", label: "AI árajánló asszisztens", desc: "Azonnali árbecslés a weboldaladon, telefon nélkül", tag: "Fő" },
-      { href: "/services/tender-review", label: "Terv- és kiírás-ellenőrzés", desc: "Mennyiségek és eltérések tervekből, ajánlatkérésekből", tag: "Új" },
+      { href: "/services/ai-estimator", label: "AI árajánló asszisztens", desc: "Azonnali árbecslés a weboldaladon, telefon nélkül", tag: null },
       { href: "/services/ai-receptionist", label: "AI recepciós", desc: "Felveszi a hívásokat, és vezeti a CRM-et", tag: "Új" },
-      { href: "/services/mechanic-quoting", label: "Árajánlat-készítő szervizeknek", desc: "Tételes árajánlat alvázszámból, percek alatt", tag: null },
       { href: "/services/ai-chatbot", label: "AI chatbot", desc: "Éjjel-nappal megszűri az érdeklődőket", tag: null },
       { href: "/services/website-design", label: "Weboldalkészítés", desc: "Igényes, gyors oldalak beépített helyi SEO-val", tag: null },
       { href: "/services/seo-marketing", label: "Helyi SEO", desc: "Legyél elöl, amikor a környékeden a szakmádra keresnek", tag: null },
     ],
     serviceTag: "Fő",
+    home: "Főoldal",
+    primary: { href: "/services/tender-review", label: "Kivitelezőknek" },
+    servicesLabel: "Szolgáltatások",
     links: [
-      { href: "/", label: "Főoldal" },
+      { href: "/hu/tudastar", label: "Tudástár" },
       { href: "/case-studies", label: "Referenciák" },
       { href: "/about", label: "Rólam" },
       { href: "/contact", label: "Kapcsolat" },
     ],
     viewAll: "Összes szolgáltatás",
-    messageMe: "Időpontfoglalás",
-    messageMeLong: "Foglalj időpontot",
+    messageMe: "Ingyenes próba",
+    messageMeLong: "Ingyenes próba a saját anyagodon",
     switchLabel: "EN",
     otherSiteLabel: "English site",
     otherSiteFlag: "🇬🇧",
@@ -113,14 +118,15 @@ export const FOOTER: Record<Locale, FooterDict> = {
     quickLinks: [
       { href: "/", label: "Home" },
       { href: "/services", label: "Services" },
+      { href: "/free-trial", label: "Free Trial" },
       { href: "/case-studies", label: "Case Studies" },
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
     ],
     servicesTitle: "Services",
     services: [
-      { href: "/services/ai-estimator", label: "AI Quoting Assistant" },
       { href: "/services/tender-review", label: "Plan & Tender Review" },
+      { href: "/services/ai-estimator", label: "AI Quoting Assistant" },
       { href: "/services/ai-receptionist", label: "AI Receptionist" },
       { href: "/services/mechanic-quoting", label: "Quote Builder for Garages" },
       { href: "/services/ai-chatbot", label: "AI Chatbot" },
@@ -142,14 +148,16 @@ export const FOOTER: Record<Locale, FooterDict> = {
     quickLinks: [
       { href: "/", label: "Főoldal" },
       { href: "/services", label: "Szolgáltatások" },
+      { href: "/hu/tudastar", label: "Tudástár" },
+      { href: "/free-trial", label: "Ingyenes próba" },
       { href: "/case-studies", label: "Referenciák" },
       { href: "/about", label: "Rólam" },
       { href: "/contact", label: "Kapcsolat" },
     ],
     servicesTitle: "Szolgáltatások",
     services: [
+      { href: "/services/tender-review", label: "Kiírás- és tervellenőrzés" },
       { href: "/services/ai-estimator", label: "AI árajánló asszisztens" },
-      { href: "/services/tender-review", label: "Terv- és kiírás-ellenőrzés" },
       { href: "/services/ai-receptionist", label: "AI recepciós" },
       { href: "/services/mechanic-quoting", label: "Árajánlat-készítő szervizeknek" },
       { href: "/services/ai-chatbot", label: "AI chatbot" },

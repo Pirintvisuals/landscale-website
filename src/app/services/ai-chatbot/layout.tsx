@@ -4,9 +4,9 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://landscale.agency" },
-    { "@type": "ListItem", position: 2, name: "Services", item: "https://landscale.agency/services" },
-    { "@type": "ListItem", position: 3, name: "AI Chatbot", item: "https://landscale.agency/services/ai-chatbot" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.landscale.agency" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://www.landscale.agency/services" },
+    { "@type": "ListItem", position: 3, name: "AI Chatbot", item: "https://www.landscale.agency/services/ai-chatbot" },
   ],
 };
 
@@ -15,8 +15,8 @@ const serviceSchema = {
   "@type": "ProfessionalService",
   name: "AI Chatbot for Tradesmen",
   description: "AI chatbot that qualifies leads 24/7, filters out time-wasters, and sends only serious buyers to your inbox. Built for trade, construction and home service businesses.",
-  provider: { "@type": "Organization", name: "Landscale Agency", url: "https://landscale.agency" },
-  url: "https://landscale.agency/services/ai-chatbot",
+  provider: { "@type": "Organization", name: "Landscale Agency", url: "https://www.landscale.agency" },
+  url: "https://www.landscale.agency/services/ai-chatbot",
   areaServed: ["GB", "Worldwide"],
 };
 
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
     "AI chatbot that qualifies leads 24/7, filters out time-wasters, and sends only serious buyers to your inbox. For trade and home service businesses.",
   keywords:
     "AI chatbot for trade businesses, lead qualification chatbot, home service AI chatbot, automatic lead scoring",
-  alternates: { canonical: "https://landscale.agency/services/ai-chatbot" },
+  alternates: { canonical: "https://www.landscale.agency/services/ai-chatbot" },
   openGraph: {
     title: "AI Chatbot for Tradesmen, Filter Bad Leads 24/7 | Landscale",
     description:
       "AI chatbot that qualifies leads 24/7, filters out time-wasters, and sends only serious buyers to your inbox. For trade and home service businesses.",
     type: "website",
-    url: "https://landscale.agency/services/ai-chatbot",
+    url: "https://www.landscale.agency/services/ai-chatbot",
     siteName: "Landscale Agency",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

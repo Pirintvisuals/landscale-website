@@ -5,22 +5,15 @@ import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
-import { HeroVisual } from "@/components/ui/hero-visual";
-import { GarageVisual } from "@/components/ui/garage-visual";
-import { ContractorDemos } from "@/components/ui/contractor-demos";
+import { TenderVisual } from "@/components/ui/tender-visual";
 import { Lock } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { localize } from "@/lib/i18n";
 import { homeContent, TESTIMONIALS } from "@/content/home";
 import { faqSchema, reviewSchema } from "@/content/home-schema";
 import { CALENDLY_URL } from "@/content/ui";
-import { MECHANIC_DEMO_URL } from "@/components/pages/MechanicQuotingPage";
 
 const SPRING = [0.16, 1, 0.3, 1] as const;
-
-type Demo = "trades" | "contractors" | "garage";
-const DEMOS: Demo[] = ["contractors", "trades", "garage"];
-const DEMO_LINK: Record<Demo, string> = { trades: "/case-studies", contractors: "/services/tender-review", garage: "/services/mechanic-quoting" };
 
 function CountUp({ target, suffix = "", duration = 2.5 }: { target: number; suffix?: string; duration?: number }) {
   const ref = useRef(null);
@@ -115,18 +108,9 @@ export default function HomePage({ lang }: { lang: Locale }) {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const [demo, setDemo] = useState<Demo>("contractors");
-  const [switched, setSwitched] = useState(false);
-  const h = demo === "garage" ? { ...c.hero, ...c.hero.garage } : demo === "contractors" ? { ...c.hero, ...c.hero.contractors } : c.hero;
-  // first load plays the full staggered intro; switching audience replays it faster
-  const d = (t: number) => (switched ? t * 0.35 : t);
-  const pickDemo = (k: Demo) => { setSwitched(true); setDemo(k); };
-
-  // ?for=trades / ?for=garage opens the hero on that demo (contractors is the default) (for links sent to prospects)
-  useEffect(() => {
-    const f = new URLSearchParams(window.location.search).get("for");
-    if (f === "garage" || f === "contractors" || f === "trades") setDemo(f);
-  }, []);
+  // The homepage leads with contractors only; the other demos live on their own service pages.
+  const h = c.hero;
+  const d = (t: number) => t;
 
   return (
     <>
@@ -151,36 +135,27 @@ export default function HomePage({ lang }: { lang: Locale }) {
             {/* ── LEFT: text ── */}
             <div className="flex flex-col justify-center">
 
-              <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-                role="tablist" className="self-start inline-flex p-1 mb-6 rounded-full bg-white/[0.03] border border-gold/25">
-                {DEMOS.map((k) => (
-                  <button key={k} type="button" role="tab" aria-selected={demo === k} onClick={() => pickDemo(k)}
-                    className={`font-grotesk text-xs font-semibold px-3 sm:px-4 py-1.5 rounded-full transition-all duration-300 ${demo === k ? "bg-gold text-deep-black" : "text-cream/60 hover:text-gold"}`}>
-                    {c.hero.demoToggle[k]}
-                  </button>
-                ))}
-              </motion.div>
 
-              <motion.div key={`eb-${demo}`} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: d(0.1) }} className="inline-flex items-center gap-2 mb-4">
+              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: d(0.1) }} className="inline-flex items-center gap-2 mb-4">
                 <motion.span className="w-8 h-px bg-gold" animate={{ scaleX: [0, 1] }} transition={{ duration: 0.6, delay: 0.2 }} style={{ transformOrigin: "left" }} />
                 <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{h.eyebrow}</span>
               </motion.div>
 
               <h1 className="font-grotesk font-bold leading-[0.88] tracking-[-0.04em] mb-4">
                 <div className="overflow-hidden pb-0.5 -mt-[0.15em] text-[clamp(40px,5.2vw,82px)]">
-                  <motion.div key={`l1-${demo}`} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: d(0.2), ease: SPRING }}
+                  <motion.div initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: d(0.2), ease: SPRING }}
                     className="pt-[0.15em] text-gradient-gold">
                     {h.line1}
                   </motion.div>
                 </div>
                 <div className="overflow-hidden pb-0.5 -mt-[0.15em] text-[clamp(40px,5.2vw,82px)]">
-                  <motion.div key={`l2-${demo}`} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: d(0.32), ease: SPRING }}
+                  <motion.div initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: d(0.32), ease: SPRING }}
                     className="pt-[0.15em] text-cream">
                     {h.line2}
                   </motion.div>
                 </div>
                 <div className="overflow-hidden pb-0.5 -mt-[0.15em] text-[clamp(40px,5.2vw,82px)]">
-                  <motion.div key={`l3-${demo}`} initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: d(0.44), ease: SPRING }}
+                  <motion.div initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: d(0.44), ease: SPRING }}
                     className="pt-[0.15em] text-cream/20"
                     style={{ WebkitTextStroke: "1px rgba(245,241,232,0.25)" }}>
                     {h.line3}
@@ -188,18 +163,18 @@ export default function HomePage({ lang }: { lang: Locale }) {
                 </div>
               </h1>
 
-              <motion.p key={`sub-${demo}`} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: d(0.8), ease: SPRING }}
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: d(0.8), ease: SPRING }}
                 className="font-cormorant text-base md:text-lg text-cream/60 leading-relaxed font-light italic max-w-lg mb-4">
                 {h.sub}
               </motion.p>
 
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.95, ease: SPRING }}
                 className="flex flex-col sm:flex-row gap-3 mb-5">
-                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="group relative inline-flex items-center justify-center gap-3 bg-gold text-deep-black font-grotesk font-bold text-sm px-6 py-3.5 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-[0_0_40px_rgba(212,175,55,0.5)] hover:-translate-y-1 cursor-pointer">
+                <Link href={localize("/free-trial", lang)} className="group relative inline-flex items-center justify-center gap-3 bg-gold text-deep-black font-grotesk font-bold text-sm px-6 py-3.5 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-[0_0_40px_rgba(212,175,55,0.5)] hover:-translate-y-1 cursor-pointer">
                   {c.hero.ctaPrimary}
                   <span>→</span>
-                </a>
-                <Link href={localize(DEMO_LINK[demo], lang)} className="inline-flex items-center justify-center gap-2 rounded-full border border-cream/15 text-cream/70 font-grotesk font-medium text-sm px-6 py-3.5 hover:border-gold/60 hover:text-gold hover:bg-gold/5 transition-all duration-300 cursor-pointer">
+                </Link>
+                <Link href={localize("/services/tender-review", lang)} className="inline-flex items-center justify-center gap-2 rounded-full border border-cream/15 text-cream/70 font-grotesk font-medium text-sm px-6 py-3.5 hover:border-gold/60 hover:text-gold hover:bg-gold/5 transition-all duration-300 cursor-pointer">
                   {h.ctaSecondary}
                 </Link>
               </motion.div>
@@ -229,7 +204,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
             <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.5, ease: SPRING }}
               className="hidden lg:flex items-center justify-center">
               <div className="w-full h-[min(570px,70vh)] bg-white/[0.025] border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(212,175,55,0.07)] flex flex-col">
-                {demo === "garage" ? <GarageVisual key="garage" lang={lang} /> : demo === "contractors" ? <ContractorDemos key="contractors" lang={lang} /> : <HeroVisual key="trades" lang={lang} />}
+                <TenderVisual lang={lang} />
               </div>
             </motion.div>
 
@@ -258,8 +233,8 @@ export default function HomePage({ lang }: { lang: Locale }) {
         {/* Top accent line */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
 
-        <div key={demo === "contractors" ? "stats-contractors" : "stats-default"} className="grid grid-cols-1 md:grid-cols-2">
-          {(demo === "contractors" ? c.statsContractors : c.stats).map((stat, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2">
+          {c.stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.08}>
               <div className={`relative overflow-hidden p-7 md:p-12 xl:p-20 border-b border-r border-white/[0.04] group hover:bg-[#0D0D0D] transition-colors duration-500 flex flex-col items-center justify-center min-h-[280px] ${i % 2 === 1 ? "border-r-0" : ""} ${i >= 2 ? "border-b-0" : ""}`}>
                 {/* Hover glow */}
@@ -308,7 +283,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {c.problems.items.map((item, i) => {
               const offset = ["lg:mt-0", "lg:mt-16", "lg:mt-8"][i];
-              const color = ["from-red-950/20 to-transparent", "from-amber-950/20 to-transparent", "from-orange-950/15 to-transparent"][i];
+              const color = "from-gold/[0.06] to-transparent";
               return (
                 <Reveal key={item.num} delay={i * 0.12} className={offset}>
                   <div className="relative bg-[#111111] border border-white/[0.05] hover:border-gold/45 hover:-translate-y-1.5 p-8 md:p-10 h-full min-h-[320px] flex flex-col transition-all duration-300 rounded-3xl overflow-hidden group">
@@ -361,55 +336,8 @@ export default function HomePage({ lang }: { lang: Locale }) {
               {c.services.headA}<br /><span className="text-gradient-gold">{c.services.headB}</span>
             </h2>
           </Reveal>
-          {/* Three core services */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {c.services.cards.map((card, i) => (
-              <Reveal key={card.num} delay={i * 0.1}>
-                <Link href={localize(card.href, lang)} className="block h-full group">
-                  <div className="relative bg-[#111111] border border-gold/18 group-hover:border-gold/50 p-7 h-full flex flex-col transition-all duration-300 rounded-3xl overflow-hidden group-hover:-translate-y-1.5 min-h-[360px]">
-                    <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold/45 to-transparent" />
-                    <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                      style={{ background: "radial-gradient(ellipse at 30% 0%, rgba(212,175,55,0.07) 0%, transparent 60%)" }} />
-                    <div className="relative z-10 flex flex-col h-full">
-                      <div className="flex items-start justify-between mb-5">
-                        <div className="inline-flex items-center gap-2 bg-gold/10 border border-gold/25 px-3 py-1.5 rounded-full">
-                          <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
-                          <span className="font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{card.tag}</span>
-                        </div>
-                        <span className="font-grotesk font-bold text-[48px] leading-none text-white/[0.08] group-hover:text-gold/22 transition-colors duration-500 select-none">{card.num}</span>
-                      </div>
-                      <h3 className="font-grotesk font-bold text-xl text-cream mb-2 tracking-tight group-hover:text-gold transition-colors duration-300">{card.title}</h3>
-                      <p className="font-cormorant text-sm text-gold/50 italic mb-3 leading-relaxed">{card.italic}</p>
-                      <p className="font-inter text-text-muted text-sm leading-relaxed mb-5 flex-1">{card.desc}</p>
-                      {/* Metric stats */}
-                      <div className="grid grid-cols-3 gap-2 mb-5 pt-4 border-t border-white/[0.04]">
-                        {card.stats.map((s) => (
-                          <div key={s.label} className="flex flex-col items-center bg-[#0A0A0A] border border-white/[0.05] group-hover:border-gold/15 rounded-xl py-2.5 transition-colors duration-300">
-                            <span className="font-grotesk font-bold text-sm text-gold leading-none">{s.val}</span>
-                            <span className="font-inter text-[9px] text-text-muted mt-1 text-center">{s.label}</span>
-                          </div>
-                        ))}
-                      </div>
-                      <ul className="space-y-2 mb-5">
-                        {card.features.map((f) => (
-                          <li key={f} className="flex items-center gap-3 font-inter text-xs text-text-muted group-hover:text-cream/60 transition-colors duration-300">
-                            <span className="w-1 h-1 rounded-full bg-gold flex-shrink-0" />{f}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="flex items-center gap-2 font-grotesk font-semibold text-sm text-gold/40 group-hover:text-gold transition-all duration-300">
-                        {c.services.learnMore}
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-
           {/* Contractor & manufacturer tools (new) */}
-          <Reveal className="mt-5">
+          <Reveal className="mb-5">
             <div className="relative bg-[#111111] border border-gold/35 p-7 md:p-10 rounded-3xl overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
               <div className="absolute inset-0 pointer-events-none"
@@ -463,27 +391,54 @@ export default function HomePage({ lang }: { lang: Locale }) {
               </div>
             </div>
           </Reveal>
-
-          {/* Garage quote builder, compact */}
-          <Reveal className="mt-5">
-            <div className="relative bg-[#111111] border border-white/[0.07] hover:border-gold/40 px-7 py-6 md:px-10 rounded-3xl transition-colors duration-300 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
-              <div className="flex-1">
-                <span className="font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] text-gold/80">{c.services.featured.badge}</span>
-                <h3 className="font-grotesk font-bold text-xl text-cream mt-1.5 mb-1 tracking-tight">{c.services.featured.title}</h3>
-                <p className="font-inter text-text-muted text-sm leading-relaxed">{c.services.featured.italic}</p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
-                <a href={MECHANIC_DEMO_URL} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center border border-gold/30 text-gold font-grotesk font-semibold text-sm px-6 py-3 rounded-full hover:bg-gold/10 hover:border-gold/60 transition-all duration-300">
-                  {c.services.featured.demoLabel}
-                </a>
-                <Link href={localize("/services/mechanic-quoting", lang)}
-                  className="inline-flex items-center justify-center text-cream/70 font-grotesk font-semibold text-sm px-4 py-3 hover:text-gold transition-colors duration-300">
-                  {c.services.featured.cta}
+          {/* Three core services */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {c.services.cards.map((card, i) => (
+              <Reveal key={card.num} delay={i * 0.1}>
+                <Link href={localize(card.href, lang)} className="block h-full group">
+                  <div className="relative bg-[#111111] border border-gold/18 group-hover:border-gold/50 p-7 h-full flex flex-col transition-all duration-300 rounded-3xl overflow-hidden group-hover:-translate-y-1.5 min-h-[360px]">
+                    <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-gold/45 to-transparent" />
+                    <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      style={{ background: "radial-gradient(ellipse at 30% 0%, rgba(212,175,55,0.07) 0%, transparent 60%)" }} />
+                    <div className="relative z-10 flex flex-col h-full">
+                      <div className="flex items-start justify-between mb-5">
+                        <div className="inline-flex items-center gap-2 bg-gold/10 border border-gold/25 px-3 py-1.5 rounded-full">
+                          <span className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+                          <span className="font-grotesk text-[10px] font-bold uppercase tracking-[0.2em] text-gold">{card.tag}</span>
+                        </div>
+                        <span className="font-grotesk font-bold text-[48px] leading-none text-white/[0.08] group-hover:text-gold/22 transition-colors duration-500 select-none">{card.num}</span>
+                      </div>
+                      <h3 className="font-grotesk font-bold text-xl text-cream mb-2 tracking-tight group-hover:text-gold transition-colors duration-300">{card.title}</h3>
+                      <p className="font-cormorant text-sm text-gold/50 italic mb-3 leading-relaxed">{card.italic}</p>
+                      <p className="font-inter text-text-muted text-sm leading-relaxed mb-5 flex-1">{card.desc}</p>
+                      {/* Metric stats */}
+                      <div className="grid grid-cols-3 gap-2 mb-5 pt-4 border-t border-white/[0.04]">
+                        {card.stats.map((s) => (
+                          <div key={s.label} className="flex flex-col items-center bg-[#0A0A0A] border border-white/[0.05] group-hover:border-gold/15 rounded-xl py-2.5 transition-colors duration-300">
+                            <span className="font-grotesk font-bold text-sm text-gold leading-none">{s.val}</span>
+                            <span className="font-inter text-[9px] text-text-muted mt-1 text-center">{s.label}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <ul className="space-y-2 mb-5">
+                        {card.features.map((f) => (
+                          <li key={f} className="flex items-center gap-3 font-inter text-xs text-text-muted group-hover:text-cream/60 transition-colors duration-300">
+                            <span className="w-1 h-1 rounded-full bg-gold flex-shrink-0" />{f}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex items-center gap-2 font-grotesk font-semibold text-sm text-gold/40 group-hover:text-gold transition-all duration-300">
+                        {c.services.learnMore}
+                      </div>
+                    </div>
+                  </div>
                 </Link>
-              </div>
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
+
+
+
 
           {/* See all services CTA */}
           <Reveal className="mt-10 text-center">

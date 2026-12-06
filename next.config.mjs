@@ -7,6 +7,8 @@ const nextConfig = {
         destination: "/services/ai-estimator",
         permanent: true,
       },
+      // Hungarian contractor pages moved to Hungarian URLs (2026-12-06)
+      { source: "/hu/services/tender-review", destination: "/hu/kiiras-ellenorzes", permanent: true },
     ];
   },
 };

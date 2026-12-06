@@ -1,9 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import type { Locale } from "@/lib/i18n";
-import { CALENDLY_URL } from "@/content/ui";
+import { localize } from "@/lib/i18n";
+import { ARTICLES } from "@/content/tudastar";
 import { ContractorDemos } from "@/components/ui/contractor-demos";
 
 const SPRING = [0.16, 1, 0.3, 1] as const;
@@ -19,14 +21,15 @@ const content: Record<Locale, {
   notTitle: string; not: string;
   forTitle: string; forList: string[];
   ctaTitleA: string; ctaTitleB: string; ctaSub: string; ctaBtn: string;
+  faqTitle: string; faq: { q: string; a: string }[];
 }> = {
   en: {
-    eyebrow: "New · For contractors & manufacturers",
-    h1a: "NOTHING LEFT OUT ",
-    h1b: "OF THE BID.",
+    eyebrow: "Tender & plan review for contractors",
+    h1a: "TENDER REVIEW, ",
+    h1b: "BEFORE YOU PRICE.",
     sub: "Two tools that check drawings, bills of quantities and tender packages before you price, and show you every difference, gap and open question, each one traced back to its source.",
-    ctaMain: "Book a Free Call →",
-    ctaNote: "Why no public demo? I show it on a real company's real documents, so it can't go on the website. On a call I'll walk you through it live, on one of your own past tenders if you like.",
+    ctaMain: "Free Trial on Your Own Documents →",
+    ctaNote: "The demo runs on sample data. Try it free on your own tender: on a short call, or on an excerpt you email over, in full confidence.",
     defTitle: "What Is Plan & Tender Review?",
     def: "Before a contractor or manufacturer can price a job, someone has to go through the whole package: drawings, specifications, the bill of quantities and the contract terms. They count, measure and cross-check by hand, often for days. On a fixed-price bid, every missed or miscounted item comes straight out of the margin. Plan & Tender Review does that first pass. It reads the package, measures and counts, compares the sources with each other, and hands your estimator a checked first version in Excel, with the source and the confidence next to every number. Your estimator reviews the differences and approves. Pricing stays your call.",
     toolsTitleA: "Two Tools, ",
@@ -89,16 +92,25 @@ const content: Record<Locale, {
     ],
     ctaTitleA: "LET'S RUN IT ON",
     ctaTitleB: "ONE OF YOUR JOBS",
-    ctaSub: "Book a short call and bring a past tender or plan set. I'll show you what the tool finds in it, and we'll see if it's worth it for you.",
-    ctaBtn: "Book a Free Call →",
+    ctaSub: "Bring a past tender or plan set. I'll show you what the tool finds in it, and we'll see if it's worth it for you. Free, confidential, no obligation.",
+    ctaBtn: "Start the Free Trial →",
+    faqTitle: "Frequently Asked Questions",
+    faq: [
+      { q: "How long does a tender review take?", a: "Reading and cross-checking a typical package takes minutes. On a real 60-item tender it took 110 seconds. Your estimator then reviews only the flagged and uncertain items." },
+      { q: "What files does it work with?", a: "PDF drawings, specifications, Excel item lists and contract documents. Poor-quality scanned PDFs give weaker results." },
+      { q: "Does it replace my estimator?", a: "No. It gives a checked first version that a person reviews and approves. Pricing stays your decision." },
+      { q: "Are my documents safe?", a: "I keep everything fully confidential, sign an NDA if you ask, and delete the files after the trial." },
+      { q: "Does it work for public tenders?", a: "Yes. The 60-item test run was a public furniture tender, with drawings, data sheets and an item list." },
+      { q: "How much does it cost?", a: "The trial is free. The price depends on the size and number of your jobs, so I give it after a short call." },
+    ],
   },
   hu: {
-    eyebrow: "Új · Kivitelezőknek és gyártóknak",
-    h1a: "EGY TÉTEL SEM MARAD KI ",
-    h1b: "AZ AJÁNLATBÓL.",
+    eyebrow: "Kiírás- és tervellenőrzés kivitelezőknek",
+    h1a: "KIÍRÁS-ELLENŐRZÉS, ",
+    h1b: "MIELŐTT BEÁRAZOD.",
     sub: "Két eszköz, amely árazás előtt átnézi a tervrajzokat, a költségvetést és az ajánlatkérést, és megmutat minden eltérést, hiányt és tisztázandó kérdést, mindegyiket a forrásával együtt.",
-    ctaMain: "Foglalj időpontot →",
-    ctaNote: "Miért nincs nyilvános demó? Egy valódi cég valódi anyagain mutatom be, ezért nem kerülhet a weboldalra. Egy hívásban élőben végigmegyünk rajta, akár a saját korábbi ajánlatkérésedre lefuttatva.",
+    ctaMain: "Ingyenes próba a saját anyagodon →",
+    ctaNote: "A demó mintaadatokkal fut. A saját kiírásodon ingyen kipróbálhatod: egy rövid hívásban vagy egy elküldött részleten, teljes titoktartással.",
     defTitle: "Mi az a terv- és kiírás-ellenőrzés?",
     def: "Mielőtt egy kivitelező vagy gyártó árat adhatna, valakinek végig kell néznie a teljes csomagot: a tervrajzokat, a műszaki leírást, a költségvetést vagy tételjegyzéket és a szerződéses feltételeket. Kézzel számol, mér és vet össze, sokszor napokig. Fix áras ajánlatnál minden kimaradt vagy elszámolt tétel egyenesen a hasznot viszi el. A terv- és kiírás-ellenőrzés ezt az első kört végzi el. Beolvassa a csomagot, mér és számol, összeveti a forrásokat egymással, és egy ellenőrzött első változatot ad át Excelben, minden szám mellett a forrással és azzal, mennyire biztos benne. A kollégád átnézi az eltéréseket, és jóváhagyja. Az árazás a te döntésed marad.",
     toolsTitleA: "Két eszköz, ",
@@ -161,8 +173,17 @@ const content: Record<Locale, {
     ],
     ctaTitleA: "PRÓBÁLJUK KI",
     ctaTitleB: "AZ EGYIK MUNKÁDON",
-    ctaSub: "Foglalj egy rövid hívást, és hozz egy korábbi ajánlatkérést vagy tervcsomagot. Megmutatom, mit talál benne az eszköz, és együtt eldöntjük, megéri-e neked.",
-    ctaBtn: "Foglalj időpontot →",
+    ctaSub: "Hozz egy korábbi ajánlatkérést vagy tervcsomagot. Megmutatom, mit talál benne az eszköz, és együtt eldöntjük, megéri-e neked. Ingyenes, bizalmas, kötelezettség nélkül.",
+    ctaBtn: "Indulhat az ingyenes próba →",
+    faqTitle: "Gyakori kérdések",
+    faq: [
+      { q: "Mennyi idő alatt nézi át a kiírást?", a: "Egy átlagos ajánlatkérés beolvasása és összevetése perceken belül megvan, egy valódi, 60 tételes kiírásnál 110 másodperc volt. Utána a kollégád csak a megjelölt és a bizonytalan tételeket nézi át." },
+      { q: "Milyen fájlokkal dolgozik?", a: "PDF tervlapokkal, műszaki leírásokkal, Excel tételjegyzékekkel és szerződéses dokumentumokkal. A rossz minőségű, beszkennelt PDF-eknél gyengébb az eredmény." },
+      { q: "Helyettesíti a költségvetés-készítőt?", a: "Nem. Egy ellenőrzött első változatot ad, amit ember néz át és hagy jóvá. Az árazás a te döntésed marad." },
+      { q: "Biztonságban van az anyagom?", a: "Teljes titoktartást vállalok, kérésre titoktartási nyilatkozatot is aláírok, a próba után pedig törlöm a fájlokat." },
+      { q: "Közbeszerzésnél is használható?", a: "Igen. A 60 tételes tesztfuttatás is egy bútor-közbeszerzés volt, tervrajzokkal, műszaki lapokkal és tételjegyzékkel." },
+      { q: "Mennyibe kerül?", a: "A próba ingyenes. Az ár a munkáid méretétől és számától függ, ezért egy rövid hívás után mondom meg." },
+    ],
   },
 };
 
@@ -189,9 +210,9 @@ export default function TenderReviewPage({ lang }: { lang: Locale }) {
               {c.sub}
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.65, ease: SPRING }}>
-              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-gold text-deep-black font-grotesk font-bold text-sm px-8 py-4 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-button-hover hover:-translate-y-0.5">
+              <Link href={localize("/free-trial", lang)} className="inline-flex items-center gap-2 bg-gold text-deep-black font-grotesk font-bold text-sm px-8 py-4 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-button-hover hover:-translate-y-0.5">
                 {c.ctaMain}
-              </a>
+              </Link>
               <p className="font-inter text-xs text-text-muted mt-4">{c.ctaNote}</p>
             </motion.div>
           </div>
@@ -312,6 +333,42 @@ export default function TenderReviewPage({ lang }: { lang: Locale }) {
         </div>
       </section>
 
+      {/* FAQ (also FAQPage schema) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }) }} />
+      <section className="py-24 bg-[#080808] border-t border-white/[0.04]">
+        <div className="max-w-[1000px] mx-auto px-6 sm:px-8 md:px-16">
+          <Reveal className="mb-10">
+            <h2 className="font-grotesk font-bold text-[clamp(32px,4vw,56px)] text-cream tracking-[-0.02em]">{c.faqTitle}</h2>
+          </Reveal>
+          <div className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
+            {c.faq.map((f) => (
+              <details key={f.q} className="group py-6">
+                <summary className="flex items-center justify-between gap-6 cursor-pointer list-none font-grotesk font-semibold text-lg text-cream group-open:text-gold transition-colors">
+                  {f.q}
+                  <span className="text-gold/60 text-2xl leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="font-inter text-text-muted text-base leading-relaxed mt-4 max-w-3xl">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          {lang === "hu" && (
+            <div className="mt-12">
+              <p className="font-grotesk text-[11px] font-bold uppercase tracking-[0.2em] text-cream/40 mb-4">A Tudástárból</p>
+              <ul className="space-y-3">
+                {ARTICLES.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={`/hu/tudastar/${a.slug}`} className="font-inter text-base text-cream/75 hover:text-gold underline decoration-gold/30 underline-offset-4">{a.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-32 bg-[#0A0A0A] text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.04]" style={{ background: "radial-gradient(ellipse at center, #D4AF37 0%, transparent 60%)" }} />
@@ -321,9 +378,9 @@ export default function TenderReviewPage({ lang }: { lang: Locale }) {
               {c.ctaTitleA}<br /><span className="text-gradient-gold">{c.ctaTitleB}</span>
             </h2>
             <p className="font-cormorant text-xl text-cream/50 font-light italic leading-relaxed mb-10">{c.ctaSub}</p>
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-gold text-deep-black font-grotesk font-bold text-base px-10 py-5 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-button-hover hover:-translate-y-1">
+            <Link href={localize("/free-trial", lang)} className="inline-flex items-center gap-3 bg-gold text-deep-black font-grotesk font-bold text-base px-10 py-5 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-button-hover hover:-translate-y-1">
               {c.ctaBtn}
-            </a>
+            </Link>
           </Reveal>
         </div>
       </section>

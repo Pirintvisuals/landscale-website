@@ -11,9 +11,9 @@ export const metadata: Metadata = {
     description:
       "Book a free call or send a message, replies usually the same day.",
     type: "website",
-    url: "https://landscale.agency/contact",
+    url: "https://www.landscale.agency/contact",
     siteName: "Landscale Agency",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

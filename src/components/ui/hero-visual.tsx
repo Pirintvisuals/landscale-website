@@ -185,8 +185,8 @@ export function HeroVisual({ lang = "en" }: { lang?: Locale }) {
         </div>
         <div className="flex items-center gap-1.5">
           <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="font-inter text-[9px] text-emerald-400">{c.active}</span>
+            className="w-1.5 h-1.5 rounded-full bg-gold" />
+          <span className="font-inter text-[9px] text-gold">{c.active}</span>
         </div>
       </div>
 

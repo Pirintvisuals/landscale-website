@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Googlebot",      allow: "/" },
       { userAgent: "bingbot",        allow: "/" },
     ],
-    sitemap: "https://landscale.agency/sitemap.xml",
-    host: "https://landscale.agency",
+    sitemap: "https://www.landscale.agency/sitemap.xml",
+    host: "https://www.landscale.agency",
   };
 }

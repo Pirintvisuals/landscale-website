@@ -5,11 +5,11 @@ export const metadata: Metadata = {
   description:
     "AI árajánló, AI chatbot, weboldal készítés és helyi SEO vállalkozásoknak. Automatizáld az érdeklődők szűrését, és ne pazarolj időt a komolytalanokra.",
   alternates: {
-    canonical: "https://landscale.agency/hu/services",
+    canonical: "https://www.landscale.agency/hu/services",
     languages: {
-      en: "https://landscale.agency/services",
-      hu: "https://landscale.agency/hu/services",
-      "x-default": "https://landscale.agency/services",
+      en: "https://www.landscale.agency/services",
+      hu: "https://www.landscale.agency/hu/services",
+      "x-default": "https://www.landscale.agency/services",
     },
   },
   openGraph: {
@@ -17,10 +17,10 @@ export const metadata: Metadata = {
     description:
       "AI árajánló, AI chatbot, weboldal készítés és helyi SEO vállalkozásoknak.",
     type: "website",
-    url: "https://landscale.agency/hu/services",
+    url: "https://www.landscale.agency/hu/services",
     siteName: "Landscale Agency",
     locale: "hu_HU",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

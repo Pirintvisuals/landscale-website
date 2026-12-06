@@ -4,9 +4,9 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://landscale.agency" },
-    { "@type": "ListItem", position: 2, name: "Services", item: "https://landscale.agency/services" },
-    { "@type": "ListItem", position: 3, name: "Local SEO", item: "https://landscale.agency/services/seo-marketing" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.landscale.agency" },
+    { "@type": "ListItem", position: 2, name: "Services", item: "https://www.landscale.agency/services" },
+    { "@type": "ListItem", position: 3, name: "Local SEO", item: "https://www.landscale.agency/services/seo-marketing" },
   ],
 };
 
@@ -15,8 +15,8 @@ const serviceSchema = {
   "@type": "ProfessionalService",
   name: "Local SEO for Tradesmen & Contractors",
   description: "Local SEO services for trade and construction businesses. Rank #1 when clients search for your trade near me. Attract premium clients from your area.",
-  provider: { "@type": "Organization", name: "Landscale Agency", url: "https://landscale.agency" },
-  url: "https://landscale.agency/services/seo-marketing",
+  provider: { "@type": "Organization", name: "Landscale Agency", url: "https://www.landscale.agency" },
+  url: "https://www.landscale.agency/services/seo-marketing",
   areaServed: ["GB", "Worldwide"],
 };
 
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
     "Local SEO for trade and construction businesses. Rank #1 when local clients search for your trade. Attract premium clients from your area.",
   keywords:
     "local SEO tradesmen UK, roofer SEO, contractor SEO UK, rank roofers near me, construction company local SEO, tradesman Google ranking",
-  alternates: { canonical: "https://landscale.agency/services/seo-marketing" },
+  alternates: { canonical: "https://www.landscale.agency/services/seo-marketing" },
   openGraph: {
     title: "Local SEO for Tradesmen & Contractors | Landscale",
     description:
       "Local SEO for trade and construction businesses. Rank #1 when local clients search for your trade. Attract premium clients from your area.",
     type: "website",
-    url: "https://landscale.agency/services/seo-marketing",
+    url: "https://www.landscale.agency/services/seo-marketing",
     siteName: "Landscale Agency",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

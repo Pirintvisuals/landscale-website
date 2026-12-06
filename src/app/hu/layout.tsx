@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI árajánló asszisztens és AI recepciós cégeknek | Landscale",
+  title: "Kiírás-ellenőrzés és ajánlat-előkészítés kivitelezőknek | Landscale",
   description:
-    "AI árajánló asszisztens, AI recepciós és terv- és kiírás-ellenőrzés szakipari és építőipari cégeknek. Azonnali árbecslés, minden hívás felvéve, egy tétel sem marad ki.",
+    "Ajánlatkérés, tételjegyzék és tervrajz átnézése árazás előtt: hibák, hiányzó tételek, ellentmondások és kérdéslevél, forrással. Ingyenes próba a saját anyagodon.",
   keywords:
     "AI árajánló, automatikus árajánlat rendszer, AI recepciós, tervolvasó, mennyiségkimutatás AI, költségvetés ellenőrzés, ajánlat-előkészítés, közbeszerzés ajánlat, építőipar weboldal, webdesign Magyarország",
   alternates: {
-    canonical: "https://landscale.agency/hu",
+    canonical: "https://www.landscale.agency/hu",
     languages: {
-      "hu": "https://landscale.agency/hu",
-      "en": "https://landscale.agency",
-      "x-default": "https://landscale.agency",
+      "hu": "https://www.landscale.agency/hu",
+      "en": "https://www.landscale.agency",
+      "x-default": "https://www.landscale.agency",
     },
   },
   openGraph: {
-    title: "AI árajánló asszisztens és AI recepciós cégeknek | Landscale",
+    title: "Kiírás-ellenőrzés és ajánlat-előkészítés kivitelezőknek | Landscale",
     description:
-      "Vége a komolytalan érdeklődőknek. AI-alapú rendszer, ami 24/7 szűri a leadeket, azonnali árajánlatot ad, és csak a komoly megrendelőket engedi át hozzád.",
+      "Gyorsabb és biztosabb ajánlatadás: a kiírás hibái, hiányzó tételei és ellentmondásai még beárazás előtt, forrással. Ingyenes próba a saját anyagodon.",
     type: "website",
-    url: "https://landscale.agency/hu",
+    url: "https://www.landscale.agency/hu",
     siteName: "Landscale Agency",
     locale: "hu_HU",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

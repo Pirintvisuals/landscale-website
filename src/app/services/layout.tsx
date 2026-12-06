@@ -6,15 +6,15 @@ export const metadata: Metadata = {
     "AI Estimator, AI Chatbot, Website Design & Local SEO for trade and construction businesses. Automate lead qualification and stop wasting time on bad leads.",
   keywords:
     "AI estimator tradesmen, AI chatbot roofers, contractor website design UK, local SEO tradesmen, lead automation construction UK, remodelling business automation",
-  alternates: { canonical: "https://landscale.agency/services" },
+  alternates: { canonical: "https://www.landscale.agency/services" },
   openGraph: {
     title: "Landscale Services, AI Lead Qualification for Tradesmen",
     description:
       "AI Estimator, AI Chatbot, Website Design & Local SEO for trade and construction businesses. Automate lead qualification and stop wasting time on bad leads.",
     type: "website",
-    url: "https://landscale.agency/services",
+    url: "https://www.landscale.agency/services",
     siteName: "Landscale Agency",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

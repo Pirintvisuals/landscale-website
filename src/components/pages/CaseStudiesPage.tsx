@@ -18,9 +18,9 @@ type Project = {
 
 const content = {
   en: {
-    eyebrow: "Live Work",
+    eyebrow: "Featured Projects",
     h1: ["BUILT BY ME.", "LIVE RIGHT NOW."],
-    heroSub: "Nine live projects you can open and explore right now, including four AI quoting assistants in production. Real websites, real businesses, all built by Landscale.",
+    heroSub: "A selection of my work, not the full list: nine featured projects you can open and explore right now, including four AI quoting assistants in production. Real websites, real businesses, all built by Landscale.",
     whatBuilt: "What Was Built",
     mobile: "Mobile", optimized: "Optimized",
     viewLive: "View Live Site →",
@@ -44,9 +44,9 @@ const content = {
     ] as Project[],
   },
   hu: {
-    eyebrow: "Éles munkák",
+    eyebrow: "Kiemelt projektek",
     h1: ["ÉN ÉPÍTETTEM.", "ÉLESBEN FUT MOST IS."],
-    heroSub: "Kilenc éles projekt, amit most is megnyithatsz és kipróbálhatsz, köztük négy működő AI árajánló asszisztens. Valódi weboldalak, valódi vállalkozások, mind a Landscale munkája.",
+    heroSub: "Ez nem az összes munkám, hanem egy válogatás: kilenc kiemelt projekt, amit most is megnyithatsz és kipróbálhatsz, köztük négy működő AI árajánló asszisztens. Valódi weboldalak, valódi vállalkozások, mind a Landscale munkája.",
     whatBuilt: "Mi épült meg",
     mobile: "Mobil", optimized: "Optimalizált",
     viewLive: "Nézd meg élesben →",

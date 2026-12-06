@@ -199,8 +199,8 @@ export function GarageVisual({ lang = "en" }: { lang?: Locale }) {
         </div>
         <div className="flex items-center gap-1.5">
           <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="font-inter text-[9px] text-emerald-400">{c.active}</span>
+            className="w-1.5 h-1.5 rounded-full bg-gold" />
+          <span className="font-inter text-[9px] text-gold">{c.active}</span>
         </div>
       </div>
 
@@ -412,7 +412,7 @@ function RecommendedPart({ c, part }: { c: (typeof CONTENT)[Locale]; part: strin
           style={{ background: "#D4AF37" }}>{c.recommended}</span>
         <p className="font-mono font-bold text-[10px] text-[#F5F1E8]/90">{part}</p>
       </div>
-      <span className="font-inter text-[8px] text-emerald-400/90 rounded px-1.5 py-0.5" style={{ background: "rgba(52,211,153,0.1)" }}>{c.ownBrand}</span>
+      <span className="font-inter text-[8px] text-gold/90 rounded px-1.5 py-0.5" style={{ background: "rgba(212,175,55,0.1)" }}>{c.ownBrand}</span>
     </div>
   );
 }

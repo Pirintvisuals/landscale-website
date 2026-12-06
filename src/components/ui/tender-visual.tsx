@@ -175,10 +175,11 @@ const GOLD_CARD = {
   border: "1px solid rgba(212,175,55,0.35)",
 };
 const PLAIN_CARD = { background: "rgba(245,241,232,0.03)", border: "1px solid rgba(245,241,232,0.07)" };
-const RED = "#E5484D";
-const AMBER = "#F5B83D";
-const GREEN = "#34D399";
-const SHOP_COLORS = ["#D4AF37", "#9CA3AF", "#C9A96E", "#E58E6B", "#60A5FA"];
+// Site palette: gold + cream, with one muted red kept only for errors.
+const RED = "#D9675F";
+const AMBER = "#E8CF7A"; // light gold, for "check this"
+const GREEN = "#D4AF37"; // gold, for approved / done
+const SHOP_COLORS = ["#D4AF37", "#F5F1E8", "#B8941F", "#A8A8A8", "#E8CF7A"]; // gold and cream shades only
 
 export function TenderVisual({ lang = "en" }: { lang?: Locale }) {
   const c = CONTENT[lang];
@@ -208,8 +209,8 @@ export function TenderVisual({ lang = "en" }: { lang?: Locale }) {
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="font-inter text-[9px] text-emerald-400">{c.active}</span>
+          <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="w-1.5 h-1.5 rounded-full bg-gold" />
+          <span className="font-inter text-[9px] text-gold">{c.active}</span>
         </div>
       </div>
 
@@ -254,7 +255,7 @@ export function TenderVisual({ lang = "en" }: { lang?: Locale }) {
                   {c.attachments.map(([name, meta], i) => (
                     <motion.div key={name} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.15 }}
                       className="rounded-md px-2 py-1.5 flex items-center gap-1.5" style={PLAIN_CARD}>
-                      {name.endsWith(".xlsx") ? <FileSpreadsheet size={11} className="text-emerald-400/80 flex-shrink-0" /> : <FileText size={11} className="text-[#D4AF37]/70 flex-shrink-0" />}
+                      {name.endsWith(".xlsx") ? <FileSpreadsheet size={11} className="text-cream/60 flex-shrink-0" /> : <FileText size={11} className="text-[#D4AF37]/70 flex-shrink-0" />}
                       <span className="font-inter text-[9px] text-[#F5F1E8]/80 truncate flex-1">{name}</span>
                       <span className="font-inter text-[7.5px] text-[#F5F1E8]/35">{meta}</span>
                     </motion.div>
@@ -270,11 +271,11 @@ export function TenderVisual({ lang = "en" }: { lang?: Locale }) {
                 {c.attachments.map(([name, meta], i) => (
                   <motion.div key={name} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.12 }}
                     className="rounded-lg px-3 py-1.5 flex items-center gap-2.5" style={PLAIN_CARD}>
-                    {name.endsWith(".xlsx") ? <FileSpreadsheet size={12} className="text-emerald-400/80 flex-shrink-0" /> : <FileText size={12} className="text-[#D4AF37]/70 flex-shrink-0" />}
+                    {name.endsWith(".xlsx") ? <FileSpreadsheet size={12} className="text-cream/60 flex-shrink-0" /> : <FileText size={12} className="text-[#D4AF37]/70 flex-shrink-0" />}
                     <span className="font-inter text-[10px] text-[#F5F1E8]/80 flex-1 truncate">{name}</span>
                     <span className="font-inter text-[8px] text-[#F5F1E8]/35">{meta}</span>
                     <motion.span initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5 + i * 0.35 }}>
-                      <Check size={11} className="text-emerald-400" strokeWidth={3} />
+                      <Check size={11} className="text-gold" strokeWidth={3} />
                     </motion.span>
                   </motion.div>
                 ))}
@@ -296,16 +297,16 @@ export function TenderVisual({ lang = "en" }: { lang?: Locale }) {
               <>
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 font-grotesk font-bold text-[10.5px] text-[#F5F1E8]/90"><AlertTriangle size={12} style={{ color: RED }} />{c.errHead}</span>
-                  <span className="font-inter text-[8.5px] font-semibold rounded px-1.5 py-0.5" style={{ color: RED, background: "rgba(229,72,77,0.12)" }}>{c.errCounts}</span>
+                  <span className="font-inter text-[8.5px] font-semibold rounded px-1.5 py-0.5" style={{ color: RED, background: "rgba(217,103,95,0.12)" }}>{c.errCounts}</span>
                 </div>
                 {c.errors.map((e, i) => {
                   const decided = p >= 4;
                   const ok = e.decision === "ok";
-                  const confColor = e.conf >= 90 ? RED : e.conf >= 80 ? AMBER : "#9CA3AF";
+                  const confColor = e.conf >= 90 ? RED : e.conf >= 80 ? AMBER : "#A8A8A8";
                   return (
                     <motion.div key={e.item} initial={{ opacity: 0, x: -8 }} animate={{ opacity: decided && !ok ? 0.45 : 1, x: 0 }} transition={{ delay: decided ? i * 0.3 : i * 0.3 }}
                       className="rounded-lg px-2.5 py-1.5 transition-colors duration-500"
-                      style={decided && ok ? { background: "rgba(52,211,153,0.06)", border: "1px solid rgba(52,211,153,0.3)" } : { ...PLAIN_CARD, borderLeft: `2px solid ${confColor}` }}>
+                      style={decided && ok ? { background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.3)" } : { ...PLAIN_CARD, borderLeft: `2px solid ${confColor}` }}>
                       <div className="flex items-center gap-1.5">
                         <span className="font-inter text-[8px] font-bold rounded px-1 py-px flex-shrink-0" style={{ color: confColor, background: `${confColor}22` }}>{e.conf}%</span>
                         <span className="font-grotesk font-bold text-[9.5px] text-[#F5F1E8]/90 flex-shrink-0">{e.type}</span>
@@ -404,8 +405,8 @@ export function TenderVisual({ lang = "en" }: { lang?: Locale }) {
                       <span className="font-semibold" style={{ color: GREEN }}>{c.revNew}</span>
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
-                      <span className="font-inter text-[8px] font-semibold rounded px-1.5 py-0.5" style={{ color: AMBER, background: "rgba(245,184,61,0.12)" }}>{c.revPrice}</span>
-                      <span className="flex items-center gap-0.5 font-inter text-[8px] font-semibold rounded px-1.5 py-0.5" style={{ color: GREEN, background: "rgba(52,211,153,0.1)" }}><Check size={8} strokeWidth={3} />{c.revFlagged}</span>
+                      <span className="font-inter text-[8px] font-semibold rounded px-1.5 py-0.5" style={{ color: AMBER, background: "rgba(232,207,122,0.12)" }}>{c.revPrice}</span>
+                      <span className="flex items-center gap-0.5 font-inter text-[8px] font-semibold rounded px-1.5 py-0.5" style={{ color: GREEN, background: "rgba(212,175,55,0.1)" }}><Check size={8} strokeWidth={3} />{c.revFlagged}</span>
                     </div>
                   </motion.div>
                 </div>
@@ -434,7 +435,7 @@ export function TenderVisual({ lang = "en" }: { lang?: Locale }) {
                     <span className="font-grotesk font-bold text-[14px] text-[#F5F1E8]">{c.priceTotal}</span>
                   </motion.div>
                   <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.9 }}
-                    className="flex items-center gap-1 font-inter text-[8.5px] text-emerald-400/90"><Check size={9} strokeWidth={3} />{c.priceApprove}</motion.p>
+                    className="flex items-center gap-1 font-inter text-[8.5px] text-gold/90"><Check size={9} strokeWidth={3} />{c.priceApprove}</motion.p>
                 </div>
                 <motion.div
                   animate={p === 9 ? { boxShadow: ["0 0 0px rgba(212,175,55,0)", "0 0 18px rgba(212,175,55,0.55)", "0 0 0px rgba(212,175,55,0)"] } : {}}

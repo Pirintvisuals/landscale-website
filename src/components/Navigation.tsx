@@ -5,12 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ArrowRight, X, Menu, Zap, MessageCircle, Globe, TrendingUp, Car, FileSearch, PhoneCall } from "lucide-react";
+import { ChevronDown, ArrowRight, X, Menu, Zap, MessageCircle, Globe, TrendingUp, PhoneCall } from "lucide-react";
 import { localeFromPathname, localize, toEnglishPath } from "@/lib/i18n";
 import LanguageSwitch from "./LanguageSwitch";
-import { CALENDLY_URL, NAV, PHONE } from "@/content/ui";
+import { NAV, PHONE } from "@/content/ui";
 
-const serviceIcons = [Zap, FileSearch, PhoneCall, Car, MessageCircle, Globe, TrendingUp];
+const serviceIcons = [Zap, PhoneCall, MessageCircle, Globe, TrendingUp];
 
 const SPRING = [0.16, 1, 0.3, 1] as const;
 
@@ -31,7 +31,14 @@ export default function Navigation() {
   const relPath = toEnglishPath(pathname);
   const services = t.services.map((s, i) => ({ ...s, Icon: serviceIcons[i] }));
   const homeHref = localize("/", lang);
-  const isServicesActive = relPath.startsWith("/services");
+  const isPrimaryActive = relPath === t.primary.href;
+  const isServicesActive = relPath.startsWith("/services") && !isPrimaryActive;
+  /** Active if we're on the link's page or inside its section (e.g. a Tudástár article). */
+  const isActive = (href: string) => {
+    const l = localize(href, lang);
+    return pathname === l || pathname.startsWith(l + "/");
+  };
+  const ctaHref = localize("/free-trial", lang);
 
   useEffect(() => { setMenuOpen(false); setMobileServicesOpen(false); }, [pathname]);
 
@@ -91,14 +98,14 @@ export default function Navigation() {
           {/* ── Desktop Nav ── */}
           <nav className="hidden xl:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2">
 
-            {/* Home */}
-            <Link href={homeHref}
+            {/* Contractors first (the logo already links home) */}
+            <Link href={localize(t.primary.href, lang)}
               className={`relative px-4 py-2 rounded-full font-grotesk text-sm font-semibold tracking-wide transition-all duration-200 ${
-                relPath === "/"
+                isPrimaryActive
                   ? "bg-gold text-deep-black shadow-[0_0_16px_rgba(212,175,55,0.45)]"
-                  : "text-cream/60 hover:text-cream hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
+                  : "text-gold hover:text-gold hover:bg-gold/[0.08] border border-gold/30 hover:border-gold/60"
               }`}>
-              {t.links[0].label}
+              {t.primary.label}
             </Link>
 
             {/* Services dropdown */}
@@ -111,7 +118,7 @@ export default function Navigation() {
                     ? "bg-gold text-deep-black shadow-[0_0_16px_rgba(212,175,55,0.45)]"
                     : "text-cream/60 hover:text-cream hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
                 }`}>
-                {lang === "hu" ? "Szolgáltatások" : "Services"}
+                {t.servicesLabel}
                 <motion.span animate={{ rotate: servicesOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
                   <ChevronDown size={13} className="opacity-70 mt-px" />
                 </motion.span>
@@ -168,10 +175,10 @@ export default function Navigation() {
             </div>
 
             {/* Case Studies, About, Contact */}
-            {t.links.slice(1).map((link) => (
+            {t.links.map((link) => (
               <Link key={link.href} href={localize(link.href, lang)}
                 className={`relative px-4 py-2 rounded-full font-grotesk text-sm font-semibold tracking-wide transition-all duration-200 ${
-                  relPath === link.href
+                  isActive(link.href)
                     ? "bg-gold text-deep-black shadow-[0_0_16px_rgba(212,175,55,0.45)]"
                     : "text-cream/60 hover:text-cream hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]"
                 }`}>
@@ -184,11 +191,11 @@ export default function Navigation() {
           {/* ── Right side: language toggle + CTA ── */}
           <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
             <LanguageSwitch pathname={pathname} lang={lang} />
-            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer"
+            <Link href={ctaHref}
               className="inline-flex items-center gap-2 bg-gold text-deep-black font-grotesk font-bold text-sm px-5 py-2.5 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-[0_0_24px_rgba(212,175,55,0.45)] hover:-translate-y-0.5">
               {t.messageMe}
               <ArrowRight size={14} />
-            </a>
+            </Link>
           </div>
 
           {/* ── Mobile: language switch + menu toggle ── */}
@@ -227,8 +234,17 @@ export default function Navigation() {
               <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05, ease: SPRING }}>
                 <Link href={homeHref}
                   className={`flex items-center justify-between py-5 border-b border-white/[0.05] group ${relPath === "/" ? "text-gold" : "text-cream/80 hover:text-cream"}`}>
-                  <span className="font-grotesk font-bold text-3xl">{t.links[0].label}</span>
+                  <span className="font-grotesk font-bold text-3xl">{t.home}</span>
                   <ArrowRight size={18} className={`transition-all duration-200 group-hover:translate-x-1 ${relPath === "/" ? "text-gold" : "text-cream/20 group-hover:text-gold/50"}`} />
+                </Link>
+              </motion.div>
+
+              {/* Contractors */}
+              <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08, ease: SPRING }}>
+                <Link href={localize(t.primary.href, lang)}
+                  className={`flex items-center justify-between py-5 border-b border-white/[0.05] group ${isPrimaryActive ? "text-gold" : "text-gold/85 hover:text-gold"}`}>
+                  <span className="font-grotesk font-bold text-3xl">{t.primary.label}</span>
+                  <ArrowRight size={18} className="text-gold/50 transition-all duration-200 group-hover:translate-x-1" />
                 </Link>
               </motion.div>
 
@@ -237,7 +253,7 @@ export default function Navigation() {
                 <button
                   onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
                   className={`w-full flex items-center justify-between py-5 border-b ${mobileServicesOpen ? "border-transparent" : "border-white/[0.05]"} ${isServicesActive ? "text-gold" : "text-cream/80"}`}>
-                  <span className="font-grotesk font-bold text-3xl">{lang === "hu" ? "Szolgáltatások" : "Services"}</span>
+                  <span className="font-grotesk font-bold text-3xl">{t.servicesLabel}</span>
                   <motion.span animate={{ rotate: mobileServicesOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
                     <ChevronDown size={20} className="opacity-50" />
                   </motion.span>
@@ -280,23 +296,23 @@ export default function Navigation() {
               </motion.div>
 
               {/* Other links */}
-              {t.links.slice(1).map((link, i) => (
+              {t.links.map((link, i) => (
                 <motion.div key={link.href} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.27 + i * 0.06, ease: SPRING }}>
                   <Link href={localize(link.href, lang)}
-                    className={`flex items-center justify-between py-5 border-b border-white/[0.05] group ${relPath === link.href ? "text-gold" : "text-cream/80 hover:text-cream"}`}>
+                    className={`flex items-center justify-between py-5 border-b border-white/[0.05] group ${isActive(link.href) ? "text-gold" : "text-cream/80 hover:text-cream"}`}>
                     <span className="font-grotesk font-bold text-3xl">{link.label}</span>
-                    <ArrowRight size={18} className={`transition-all duration-200 group-hover:translate-x-1 ${relPath === link.href ? "text-gold" : "text-cream/20 group-hover:text-gold/50"}`} />
+                    <ArrowRight size={18} className={`transition-all duration-200 group-hover:translate-x-1 ${isActive(link.href) ? "text-gold" : "text-cream/20 group-hover:text-gold/50"}`} />
                   </Link>
                 </motion.div>
               ))}
 
               {/* CTA */}
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.48, ease: SPRING }} className="mt-8 space-y-4">
-                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer"
+                <Link href={ctaHref}
                   className="flex items-center justify-center gap-3 bg-gold text-deep-black font-grotesk font-bold text-base px-8 py-4 btn-shine hover:bg-bright-gold transition-all duration-300">
                   {t.messageMeLong}
                   <ArrowRight size={16} />
-                </a>
+                </Link>
                 <div className="text-center space-y-1">
                   <a href={phone.href} className="block font-grotesk font-semibold text-sm text-gold/70 hover:text-gold transition-colors">{phone.display}</a>
                   <p className="font-inter text-text-muted text-xs">milan@landscale.net</p>

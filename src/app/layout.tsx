@@ -27,7 +27,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://landscale.agency"),
+  metadataBase: new URL("https://www.landscale.agency"),
   robots: {
     index: true,
     follow: true,
@@ -39,35 +39,35 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  title: "Landscale, AI Quoting Assistants & AI Receptionists for Trades",
+  title: "Landscale, Tender & Plan Review for Contractors",
   description:
-    "AI quoting assistants, AI receptionists and plan & tender review for trade and construction businesses. Instant estimates, every call answered, nothing left out of the bid.",
+    "Tender, item list and drawing review before you price: errors, missing items and contradictions, each with its source, plus your clarification letter. Free trial on your own documents.",
   keywords:
     "AI quoting assistant, AI estimator for tradesmen, AI receptionist CRM, plan and tender review, quantity takeoff AI, bill of quantities check, contractor website design, instant quote tool construction",
   alternates: {
-    canonical: "https://landscale.agency",
+    canonical: "https://www.landscale.agency",
     languages: {
-      "en": "https://landscale.agency",
-      "hu": "https://landscale.agency/hu",
-      "x-default": "https://landscale.agency",
+      "en": "https://www.landscale.agency",
+      "hu": "https://www.landscale.agency/hu",
+      "x-default": "https://www.landscale.agency",
     },
   },
   openGraph: {
-    title: "Landscale, AI Quoting Assistants & AI Receptionists for Trades",
+    title: "Landscale, Tender & Plan Review for Contractors",
     description:
-      "AI quoting assistants, AI receptionists and plan & tender review for trade and construction businesses. Instant estimates, every call answered, nothing left out of the bid.",
+      "Tender, item list and drawing review before you price: errors, missing items and contradictions, each with its source, plus your clarification letter. Free trial on your own documents.",
     type: "website",
-    url: "https://landscale.agency",
+    url: "https://www.landscale.agency",
     siteName: "Landscale Agency",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency, AI Lead Qualification for Tradesmen" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency, AI Lead Qualification for Tradesmen" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Landscale, AI Quoting Assistants & AI Receptionists for Trades",
-    description: "Instant quotes, automatic lead filtering, 20+ hours saved weekly.",
-    images: ["https://landscale.agency/og.png"],
+    title: "Landscale, Tender & Plan Review for Contractors",
+    description: "Bid prep, faster and safer: tender errors and missing items caught before you price.",
+    images: ["https://www.landscale.agency/og.png"],
   },
-  authors: [{ name: "Milan Pirint", url: "https://landscale.agency/about" }],
+  authors: [{ name: "Milan Pirint", url: "https://www.landscale.agency/about" }],
   creator: "Milan Pirint",
   publisher: "Landscale Agency",
   icons: {
@@ -90,8 +90,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "Landscale Agency",
-    url: "https://landscale.agency",
-    logo: "https://landscale.agency/logo-schema.png",
+    url: "https://www.landscale.agency",
+    logo: "https://www.landscale.agency/logo-schema.png",
     description: "AI quoting assistants, AI receptionists, plan & tender review and websites for trade, construction and service businesses.",
     email: "milan@landscale.net",
     founder: { "@type": "Person", name: "Milán Pirint" },
@@ -108,10 +108,10 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Landscale Agency",
-    url: "https://landscale.agency",
+    url: "https://www.landscale.agency",
     potentialAction: {
       "@type": "SearchAction",
-      target: "https://landscale.agency/?q={search_term_string}",
+      target: "https://www.landscale.agency/?q={search_term_string}",
       "query-input": "required name=search_term_string",
     },
   };

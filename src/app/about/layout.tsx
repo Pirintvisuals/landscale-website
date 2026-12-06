@@ -8,9 +8,9 @@ const personSchema = {
   worksFor: {
     "@type": "Organization",
     name: "Landscale Agency",
-    url: "https://landscale.agency",
+    url: "https://www.landscale.agency",
   },
-  url: "https://landscale.agency/about",
+  url: "https://www.landscale.agency/about",
   email: "milan@landscale.net",
   sameAs: [
     "https://www.instagram.com/pirintmilan/",
@@ -32,15 +32,15 @@ export const metadata: Metadata = {
     "Milán Pirint, founder of Landscale: AI quoting assistants, AI receptionists and plan & tender review for trade and construction businesses.",
   keywords:
     "Landscale about, Milán Pirint, AI quoting assistant, AI receptionist, plan and tender review, contractor web design",
-  alternates: { canonical: "https://landscale.agency/about" },
+  alternates: { canonical: "https://www.landscale.agency/about" },
   openGraph: {
     title: "About Landscale, AI & Web Design for Tradesmen",
     description:
       "Milán Pirint, founder of Landscale: AI quoting assistants, AI receptionists and plan & tender review for trade and construction businesses.",
     type: "website",
-    url: "https://landscale.agency/about",
+    url: "https://www.landscale.agency/about",
     siteName: "Landscale Agency",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

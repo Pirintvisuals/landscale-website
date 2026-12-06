@@ -5,21 +5,21 @@ export const metadata: Metadata = {
   description:
     "AI chatbot, ami 0–24 minősíti a weboldalad látogatóit: ellenőrzi a keretet, a helyszínt és a határidőt, kiszűri a komolytalanokat, a komoly érdeklődőket egyből hozzád küldi.",
   alternates: {
-    canonical: "https://landscale.agency/hu/services/ai-chatbot",
+    canonical: "https://www.landscale.agency/hu/services/ai-chatbot",
     languages: {
-      en: "https://landscale.agency/services/ai-chatbot",
-      hu: "https://landscale.agency/hu/services/ai-chatbot",
-      "x-default": "https://landscale.agency/services/ai-chatbot",
+      en: "https://www.landscale.agency/services/ai-chatbot",
+      hu: "https://www.landscale.agency/hu/services/ai-chatbot",
+      "x-default": "https://www.landscale.agency/services/ai-chatbot",
     },
   },
   openGraph: {
     title: "AI Chatbot, érdeklődő-minősítés 0–24 | Landscale",
     description: "Kiszűri a komolytalanokat, a komoly érdeklődőket egyből hozzád küldi, 0–24.",
     type: "website",
-    url: "https://landscale.agency/hu/services/ai-chatbot",
+    url: "https://www.landscale.agency/hu/services/ai-chatbot",
     siteName: "Landscale Agency",
     locale: "hu_HU",
-    images: [{ url: "https://landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
 };
 

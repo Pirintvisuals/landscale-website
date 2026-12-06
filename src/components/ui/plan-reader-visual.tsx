@@ -135,9 +135,10 @@ const GOLD_CARD = {
   border: "1px solid rgba(212,175,55,0.35)",
 };
 const PLAIN_CARD = { background: "rgba(245,241,232,0.03)", border: "1px solid rgba(245,241,232,0.07)" };
-const RED = "#E5484D";
-const AMBER = "#F5B83D";
-const GREEN = "#34D399";
+// Site palette: gold + cream, with one muted red kept only for errors.
+const RED = "#D9675F";
+const AMBER = "#E8CF7A"; // light gold, for "check this"
+const GREEN = "#D4AF37"; // gold, for approved / done
 
 export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
   const c = CONTENT[lang];
@@ -166,8 +167,8 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
           </div>
         </div>
         <div className="flex items-center gap-1.5">
-          <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="font-inter text-[9px] text-emerald-400">{c.active}</span>
+          <motion.div animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="w-1.5 h-1.5 rounded-full bg-gold" />
+          <span className="font-inter text-[9px] text-gold">{c.active}</span>
         </div>
       </div>
 
@@ -204,7 +205,7 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
                 {c.files.map(([name, meta], i) => (
                   <motion.div key={name} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.18 }}
                     className="rounded-lg px-3 py-1.5 flex items-center gap-2.5" style={PLAIN_CARD}>
-                    {name.endsWith(".xlsx") ? <FileSpreadsheet size={12} className="text-emerald-400/80 flex-shrink-0" /> : <FileText size={12} className="text-[#D4AF37]/70 flex-shrink-0" />}
+                    {name.endsWith(".xlsx") ? <FileSpreadsheet size={12} className="text-cream/60 flex-shrink-0" /> : <FileText size={12} className="text-[#D4AF37]/70 flex-shrink-0" />}
                     <span className="font-inter text-[10px] text-[#F5F1E8]/80 flex-1 truncate">{name}</span>
                     <span className="font-inter text-[8px] text-[#F5F1E8]/35">{meta}</span>
                   </motion.div>
@@ -227,8 +228,8 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
                   <motion.div key={txt} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.45 }}
                     className="flex items-center gap-2">
                     <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: i * 0.45 + 0.25 }}
-                      className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(52,211,153,0.15)" }}>
-                      <Check size={9} className="text-emerald-400" strokeWidth={3} />
+                      className="w-3.5 h-3.5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "rgba(212,175,55,0.15)" }}>
+                      <Check size={9} className="text-gold" strokeWidth={3} />
                     </motion.span>
                     <span className="font-inter text-[10px] text-[#F5F1E8]/80">{txt}</span>
                   </motion.div>
@@ -272,7 +273,7 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
                       <span className="font-inter text-[9.5px] text-[#F5F1E8]/80 truncate">{r.item}{r.note && <span className="text-[#D4AF37]/70"> · {r.note}</span>}</span>
                       <span className="font-inter text-[9.5px] text-[#F5F1E8]/55">{r.theirs}</span>
                       <span className="font-inter text-[9.5px] text-[#F5F1E8]/90 font-semibold">{r.ours}</span>
-                      <span className="flex justify-end"><Check size={11} className="text-emerald-400" strokeWidth={3} /></span>
+                      <span className="flex justify-end"><Check size={11} className="text-gold" strokeWidth={3} /></span>
                     </motion.div>
                   ))}
                 </div>
@@ -286,7 +287,7 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
                   <div className="flex items-center gap-1.5 mb-1.5">
                     <AlertTriangle size={11} style={{ color: RED }} />
                     <span className="font-grotesk font-bold text-[10px] text-[#F5F1E8]/90 flex-1 truncate">{c.diffItem}</span>
-                    <span className="font-inter text-[8px] font-semibold rounded px-1.5 py-0.5" style={{ color: GREEN, background: "rgba(52,211,153,0.1)" }}>{c.diffConf}</span>
+                    <span className="font-inter text-[8px] font-semibold rounded px-1.5 py-0.5" style={{ color: GREEN, background: "rgba(212,175,55,0.1)" }}>{c.diffConf}</span>
                   </div>
                   <div className="flex items-baseline gap-3">
                     <span className="font-inter text-[9px] text-[#F5F1E8]/45">{c.theirsLabel}: <span className="text-[11px] text-[#F5F1E8]/70">{c.diffTheirs}</span></span>
@@ -300,7 +301,7 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
                 </div>
                 {p >= 4 && (
                   <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
-                    className="rounded-lg px-3 py-2 flex items-start gap-2" style={{ background: "rgba(229,72,77,0.08)", border: `1px solid ${RED}55` }}>
+                    className="rounded-lg px-3 py-2 flex items-start gap-2" style={{ background: "rgba(217,103,95,0.08)", border: `1px solid ${RED}55` }}>
                     <AlertTriangle size={11} style={{ color: RED }} className="flex-shrink-0 mt-px" />
                     <span className="font-inter text-[9.5px] text-[#F5F1E8]/85 leading-snug">{c.diffWhy}</span>
                   </motion.div>
@@ -314,7 +315,7 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
                 <div className="flex items-center gap-1.5">
                   <Calculator size={12} style={{ color: AMBER }} />
                   <span className="font-grotesk font-bold text-[10.5px] text-[#F5F1E8]/90 flex-1">{c.estItem}</span>
-                  <span className="font-inter text-[8px] font-semibold rounded px-1.5 py-0.5" style={{ color: AMBER, background: "rgba(245,184,61,0.12)" }}>{c.estRange}</span>
+                  <span className="font-inter text-[8px] font-semibold rounded px-1.5 py-0.5" style={{ color: AMBER, background: "rgba(232,207,122,0.12)" }}>{c.estRange}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
                   {[[c.theirsLabel, c.estTheirs], [c.oursLabel, c.estOurs]].map(([l, v], i) => (
@@ -325,7 +326,7 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
                   ))}
                 </div>
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
-                  className="font-mono text-[9px] text-[#F5F1E8]/70 rounded-md px-2 py-1.5" style={{ background: "rgba(245,184,61,0.06)" }}>{c.estFormula}</motion.p>
+                  className="font-mono text-[9px] text-[#F5F1E8]/70 rounded-md px-2 py-1.5" style={{ background: "rgba(232,207,122,0.06)" }}>{c.estFormula}</motion.p>
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }}
                   className="font-inter text-[9.5px] text-[#F5F1E8]/70 leading-snug">{c.estRule}</motion.p>
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.8 }} className="flex gap-1.5">
@@ -345,7 +346,7 @@ export function PlanReaderVisual({ lang = "en" }: { lang?: Locale }) {
                 <motion.div
                   animate={{ scale: [1, 0.96, 1] }} transition={{ duration: 0.35, delay: 0.5 }}
                   className="rounded-lg py-2 flex items-center justify-center gap-1.5 font-grotesk font-bold text-[10px]"
-                  style={{ background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.45)", color: GREEN }}>
+                  style={{ background: "rgba(212,175,55,0.12)", border: "1px solid rgba(212,175,55,0.45)", color: GREEN }}>
                   <CheckCheck size={12} />{c.approveBtn} (123)
                 </motion.div>
                 <div className="rounded-xl p-3" style={PLAIN_CARD}>
@@ -416,7 +417,7 @@ function FloorPlan({ c, framed }: { c: (typeof CONTENT)[Locale]; framed: boolean
       {label(199, 36, c.rooms.living, "", false, true)}
       {label(257, 36, c.rooms.kitchen, "", false, true)}
       {framed && (
-        <motion.rect x="122" y="74" width="46" height="32" rx="1.5" fill="rgba(229,72,77,0.12)" stroke={RED} strokeWidth="1.8"
+        <motion.rect x="122" y="74" width="46" height="32" rx="1.5" fill="rgba(217,103,95,0.12)" stroke={RED} strokeWidth="1.8"
           initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 0.8, ease: "easeInOut" }} />
       )}
     </svg>

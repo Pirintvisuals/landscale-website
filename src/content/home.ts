@@ -11,13 +11,9 @@ export type HomeDict = {
     ctaSecondary: string;
     trust: string;
     scroll: string;
-    demoToggle: { trades: string; contractors: string; garage: string };
-    garage: { eyebrow: string; line1: string; line2: string; line3: string; sub: string; ctaSecondary: string };
-    contractors: { eyebrow: string; line1: string; line2: string; line3: string; sub: string; ctaSecondary: string };
   };
+  /** Numbers from one real tender run (the Garzon demo, never named on the site). */
   stats: { value: number; suffix: string; label: string; desc: string }[];
-  /** Shown instead of `stats` while the contractors demo is selected. */
-  statsContractors: { value: number; suffix: string; label: string; desc: string }[];
   problems: {
     eyebrow: string;
     headA: string;
@@ -39,11 +35,6 @@ export type HomeDict = {
       features: string[];
       stats: { val: string; label: string }[];
     }[];
-    featured: {
-      badge: string; tag: string; title: string; italic: string; desc: string;
-      features: string[];
-      demoLabel: string; demoNote: string; cta: string;
-    };
     tender: {
       badge: string; tag: string; head: string; intro: string;
       cards: { name: string; title: string; desc: string; features: string[] }[];
@@ -90,40 +81,17 @@ export const TESTIMONIALS: Record<Locale, { quote: string; name: string; company
 export const homeContent: Record<Locale, HomeDict> = {
   en: {
     hero: {
-      eyebrow: "AI Quoting Assistant for Trades",
-      line1: "QUOTES",
-      line2: "WHILE YOU",
-      line3: "SLEEP.",
-      sub: "Your customers get an instant estimate on your website, day or night. You only talk to the ones who already know the price and mean it.",
-      ctaPrimary: "Book a Free Call",
-      ctaSecondary: "See Our Work",
-      trust: "Trusted by trades, contractors & garages",
+      eyebrow: "For contractors & manufacturers",
+      line1: "BID PREP",
+      line2: "FASTER,",
+      line3: "SAFER.",
+      sub: "It reads the whole tender package: drawings, item list, specification. It catches the errors, missing items and contradictions and drafts your clarifying questions before you price. You just approve.",
+      ctaPrimary: "Free Trial on Your Own Documents",
+      ctaSecondary: "See How It Works",
+      trust: "Construction and trade businesses work with me",
       scroll: "Scroll",
-      demoToggle: { trades: "Trades", contractors: "Contractors", garage: "Garages" },
-      garage: {
-        eyebrow: "Quote Builder for Garages",
-        line1: "LESS QUOTING,",
-        line2: "MORE TIME",
-        line3: "ON THE TOOLS.",
-        sub: "An itemised quote in minutes: enter the VIN, pick the job, and it's priced with your brands, your prices and your labour rate. No more ringing round for parts prices.",
-        ctaSecondary: "See How It Works",
-      },
-      contractors: {
-        eyebrow: "New · For contractors & manufacturers",
-        line1: "TENDERS",
-        line2: "PRICE-READY",
-        line3: "IN MINUTES.",
-        sub: "It reads the whole tender package, catches the errors and gaps, drafts your questions, splits every item by workshop and builds a first price draft. You just approve it.",
-        ctaSecondary: "See How It Works",
-      },
     },
     stats: [
-      { value: 85, suffix: "%", label: "Time Saved on Lead Qualifying", desc: "Stop wasting hours on tyre-kickers. Our AI filters them before they reach you." },
-      { value: 300, suffix: "%", label: "Average Increase in Qualified Leads", desc: "Not just more leads, better ones. Higher budgets, clearer briefs, faster decisions." },
-      { value: 24, suffix: "/7", label: "Hours Your AI Works For You", desc: "While you sleep, your AI is qualifying leads, answering questions, booking calls." },
-      { value: 9, suffix: "", label: "Live Projects Running Right Now", desc: "Real businesses, real results, including four live AI quoting assistants. Every project is proven in the market." },
-    ],
-    statsContractors: [
       { value: 110, suffix: "s", label: "To Read a 60-Item Tender", desc: "Item list, drawings and contract, 497 paragraphs in all. By hand, that's days of work." },
       { value: 11, suffix: "", label: "Errors Found in One Real Tender", desc: "Wrong units, contradictions, missing attachments. Plus 9 missing details, each with its source." },
       { value: 60, suffix: "", label: "Items Sorted by Workshop", desc: "Joinery, metal shop, upholstery or bought in: every item lands where it's made." },
@@ -131,12 +99,12 @@ export const homeContent: Record<Locale, HomeDict> = {
     ],
     problems: {
       eyebrow: "Sound Familiar?",
-      headA: "The Problems",
-      headB: "Holding You Back",
+      headA: "Where Bidding",
+      headB: "Costs You Money",
       items: [
-        { num: "01", title: "Your Website Isn't Generating Leads", desc: "You've got a website, but it collects digital dust. Visitors come, they leave, you never hear from them." },
-        { num: "02", title: "You Waste Hours on Unqualified Leads", desc: "Time-wasters who want the cheapest job, won't commit, or ghost you after quotes. Your time is worth more." },
-        { num: "03", title: "You're Invisible on Google", desc: "Your competitors show up first when local customers search. You're on page 3, practically invisible." },
+        { num: "01", title: "Days Go Into Reading One Tender", desc: "Drawings, item list, specification, contract. Someone has to read and cross-check all of it before anyone can even start pricing." },
+        { num: "02", title: "A Missed Item Is Your Money", desc: "On a fixed-price bid, every item left out of the tender or written wrong comes straight out of your margin. After signing, it's too late to ask." },
+        { num: "03", title: "The Drawing Says One Thing, the List Another", desc: "Different counts, wrong units, a missing attachment. If you don't ask in time, the risk stays with you." },
       ],
     },
     testimonials: { headA: "WHAT CLIENTS", headB: "SAY" },
@@ -175,17 +143,6 @@ export const homeContent: Record<Locale, HomeDict> = {
           stats: [{ val: "100", label: "PageSpeed" }, { val: "<0.8s", label: "Load time" }, { val: "100", label: "SEO Score" }],
         },
       ],
-      featured: {
-        badge: "For Garages",
-        tag: "For Mechanics & Garages",
-        title: "Quote Builder for Garages",
-        italic: "Quote a job in minutes, without ringing round for parts prices.",
-        desc: "You enter the VIN and pick the job. You get an itemised quote with your brands, your parts prices and your labour rate, ready to send as a PDF.",
-        features: ["Built around the jobs you quote every week", "Your brands, your prices, your markup, every time", "No ringing round for parts prices mid-quote", "A professional itemised PDF the customer can say yes to"],
-        demoLabel: "Try the demo →",
-        demoNote: "The demo runs on sample prices. During a 30-day pilot we set it up with your own.",
-        cta: "See how it works →",
-      },
       tender: {
         badge: "New",
         tag: "For contractors & manufacturers",
@@ -237,40 +194,17 @@ export const homeContent: Record<Locale, HomeDict> = {
   },
   hu: {
     hero: {
-      eyebrow: "AI árajánló asszisztens szakembereknek",
-      line1: "ÁRAJÁNLAT",
-      line2: "AKKOR IS,",
-      line3: "HA ALSZOL.",
-      sub: "Az ügyfeleid éjjel-nappal azonnali árbecslést kapnak a weboldaladon, te pedig csak azokkal beszélsz, akik már ismerik az árat, és komolyan gondolják.",
-      ctaPrimary: "Foglalj időpontot",
-      ctaSecondary: "Nézd meg a referenciákat",
-      trust: "Szakemberek, kivitelezők és szervizek bíznak bennünk",
+      eyebrow: "Kivitelezőknek és gyártóknak",
+      line1: "AJÁNLATADÁS",
+      line2: "GYORSABBAN,",
+      line3: "BIZTOSABBAN.",
+      sub: "Átnézi a teljes ajánlatkérést: tervet, tételjegyzéket, műszaki leírást. Kiszúrja a hibákat, a hiányzó tételeket és az ellentmondásokat, és megírja a kérdéslevelet, még mielőtt beárazod. Te csak jóváhagyod.",
+      ctaPrimary: "Ingyenes próba a saját anyagodon",
+      ctaSecondary: "Hogyan működik?",
+      trust: "Építőipari és szakipari cégek dolgoznak velem",
       scroll: "Görgess",
-      demoToggle: { trades: "Szakemberek", contractors: "Kivitelezők", garage: "Szervizek" },
-      garage: {
-        eyebrow: "Árajánlat-készítő autószervizeknek",
-        line1: "KEVESEBB",
-        line2: "ÁRAZÁS,",
-        line3: "TÖBB SZERELÉS.",
-        sub: "Tételes árajánlat percek alatt: beírod az alvázszámot, kiválasztod a munkát, és már kész is, a te márkáiddal, áraiddal és óradíjaddal. Nem kell alkatrészárakért telefonálgatni.",
-        ctaSecondary: "Nézd meg, hogyan működik",
-      },
-      contractors: {
-        eyebrow: "Új · Kivitelezőknek és gyártóknak",
-        line1: "NAPOK HELYETT",
-        line2: "PERCEK ALATT",
-        line3: "ÁRAZÁSRA KÉSZ.",
-        sub: "Átnézi a teljes ajánlatkérést, kiszúrja a hibákat és a hiányokat, megírja a kérdéseket, üzemenként szétosztja a tételeket, és első árvázlatot ad. Te csak jóváhagyod.",
-        ctaSecondary: "Nézd meg, hogyan működik",
-      },
     },
     stats: [
-      { value: 85, suffix: "%", label: "Kevesebb idő megy el az érdeklődők szűrésére", desc: "Ne a nézelődőkre menjenek el az óráid. Az AI kiszűri őket, mielőtt hozzád jutnának." },
-      { value: 300, suffix: "%", label: "Átlagosan ennyivel több komoly érdeklődő", desc: "Nem csak több megkeresés, hanem jobbak is: nagyobb keret, tisztább igény, gyorsabb döntés." },
-      { value: 24, suffix: "/7", label: "Ennyit dolgozik helyetted az AI", desc: "Amíg alszol, az AI válaszol a kérdésekre, árbecslést ad, és megszűri az érdeklődőket." },
-      { value: 9, suffix: "", label: "Éles projekt, most is fut", desc: "Valódi vállalkozások, köztük négy éles AI árajánló asszisztens. Mindegyik megnyitható és kipróbálható." },
-    ],
-    statsContractors: [
       { value: 110, suffix: " mp", label: "Alatt olvasott végig egy 60 tételes kiírást", desc: "Tételjegyzék, tervlapok és szerződés, összesen 497 bekezdés. Kézzel ez napokig tart." },
       { value: 11, suffix: "", label: "Hibát talált egyetlen valódi kiírásban", desc: "Rossz mértékegység, ellentmondás, hiányzó melléklet. Plusz 9 hiányzó adat, mindegyik forrással." },
       { value: 60, suffix: "", label: "Tételt osztott szét üzemenként", desc: "Faüzem, fémüzem, kárpitos vagy beszállító: minden tétel oda kerül, ahol gyártják." },
@@ -278,12 +212,12 @@ export const homeContent: Record<Locale, HomeDict> = {
     ],
     problems: {
       eyebrow: "Ismerős?",
-      headA: "A problémák,",
-      headB: "amik visszahúznak",
+      headA: "Ahol az ajánlatadás",
+      headB: "pénzbe kerül",
       items: [
-        { num: "01", title: "A weboldalad nem hoz megrendelést", desc: "Van weboldalad, de csak porosodik. Jönnek a látogatók, aztán elmennek, és soha többé nem hallasz felőlük." },
-        { num: "02", title: "Órák mennek el komolytalan érdeklődőkre", desc: "Nézelődők, akik a legolcsóbbat keresik, nem tudnak dönteni, vagy az árajánlat után eltűnnek. Az időd ennél többet ér." },
-        { num: "03", title: "Nem találnak meg a Google-ön", desc: "Amikor a környékeden a szakmádra keresnek, a versenytársaid jönnek fel elsőként. Te a 3. oldalon vagy, vagyis gyakorlatilag sehol." },
+        { num: "01", title: "Napok mennek el egy kiírás átnézésére", desc: "Tervlapok, tételjegyzék, műszaki leírás, szerződés. Valakinek mindet végig kell olvasnia és össze kell vetnie, mielőtt egyáltalán árazni lehetne." },
+        { num: "02", title: "A kimaradt tétel a te pénzed", desc: "Fix áras ajánlatnál minden tétel, ami kimaradt a kiírásból vagy rosszul szerepel benne, egyenesen a hasznodat viszi el. Aláírás után már késő szólni." },
+        { num: "03", title: "A terv mást mond, mint a tételjegyzék", desc: "Eltérő darabszám, rossz mértékegység, hiányzó melléklet. Ha nem kérdezel vissza időben, a kockázat nálad marad." },
       ],
     },
     testimonials: { headA: "MIT MONDANAK", headB: "AZ ÜGYFELEK" },
@@ -322,17 +256,6 @@ export const homeContent: Record<Locale, HomeDict> = {
           stats: [{ val: "100", label: "PageSpeed" }, { val: "<0,8 mp", label: "Betöltés" }, { val: "100", label: "SEO pont" }],
         },
       ],
-      featured: {
-        badge: "Autószervizeknek",
-        tag: "Autószerelőknek és szervizeknek",
-        title: "Árajánlat-készítő szervizeknek",
-        italic: "Tételes árajánlat alvázszámból, percek alatt, alkatrészár-telefonálgatás nélkül.",
-        desc: "Beírod az alvázszámot, és kiválasztod a munkát. Tételes árajánlatot kapsz a te márkáiddal, alkatrészáraiddal és óradíjaddal, PDF-ben, küldésre készen.",
-        features: ["A hetente árazott munkáidra szabva", "A te márkáid, áraid és árrésed, minden alkalommal", "Nem kell alkatrészárakért telefonálgatni", "Igényes, tételes PDF, amire az ügyfél rábólint"],
-        demoLabel: "Próbáld ki a demót →",
-        demoNote: "A demó mintaárakkal számol. A 30 napos próbaidőszakban a saját adataiddal állítjuk be.",
-        cta: "Hogyan működik? →",
-      },
       tender: {
         badge: "Új",
         tag: "Kivitelezőknek és gyártóknak",
