@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Szolgáltatások, AI árajánló, chatbot és weboldal | Landscale",
+  title: "Szolgáltatások: ajánlat-előkészítő, tervolvasó, AI árajánló | Landscale",
   description:
-    "AI árajánló, AI chatbot, weboldal készítés és helyi SEO vállalkozásoknak. Automatizáld az érdeklődők szűrését, és ne pazarolj időt a komolytalanokra.",
+    "Ajánlat-előkészítő és Tervolvasó kivitelezőknek, AI árajánló asszisztens, AI recepciós és árajánlat-készítő szervizeknek. Weboldalt is készítek.",
   alternates: {
     canonical: "https://www.landscale.agency/hu/services",
     languages: {
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Szolgáltatások, AI árajánló, chatbot és weboldal | Landscale",
+    title: "Szolgáltatások: ajánlat-előkészítő, tervolvasó, AI árajánló | Landscale",
     description:
-      "AI árajánló, AI chatbot, weboldal készítés és helyi SEO vállalkozásoknak.",
+      "Ajánlat-előkészítő, Tervolvasó, AI árajánló asszisztens, AI recepciós és árajánlat-készítő szervizeknek.",
     type: "website",
     url: "https://www.landscale.agency/hu/services",
     siteName: "Landscale Agency",

@@ -39,9 +39,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  title: "Landscale, Tender & Plan Review for Contractors",
+  title: "Landscale, AI Tools for Construction & Trade Businesses",
   description:
-    "Tender, item list and drawing review before you price: errors, missing items and contradictions, each with its source, plus your clarification letter. Free trial on your own documents.",
+    "Tender prep and plan reading for contractors, an AI quoting assistant for trades, an AI receptionist and a quote builder for garages. Built around how you work.",
   keywords:
     "AI quoting assistant, AI estimator for tradesmen, AI receptionist CRM, plan and tender review, quantity takeoff AI, bill of quantities check, contractor website design, instant quote tool construction",
   alternates: {
@@ -53,18 +53,18 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Landscale, Tender & Plan Review for Contractors",
+    title: "Landscale, AI Tools for Construction & Trade Businesses",
     description:
-      "Tender, item list and drawing review before you price: errors, missing items and contradictions, each with its source, plus your clarification letter. Free trial on your own documents.",
+      "Tender prep and plan reading for contractors, an AI quoting assistant for trades, an AI receptionist and a quote builder for garages. Built around how you work.",
     type: "website",
     url: "https://www.landscale.agency",
     siteName: "Landscale Agency",
-    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency, AI Lead Qualification for Tradesmen" }],
+    images: [{ url: "https://www.landscale.agency/og.png", width: 1200, height: 630, alt: "Landscale Agency" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Landscale, Tender & Plan Review for Contractors",
-    description: "Bid prep, faster and safer: tender errors and missing items caught before you price.",
+    title: "Landscale, AI Tools for Construction & Trade Businesses",
+    description: "AI tools for contractors, trades and garages, built around how you work.",
     images: ["https://www.landscale.agency/og.png"],
   },
   authors: [{ name: "Milan Pirint", url: "https://www.landscale.agency/about" }],
