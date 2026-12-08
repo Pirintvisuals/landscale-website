@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ARTICLES, articleTools } from "@/content/tudastar";
+import { ARTICLES, articleTools, headingId } from "@/content/tudastar";
+import { TudastarSearch, type SearchDoc } from "@/components/tudastar/TudastarSearch";
 
 const desc = "Gyakorlati cikkek és ingyenes eszközök kivitelezőknek: kiírás ellenőrzése, kérdéslevél, kötbér, rezsióradíj, árrés, és melyik AI-t érdemes használni.";
 
@@ -25,6 +26,11 @@ export default function TudastarIndex() {
   const featured = ARTICLES.find((a) => a.featured);
   // Newest first, so new articles show up at the top of the grid.
   const rest = ARTICLES.filter((a) => a !== featured).slice().reverse();
+  const docs: SearchDoc[] = ARTICLES.slice().reverse().map((a) => ({
+    slug: a.slug, title: a.title, excerpt: a.excerpt, keywords: a.keywords, tldr: a.tldr, faq: a.faq,
+    readMinutes: a.readMinutes, tools: articleTools(a),
+    headings: a.body.flatMap((b) => (b.t === "h2" ? [{ text: b.text, id: headingId(b.text) }] : [])),
+  }));
   const breadcrumb = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
@@ -52,6 +58,7 @@ export default function TudastarIndex() {
       </section>
       <section className="pb-28 bg-[#0A0A0A]">
         <div className="max-w-[1200px] mx-auto px-6 sm:px-8 md:px-16">
+          <TudastarSearch docs={docs}>
           {featured && (
             <Link href={`/hu/tudastar/${featured.slug}`} className="group block mb-8">
               <article className="relative overflow-hidden rounded-3xl border border-gold/50 group-hover:border-gold bg-gold/[0.06] p-8 md:p-12 transition-all duration-300 shadow-[0_0_80px_rgba(212,175,55,0.08)]">
@@ -92,6 +99,7 @@ export default function TudastarIndex() {
               </Link>
             ))}
           </div>
+          </TudastarSearch>
         </div>
       </section>
     </>

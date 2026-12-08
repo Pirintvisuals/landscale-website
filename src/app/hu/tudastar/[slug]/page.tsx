@@ -199,7 +199,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           {a.body.map((b, i) => <BlockView key={i} b={b} />)}
 
           <section className="mt-16 pt-10 border-t border-white/[0.06]">
-            <h2 className="font-grotesk font-bold text-2xl text-cream tracking-tight mb-6">Gyakori kérdések</h2>
+            <h2 id="gyik" className="font-grotesk font-bold text-2xl text-cream tracking-tight mb-6 scroll-mt-28">Gyakori kérdések</h2>
             <div className="divide-y divide-white/[0.06] border-y border-white/[0.06]">
               {a.faq.map((f) => (
                 <details key={f.q} className="group py-5">
