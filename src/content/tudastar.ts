@@ -21,6 +21,9 @@ import { arresHaszonkulcs } from "@/content/articles/arres-haszonkulcs";
 import { arajanlatTartalma } from "@/content/articles/arajanlat-tartalma";
 import { chatgptPromptok } from "@/content/articles/chatgpt-promptok";
 import { helysziniFelmeres } from "@/content/articles/helyszini-felmeres";
+import { tercVagyAi } from "@/content/articles/terc-vagy-ai";
+import { aiMegbizhatosag } from "@/content/articles/ai-megbizhatosag";
+import { egyszeruBejelentes } from "@/content/articles/egyszeru-bejelentes";
 
 export type Block =
   | { t: "p"; text: string }
@@ -68,6 +71,9 @@ export const ARTICLES: Article[] = [
   arajanlatTartalma,
   chatgptPromptok,
   helysziniFelmeres,
+  tercVagyAi,
+  aiMegbizhatosag,
+  egyszeruBejelentes,
 ];
 
 export function getArticle(slug: string): Article | undefined {
