@@ -8,7 +8,7 @@ export const potmunka: Article = {
   excerpt: "A pótmunkát a megrendelő utólag kéri, a többletmunka már benne volt a szerződésben, csak az árban nem. Táblázat és 3 kérdéses eligazító.",
   keywords: ["pótmunka többletmunka különbség", "többletmunka átalányár", "pótmunka elszámolása", "Ptk. 6:244"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-09",
   readMinutes: 4,
   tldr: [
     "Pótmunka: a megrendelő a szerződés után, utólag kéri. Az ellenértékét főszabály szerint ő fizeti.",
@@ -42,6 +42,25 @@ export const potmunka: Article = {
       "Megnéztem a dokumentumok elsőbbségi sorrendjét a szerződésben.",
       "Kivitelezés közben minden utólagos kérést írásban rögzítek, a munka megkezdése előtt.",
     ] },
+    { t: "h2", text: "Pótmunka írásban, egy e-mailben" },
+    { t: "p", text: "A pótmunkából akkor lesz vita, ha szóban hangzik el: „ezt még csináljátok meg”. A megoldás egy rövid e-mail, mielőtt hozzákezdesz. Nem kell hozzá ügyvéd, csak legyen benne, mi a munka, mennyibe kerül, és hogy a megrendelő jóváhagyta." },
+    { t: "template", title: "Pótmunka-ajánlat e-mailben", text: `Tárgy: Pótmunka-ajánlat – [projekt neve], [sorszám, pl. PM-03]
+
+Tisztelt [Név]!
+
+A [dátum]-i egyeztetésen kért alábbi munka nem része a [dátum]-i szerződésnek / [ajánlatszám] számú ajánlatnak, ezért pótmunkaként ajánljuk:
+
+Munka: [pl. a nappali burkolatának cseréje laminált padlóról kerámiára, kb. 32 m²]
+Ok: [a megrendelő kérése / tervmódosítás]
+Ár: [nettó ... Ft + ÁFA], a mellékelt tételes bontás szerint
+Határidő-hatás: a befejezés [3 munkanappal] tolódik, vagy: a határidőt nem érinti.
+
+Kérjük, a munkát válasz e-mailben hagyja jóvá. A jóváhagyásig ezt a munkát nem kezdjük el, a többi munka a terv szerint halad.
+
+Üdvözlettel,
+[Név], [cégnév], [telefon]` },
+    { t: "tip", text: "A sorszám (PM-01, PM-02…) apróság, de az elszámolásnál aranyat ér: minden pótmunka visszakereshető." },
+
     { t: "note", title: "Ezt találja meg a kiírás-ellenőrzés", text: "A Tervolvasó és az Ajánlat-előkészítő pont ezt keresi: mi szerepel a terven, de hiányzik a költségvetésből, és hol mond mást a két dokumentum. Minden eltérésnél ott a forrás, így a kérdést rögtön el is küldheted. [Így működik](/hu/kiiras-ellenorzes), vagy [próbáld ki ingyen a saját anyagodon](/hu/ingyenes-proba)." },
   ],
   faq: [

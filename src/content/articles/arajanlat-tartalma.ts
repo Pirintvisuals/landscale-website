@@ -8,7 +8,7 @@ export const arajanlatTartalma: Article = {
   excerpt: "Mit vállalsz, mit nem, meddig érvényes, mikor fizetnek. A kivitelezői árajánlat felépítése, és egy ellenőrzőlista küldés előttre.",
   keywords: ["árajánlat minta kivitelező", "kivitelezői árajánlat tartalma", "építőipari árajánlat", "árajánlat felépítése", "mit tartalmazzon az árajánlat"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-09",
   readMinutes: 5,
   tldr: [
     "Egy jó ajánlat nem csak árat mond, hanem azt is, mire vonatkozik, és mire nem.",
@@ -40,6 +40,49 @@ export const arajanlatTartalma: Article = {
       ["Érvényességi idő", "Fél év múlva a régi áron kérik", "„Az ajánlat 30 napig érvényes.” (a saját számoddal)"],
       ["Feltételezések", "Kiderül, hogy az aljzat rossz, és vita lesz, ki fizeti", "„Az ár feltételezi, hogy …”, és mi történik, ha nem így van"],
     ] },
+
+    { t: "h2", text: "Sablon, amit átírhatsz" },
+    { t: "p", text: "A szögletes zárójeles részeket írd át a sajátodra, a többit nyugodtan hagyd így. A tételes részt a saját táblázatodból vagy Excelből illeszd be." },
+    { t: "template", title: "Árajánlat", text: `ÁRAJÁNLAT
+Ajánlat száma: [2026/041]    Kelt: [2026. december 9.]
+
+Ajánlattevő: [Cégnév], [cím], adószám: [...], tel.: [...], e-mail: [...]
+Megrendelő: [Név], [cím]
+A munka helyszíne: [cím]
+
+1. A munka tárgya
+[Fürdőszoba teljes felújítása, kb. 6 m²], a [2026. november 28-i helyszíni felmérés / X. számú terv] alapján.
+
+2. Tételes ár
+[tétel | mennyiség | mértékegység | anyag egységár | díj egységár | összesen]
+Nettó összesen: [...] Ft    ÁFA ([27%]): [...] Ft    Bruttó összesen: [...] Ft
+
+3. Az ár nem tartalmazza
+- [a szaniterek és csempék beszerzését, ha a megrendelő biztosítja]
+- [a sitt elszállítását konténerrel]
+- [a rejtett hibák (pl. vezetékek, aljzat) javítását]
+- [engedélyek, tervek költségét]
+
+4. Az ár feltételezi
+- [a meglévő aljzat terhelhető, kiegyenlítés legfeljebb 1 cm]
+- [a munkaterület a megbeszélt napon szabadon átvehető]
+Ha ezek bármelyike nem teljesül, az érintett munkára külön ajánlatot adunk, és csak írásos jóváhagyás után kezdjük el.
+
+5. Határidő
+Kezdés: [a megrendeléstől számított 2 héten belül]. Időtartam: [8 munkanap]. A határidő a munkaterület átadásától és az anyagok beérkezésétől számít.
+
+6. Fizetés
+[30% előleg a megrendeléskor, a fennmaradó rész a műszaki átadás után 8 napon belül, átutalással.]
+
+7. Érvényesség
+Az ajánlat [30 napig] érvényes. Utána az anyagárakat felülvizsgáljuk.
+
+8. Jótállás
+[A jogszabály szerinti jótállás az elvégzett munkára.] Nem vonatkozik a nem általunk beszerzett anyagok hibájára és a nem rendeltetésszerű használatra.
+
+Elfogadás: az ajánlatot írásban (e-mailben) kérjük visszaigazolni.
+[Név], [cégnév]` },
+    { t: "p", text: "A jótállás, az ÁFA és a fizetés pontos szabályai a te helyzetedtől függnek (például fordított ÁFA, lakossági vagy céges megrendelő). Ezeket a könyvelőddel érdemes egyszer beállítani, utána a sablon mindig jó." },
 
     { t: "h2", text: "Küldés előtt" },
     { t: "checklist", id: "arajanlat-kuldes", title: "Árajánlat, küldés előtt", items: [

@@ -8,7 +8,7 @@ export const arazatlanKoltsegvetes: Article = {
   excerpt: "Üres cella, rossz mennyiség, elírt mértékegység. Hét tipp és egy beadás előtti ellenőrzőlista, hogy az árazott költségvetésed teljes legyen.",
   keywords: ["árazatlan költségvetés", "költségvetés beárazása", "árazott költségvetés közbeszerzés", "költségvetés készítés kivitelező"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-09",
   readMinutes: 4,
   tldr: [
     "Ne hagyj üres tételt. Közbeszerzésnél a hiányos ajánlat érvénytelen is lehet.",
@@ -24,7 +24,7 @@ export const arazatlanKoltsegvetes: Article = {
       { title: "Minden tételt árazz be", text: "Üres cella, kihúzott sor, „nem releváns” megjegyzés: mind kockázatos. Közbeszerzésnél a Döntőbizottság gyakorlata szerint az ajánlatnak le kell fednie a teljes műszaki tartalmat. Ha egy tételt nem tudsz beárazni, kérdezd meg ajánlatadás előtt." },
       { title: "Az anyagot és a díjat is töltsd ki", text: "Ha külön oszlop van rájuk, mindkettő kell. A „0 Ft anyag, mert benne van a díjban” vitát szülhet." },
       { title: "Ellenőrizd a mennyiséget, mielőtt rá árazol", text: "Ha a terven több van, mint a költségvetésben, átalányáras munkánál a különbözet könnyen többletmunka lesz. Lásd: [Pótmunka vagy többletmunka?](/hu/tudastar/potmunka-vs-tobbletmunka)" },
-      { title: "Nézd meg a mértékegységet minden sorban", text: "m² helyett m, cm helyett mm, db helyett klt. Egy valódi kiírásban egy polc mélysége 600 cm-ként szerepelt, a megengedett sáv 550–700 mm volt." },
+      { title: "Nézd meg a mértékegységet minden sorban", text: "m² helyett fm, cm helyett mm, db helyett klt. Egy lábazat, ami m²-ben szerepel fm helyett, vagy egy „1 klt” tétel, ami valójában tíz darab: ha nem veszed észre, az egységárad értelmetlen lesz." },
       { title: "Ne írd át a kiírás szövegét és mennyiségét", text: "Kötött tételjegyzéknél általában csak árazhatsz. Ha valami rossz, kérdésként jelezd. [Kérdéslevél-készítő](/hu/tudastar/kerdeslevel-ajanlatkeresre)" },
       { title: "Számolj utána a képleteknek", text: "Rossz képlet, hiányzó összegzés, kimaradt sor a végösszegből. Ellenőrizd, hogy a tételek összege kiadja a fejezetösszesítőket és a végösszeget." },
       { title: "Gyűjtsd ki az árat befolyásoló feltételeket", text: "Kötbér, határidő, fizetés, jótállás, előleg. Nem a költségvetésben vannak, de az árnak tükröznie kell őket. [Kötbér-kalkulátor](/hu/tudastar/kotber-epitesi-szerzodesben)" },

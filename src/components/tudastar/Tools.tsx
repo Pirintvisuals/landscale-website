@@ -622,3 +622,195 @@ export function PromptList({ items }: { items: { title: string; text: string }[]
     </div>
   );
 }
+
+/** A ready-made text (letter, offer template) with a copy button. Fill-in parts are in [brackets]. */
+export function TemplateBlock({ title, text }: { title: string; text: string }) {
+  return (
+    <figure className="my-10 rounded-2xl border border-gold/30 bg-[#111111] overflow-hidden not-prose">
+      <figcaption className="flex items-center justify-between gap-4 px-6 py-3 border-b border-white/[0.06] bg-gold/[0.04]">
+        <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Másolható sablon · {title}</span>
+        <CopyButton text={text} />
+      </figcaption>
+      <pre className="font-inter text-cream/75 text-[14.5px] leading-relaxed whitespace-pre-wrap p-6">{text}</pre>
+    </figure>
+  );
+}
+
+/* ───────────────────────── 9. Egységár calculator ───────────────────────── */
+
+type Mat = { name: string; qty: string; unit: string; price: string; loss: string };
+const EXAMPLE_MATS: Mat[] = [
+  { name: "Csempe", qty: "1", unit: "m²", price: "7 500", loss: "10" },
+  { name: "Csemperagasztó", qty: "5", unit: "kg", price: "220", loss: "0" },
+  { name: "Fugázó", qty: "0,4", unit: "kg", price: "1 500", loss: "0" },
+  { name: "Kiegészítők (kereszt, élvédő, szilikon)", qty: "1", unit: "klt", price: "400", loss: "0" },
+];
+
+/** Unit price of one item: materials (with waste) + labour (norm hours × hourly rate) + tools, with profit. */
+export function EgysegarCalc() {
+  const [mats, setMats] = useState<Mat[]>(EXAMPLE_MATS);
+  const [itemUnit, setItemUnit] = useState("m²");
+  const [hours, setHours] = useState("1,1");
+  const [rate, setRate] = useState("8 152");
+  const [machine, setMachine] = useState("300");
+  const [matProfit, setMatProfit] = useState("10");
+  const [amount, setAmount] = useState("24");
+
+  const r = useMemo(() => {
+    const rows = mats.map((m) => num(m.qty) * (1 + num(m.loss) / 100) * num(m.price));
+    const matCost = rows.reduce((a, b) => a + b, 0);
+    const mat = matCost * (1 + num(matProfit) / 100);
+    const labour = num(hours) * num(rate) + num(machine);
+    const unit = mat + labour;
+    return { rows, matCost, mat, labour, unit, total: unit * num(amount) };
+  }, [mats, hours, rate, machine, matProfit, amount]);
+
+  const upd = (i: number, k: keyof Mat, v: string) => setMats(mats.map((m, j) => (j === i ? { ...m, [k]: v } : m)));
+
+  return (
+    <ToolFrame label="Eszköz · egységár-kalkulátor" title="Miből jön ki egy tétel egységára?">
+      <p className="font-grotesk text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/50 mb-3">Anyagok 1 {itemUnit} tételhez</p>
+      <div className="space-y-2.5 mb-3">
+        <div className="hidden md:grid grid-cols-[1.6fr_0.7fr_0.6fr_0.9fr_0.7fr_0.9fr_auto] gap-2 font-inter text-[11px] text-cream/40 px-1">
+          <span>Anyag</span><span>Mennyiség</span><span>Egység</span><span>Egységár (Ft)</span><span>Veszteség %</span><span className="text-right">Összesen</span><span className="w-8" />
+        </div>
+        {mats.map((m, i) => (
+          <div key={i} className="grid grid-cols-2 md:grid-cols-[1.6fr_0.7fr_0.6fr_0.9fr_0.7fr_0.9fr_auto] gap-2 items-center rounded-xl md:rounded-none border md:border-0 border-white/[0.06] p-3 md:p-0">
+            <input aria-label="Anyag" className={`${inputCls} col-span-2 md:col-span-1`} value={m.name} onChange={(e) => upd(i, "name", e.target.value)} />
+            <input aria-label="Mennyiség" inputMode="decimal" className={inputCls} value={m.qty} onChange={(e) => upd(i, "qty", e.target.value)} />
+            <input aria-label="Egység" className={inputCls} value={m.unit} onChange={(e) => upd(i, "unit", e.target.value)} />
+            <input aria-label="Egységár" inputMode="decimal" className={inputCls} value={m.price} onChange={(e) => upd(i, "price", e.target.value)} />
+            <input aria-label="Veszteség százalék" inputMode="decimal" className={inputCls} value={m.loss} onChange={(e) => upd(i, "loss", e.target.value)} />
+            <span className="font-inter text-sm text-cream/80 tabular-nums md:text-right">{huf(r.rows[i] ?? 0)}</span>
+            <button type="button" aria-label="Sor törlése" onClick={() => setMats(mats.filter((_, j) => j !== i))} className="w-8 h-8 flex items-center justify-center text-cream/40 hover:text-[#D9675F] transition-colors justify-self-end">
+              <Trash2 size={15} />
+            </button>
+          </div>
+        ))}
+      </div>
+      <button type="button" onClick={() => setMats([...mats, { name: "", qty: "1", unit: "db", price: "0", loss: "0" }])} className="inline-flex items-center gap-1.5 font-grotesk text-xs font-semibold text-gold/80 hover:text-gold mb-8">
+        <Plus size={14} /> Anyag hozzáadása
+      </button>
+
+      <div className="grid sm:grid-cols-3 gap-4 mb-7">
+        <NumField id="ea-unit" label="A tétel mértékegysége" v={itemUnit} set={setItemUnit} suffix="" />
+        <NumField id="ea-hours" label={`Munkaidő / ${itemUnit}`} v={hours} set={setHours} suffix="óra" hint="Normából vagy a saját mért időidből" />
+        <NumField id="ea-rate" label="Rezsióradíj" v={rate} set={setRate} suffix="Ft/óra" hint="Haszonnal együtt, lásd a rezsióradíj-kalkulátort" />
+        <NumField id="ea-machine" label={`Gép, kopóanyag / ${itemUnit}`} v={machine} set={setMachine} suffix="Ft" />
+        <NumField id="ea-mprofit" label="Haszon az anyagon" v={matProfit} set={setMatProfit} suffix="%" />
+        <NumField id="ea-amount" label="Mennyiség a kiírásban" v={amount} set={setAmount} suffix={itemUnit} />
+      </div>
+
+      <div className="grid sm:grid-cols-3 gap-3">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Anyag egységár</p>
+          <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{huf(r.mat)}</p>
+          <p className="font-inter text-[11px] text-cream/35 mt-1">önköltség: {huf(r.matCost)}</p>
+        </div>
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Díj egységár</p>
+          <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{huf(r.labour)}</p>
+          <p className="font-inter text-[11px] text-cream/35 mt-1">munka + gép</p>
+        </div>
+        <div className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Egységár (nettó) / {itemUnit}</p>
+          <p className="font-grotesk font-bold text-xl text-gold tabular-nums">{huf(r.unit)}</p>
+          <p className="font-inter text-[11px] text-cream/45 mt-1">a tétel összesen: {huf(r.total)}</p>
+        </div>
+      </div>
+      <p className="font-inter text-xs text-cream/35 mt-5">Példa számok, nem piaci árak. Írd át őket a saját beszerzési áraidra és mért munkaidőidre.</p>
+    </ToolFrame>
+  );
+}
+
+/* ───────────────────────── 10. Helyiség mennyiség calculator ───────────────────────── */
+
+type Opening = { name: string; w: string; h: string; n: string; door: boolean };
+
+/** Floor, wall, ceiling and skirting quantities of one room, with openings deducted above a threshold. */
+export function HelyisegCalc() {
+  const [len, setLen] = useState("2,40");
+  const [wid, setWid] = useState("1,80");
+  const [hgt, setHgt] = useState("2,60");
+  const [min, setMin] = useState("0");
+  const [loss, setLoss] = useState("10");
+  const [ops, setOps] = useState<Opening[]>([
+    { name: "Ajtó", w: "0,75", h: "2,05", n: "1", door: true },
+    { name: "Ablak", w: "0,60", h: "0,60", n: "1", door: false },
+  ]);
+
+  const r = useMemo(() => {
+    const L = num(len), W = num(wid), H = num(hgt);
+    const floor = L * W;
+    const perim = 2 * (L + W);
+    const wallGross = perim * H;
+    let deducted = 0, kept = 0, doorWidth = 0;
+    for (const o of ops) {
+      const a = num(o.w) * num(o.h);
+      const n = num(o.n);
+      if (a > num(min)) deducted += a * n; else kept += a * n;
+      if (o.door) doorWidth += num(o.w) * n;
+    }
+    const wallNet = wallGross - deducted;
+    return { floor, perim, wallGross, deducted, kept, wallNet, skirting: Math.max(perim - doorWidth, 0), order: wallNet * (1 + num(loss) / 100) };
+  }, [len, wid, hgt, min, loss, ops]);
+
+  const f2 = (n: number) => n.toLocaleString("hu-HU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const upd = (i: number, k: keyof Opening, v: string | boolean) => setOps(ops.map((o, j) => (j === i ? { ...o, [k]: v } : o)));
+
+  const out: { label: string; v: string; gold?: boolean }[] = [
+    { label: "Padló / mennyezet", v: `${f2(r.floor)} m²` },
+    { label: "Kerület", v: `${f2(r.perim)} fm` },
+    { label: "Falfelület, bruttó", v: `${f2(r.wallGross)} m²` },
+    { label: "Levont nyílások", v: `${f2(r.deducted)} m²` },
+    { label: "Falfelület, nettó", v: `${f2(r.wallNet)} m²`, gold: true },
+    { label: "Lábazat (ajtók nélkül)", v: `${f2(r.skirting)} fm` },
+  ];
+
+  return (
+    <ToolFrame label="Eszköz · helyiség-kalkulátor" title="Egy helyiség mennyiségei a tervből">
+      <div className="grid sm:grid-cols-3 gap-4 mb-6">
+        <NumField id="hk-len" label="Hossz" v={len} set={setLen} suffix="m" />
+        <NumField id="hk-wid" label="Szélesség" v={wid} set={setWid} suffix="m" />
+        <NumField id="hk-hgt" label="Belmagasság" v={hgt} set={setHgt} suffix="m" hint="Burkolásnál a burkolás magassága" />
+      </div>
+      <p className="font-grotesk text-[11px] font-semibold uppercase tracking-[0.14em] text-cream/50 mb-3">Nyílászárók</p>
+      <div className="space-y-2.5 mb-3">
+        {ops.map((o, i) => (
+          <div key={i} className="grid grid-cols-2 sm:grid-cols-[1.4fr_0.8fr_0.8fr_0.6fr_auto_auto] gap-2 items-center">
+            <input aria-label="Megnevezés" className={`${inputCls} col-span-2 sm:col-span-1`} value={o.name} onChange={(e) => upd(i, "name", e.target.value)} />
+            <input aria-label="Szélesség (m)" inputMode="decimal" className={inputCls} value={o.w} onChange={(e) => upd(i, "w", e.target.value)} placeholder="szél. m" />
+            <input aria-label="Magasság (m)" inputMode="decimal" className={inputCls} value={o.h} onChange={(e) => upd(i, "h", e.target.value)} placeholder="mag. m" />
+            <input aria-label="Darab" inputMode="decimal" className={inputCls} value={o.n} onChange={(e) => upd(i, "n", e.target.value)} placeholder="db" />
+            <label className="flex items-center gap-1.5 font-inter text-xs text-cream/60 cursor-pointer">
+              <input type="checkbox" checked={o.door} onChange={(e) => upd(i, "door", e.target.checked)} className="accent-[#D4AF37]" /> ajtó
+            </label>
+            <button type="button" aria-label="Sor törlése" onClick={() => setOps(ops.filter((_, j) => j !== i))} className="w-8 h-8 flex items-center justify-center text-cream/40 hover:text-[#D9675F] transition-colors">
+              <Trash2 size={15} />
+            </button>
+          </div>
+        ))}
+      </div>
+      <button type="button" onClick={() => setOps([...ops, { name: "Ablak", w: "", h: "", n: "1", door: false }])} className="inline-flex items-center gap-1.5 font-grotesk text-xs font-semibold text-gold/80 hover:text-gold mb-7">
+        <Plus size={14} /> Nyílászáró hozzáadása
+      </button>
+      <div className="grid sm:grid-cols-2 gap-4 mb-7">
+        <NumField id="hk-min" label="Csak ennél nagyobb nyílást vonok le" v={min} set={setMin} suffix="m²" hint="0 = mindent levonok. A szabályt a kiírás vagy a használt norma adja meg." />
+        <NumField id="hk-loss" label="Veszteség a rendeléshez" v={loss} set={setLoss} suffix="%" />
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {out.map((o) => (
+          <div key={o.label} className={`rounded-2xl border p-4 ${o.gold ? "border-gold/40 bg-gold/[0.06]" : "border-white/[0.08] bg-[#0A0A0A]"}`}>
+            <p className="font-inter text-xs text-cream/50 mb-1">{o.label}</p>
+            <p className={`font-grotesk font-bold text-lg tabular-nums ${o.gold ? "text-gold" : "text-cream"}`}>{o.v}</p>
+          </div>
+        ))}
+      </div>
+      <p className="font-inter text-sm text-cream/65 mt-5">
+        → Falburkoláshoz rendelendő, {loss || 0}% veszteséggel: <strong className="text-cream">{f2(r.order)} m²</strong>
+        {r.kept > 0 && <> · A {f2(r.kept)} m² kis nyílást nem vontad le, az benne van a falfelületben.</>}
+      </p>
+      <p className="font-inter text-xs text-cream/35 mt-3">Téglalap alakú helyiségre. Tört alaprajznál bontsd téglalapokra, és add össze.</p>
+    </ToolFrame>
+  );
+}

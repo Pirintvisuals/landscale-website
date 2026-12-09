@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTICLES, AUTHOR, getArticle, headingId, type Block } from "@/content/tudastar";
 import { Rich } from "@/components/tudastar/Rich";
-import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList } from "@/components/tudastar/Tools";
+import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList, TemplateBlock, EgysegarCalc, HelyisegCalc } from "@/components/tudastar/Tools";
 
-const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker, rezsi: RezsiCalc, margin: MarginCalc } as const;
+const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker, rezsi: RezsiCalc, margin: MarginCalc, egysegar: EgysegarCalc, helyiseg: HelyisegCalc } as const;
 
 const BASE = "https://www.landscale.agency";
 
@@ -120,12 +120,7 @@ function BlockView({ b }: { b: Block }) {
       return <Tool />;
     }
     case "template":
-      return (
-        <figure className="my-8 rounded-2xl border border-white/[0.1] bg-[#111111] overflow-hidden">
-          <figcaption className="font-grotesk text-[11px] font-bold uppercase tracking-[0.2em] text-gold px-6 py-3 border-b border-white/[0.06]">{b.title}</figcaption>
-          <pre className="font-inter text-cream/75 text-[15px] leading-relaxed whitespace-pre-wrap p-6">{b.text}</pre>
-        </figure>
-      );
+      return <TemplateBlock title={b.title} text={b.text} />;
   }
 }
 

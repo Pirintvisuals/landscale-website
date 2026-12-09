@@ -24,6 +24,9 @@ import { helysziniFelmeres } from "@/content/articles/helyszini-felmeres";
 import { tercVagyAi } from "@/content/articles/terc-vagy-ai";
 import { aiMegbizhatosag } from "@/content/articles/ai-megbizhatosag";
 import { egyszeruBejelentes } from "@/content/articles/egyszeru-bejelentes";
+import { egysegarKalkulacio } from "@/content/articles/egysegar-kalkulacio";
+import { mennyisegszamitas } from "@/content/articles/mennyisegszamitas-tervbol";
+import { elsoKozbeszerzes } from "@/content/articles/elso-kozbeszerzes";
 
 export type Block =
   | { t: "p"; text: string }
@@ -35,7 +38,7 @@ export type Block =
   | { t: "steps"; items: { title: string; text: string }[] } // numbered cards
   | { t: "table"; head: string[]; rows: string[][]; caption?: string }
   | { t: "checklist"; id: string; title: string; items: string[] } // ticks saved in localStorage
-  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" }
+  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" | "egysegar" | "helyiseg" }
   | { t: "prompts"; items: { title: string; text: string }[] } // copyable AI prompts
   | { t: "note"; title: string; text: string }
   | { t: "template"; title: string; text: string };
@@ -74,6 +77,9 @@ export const ARTICLES: Article[] = [
   tercVagyAi,
   aiMegbizhatosag,
   egyszeruBejelentes,
+  egysegarKalkulacio,
+  mennyisegszamitas,
+  elsoKozbeszerzes,
 ];
 
 export function getArticle(slug: string): Article | undefined {
@@ -88,13 +94,15 @@ const TOOL_LABELS: Record<string, string> = {
   ai: "AI-választó",
   rezsi: "Rezsióradíj-kalkulátor",
   margin: "Árrés-kalkulátor",
+  egysegar: "Egységár-kalkulátor",
+  helyiseg: "Helyiség-kalkulátor",
 };
 
 /** Short labels of the tools in an article, for the cards on the index. */
 export function articleTools(a: Article): string[] {
   const out: string[] = [];
   for (const b of a.body) {
-    const label = b.t === "tool" ? TOOL_LABELS[b.tool] : b.t === "checklist" ? "Ellenőrzőlista" : b.t === "prompts" ? "Másolható promptok" : null;
+    const label = b.t === "tool" ? TOOL_LABELS[b.tool] : b.t === "checklist" ? "Ellenőrzőlista" : b.t === "prompts" ? "Másolható promptok" : b.t === "template" ? "Másolható sablon" : null;
     if (label && !out.includes(label)) out.push(label);
   }
   return out;
