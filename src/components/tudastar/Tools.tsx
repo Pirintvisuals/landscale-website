@@ -814,3 +814,116 @@ export function HelyisegCalc() {
     </ToolFrame>
   );
 }
+
+/* ───────────────────────── 11. Fájlnév-készítő ───────────────────────── */
+
+const SZAKAG = [
+  { k: "E", label: "Építész" },
+  { k: "T", label: "Tartószerkezet (statika)" },
+  { k: "G", label: "Gépész" },
+  { k: "V", label: "Villamos" },
+  { k: "KV", label: "Költségvetés, kiírás" },
+  { k: "SZ", label: "Szerződés, egyéb" },
+];
+
+/** No accents, no spaces, no characters that break on another computer or in an e-mail. */
+function safeName(s: string) {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9-]+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+}
+
+export function FajlnevKeszito() {
+  const [project, setProject] = useState("Kovács ház");
+  const [szakag, setSzakag] = useState("E");
+  const [num, setNum] = useState("A-02");
+  const [what, setWhat] = useState("Földszinti alaprajz");
+  const [rev, setRev] = useState("2");
+  const [date, setDate] = useState("2026-12-10");
+
+  const name = [safeName(date), safeName(project), szakag, safeName(num), safeName(what), rev.trim() ? `R${safeName(rev)}` : ""].filter(Boolean).join("_") + ".pdf";
+
+  return (
+    <ToolFrame label="Eszköz · fájlnév-készítő" title="Fájlnév, amit a címzett is megért">
+      <div className="grid sm:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label className={labelCls} htmlFor="fn-date">Dátum</label>
+          <input id="fn-date" className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} placeholder="ÉÉÉÉ-HH-NN" />
+        </div>
+        <div>
+          <label className={labelCls} htmlFor="fn-project">Projekt</label>
+          <input id="fn-project" className={inputCls} value={project} onChange={(e) => setProject(e.target.value)} />
+        </div>
+        <div>
+          <label className={labelCls} htmlFor="fn-szakag">Szakág</label>
+          <select id="fn-szakag" className={inputCls} value={szakag} onChange={(e) => setSzakag(e.target.value)}>
+            {SZAKAG.map((s) => <option key={s.k} value={s.k}>{s.k} · {s.label}</option>)}
+          </select>
+        </div>
+        <div>
+          <label className={labelCls} htmlFor="fn-num">Tervszám / lapszám</label>
+          <input id="fn-num" className={inputCls} value={num} onChange={(e) => setNum(e.target.value)} />
+        </div>
+        <div>
+          <label className={labelCls} htmlFor="fn-what">Mi van rajta</label>
+          <input id="fn-what" className={inputCls} value={what} onChange={(e) => setWhat(e.target.value)} />
+        </div>
+        <div>
+          <label className={labelCls} htmlFor="fn-rev">Változat (revízió)</label>
+          <input id="fn-rev" className={inputCls} value={rev} onChange={(e) => setRev(e.target.value)} placeholder="pl. 2" />
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-gold/40 bg-gold/[0.06] p-4">
+        <code className="flex-1 min-w-0 break-all font-inter text-[15px] text-gold">{name}</code>
+        <CopyButton text={name} />
+      </div>
+      <p className="font-inter text-xs text-cream/35 mt-4">Ékezet és szóköz nélkül, mert azok más gépen, más levelezőben könnyen összekuszálódnak. A dátum elöl, így a fájlok maguktól időrendbe állnak.</p>
+    </ToolFrame>
+  );
+}
+
+/* ───────────────────────── 12. Fordított ÁFA eligazító ───────────────────────── */
+
+export function AfaCheck() {
+  const [both, setBoth] = useState<boolean | null>(null);
+  const [kind, setKind] = useState<boolean | null>(null);
+  const [permit, setPermit] = useState<boolean | null>(null);
+
+  const result = useMemo(() => {
+    if (both === false) return { tone: "cream", title: "Nem fordított adózás", text: "A belföldi fordított adózás csak akkor jöhet szóba, ha mindkét fél belföldön nyilvántartásba vett ÁFA-alany, és nem alanyi adómentes. Magánszemély megrendelőnek a számla normál ÁFÁ-val megy." };
+    if (both && kind === false) return { tone: "cream", title: "Valószínűleg nem fordított adózás", text: "A NAV szerint a fordított adózás az ingatlan létrehozására, bővítésére, átalakítására, elbontására vagy rendeltetésének megváltoztatására irányuló munkákra vonatkozik. Az ingatlan állapotát nem változtató munka (például egy egyszerű javítás) jellemzően nem ilyen. Határesetben kérdezd a könyvelődet." };
+    if (both && kind && permit === false) return { tone: "cream", title: "Valószínűleg nem fordított adózás", text: "Ha sem a munka, sem az egész beruházás nem építési engedély-, tudomásulvételi eljárás- vagy egyszerű bejelentés-köteles, a fordított adózás nem alkalmazható. A számla normál ÁFÁ-val megy." };
+    if (both && kind && permit) return { tone: "gold", title: "Valószínűleg fordított adózás", text: "Mindhárom feltétel teljesül. A számlán nincs felszámított ÁFA, rajta kell lennie a „fordított adózás” szövegnek és a megrendelő adószámának. Kérd a megrendelő előzetes írásos nyilatkozatát arról, hogy a munka engedély- vagy bejelentés-köteles, és alvállalkozói láncban minden szinten külön vizsgáld." };
+    return null;
+  }, [both, kind, permit]);
+
+  const Ask = ({ q, hint, v, set }: { q: string; hint?: string; v: boolean | null; set: (b: boolean) => void }) => (
+    <div className="mb-5">
+      <p className="font-inter text-[15px] text-cream/85 mb-1">{q}</p>
+      {hint && <p className="font-inter text-xs text-cream/45 mb-2.5">{hint}</p>}
+      <div className="flex gap-2 mt-2">
+        {[true, false].map((b) => (
+          <button key={String(b)} type="button" onClick={() => set(b)} aria-pressed={v === b}
+            className={`rounded-full px-5 py-2 font-grotesk text-sm font-semibold border transition-colors ${v === b ? "bg-gold text-deep-black border-gold" : "border-white/15 text-cream/70 hover:border-gold/50"}`}>
+            {b ? "Igen" : "Nem"}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  const tone = result?.tone === "gold" ? "border-gold/45 bg-gold/[0.06]" : "border-white/15 bg-white/[0.03]";
+
+  return (
+    <ToolFrame label="Eszköz · 3 kérdés" title="Fordított ÁFA kell erre a számlára?">
+      <Ask q="1. Te és a megrendelőd is belföldi ÁFA-alany, és egyikőtök sem alanyi adómentes?" hint="Magánszemély megrendelőnél: nem." v={both} set={(b) => { setBoth(b); setKind(null); setPermit(null); }} />
+      {both && <Ask q="2. A munka ingatlan létrehozására, bővítésére, átalakítására, bontására vagy rendeltetésének megváltoztatására irányul?" hint="Építési-szerelési munka, ami az ingatlan állapotát megváltoztatja." v={kind} set={(b) => { setKind(b); setPermit(null); }} />}
+      {both && kind && <Ask q="3. A munka (vagy az egész beruházás) építési engedélyhez, tudomásulvételi eljáráshoz vagy egyszerű bejelentéshez kötött?" hint="Ezt a megrendelő tudja: kérd tőle írásban." v={permit} set={setPermit} />}
+      {result && (
+        <div className={`rounded-2xl border p-5 mt-2 ${tone}`}>
+          <p className="font-grotesk font-bold text-lg text-cream mb-1.5">{result.title}</p>
+          <p className="font-inter text-sm text-cream/75 leading-relaxed">{result.text}</p>
+        </div>
+      )}
+      <p className="font-inter text-xs text-cream/35 mt-5">Egyszerűsített eligazítás a NAV 2026/4. adózási kérdése alapján. Nem adótanácsadás: a számlázás előtt egyeztess a könyvelőddel.</p>
+    </ToolFrame>
+  );
+}

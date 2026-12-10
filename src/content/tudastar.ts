@@ -27,6 +27,12 @@ import { egyszeruBejelentes } from "@/content/articles/egyszeru-bejelentes";
 import { egysegarKalkulacio } from "@/content/articles/egysegar-kalkulacio";
 import { mennyisegszamitas } from "@/content/articles/mennyisegszamitas-tervbol";
 import { elsoKozbeszerzes } from "@/content/articles/elso-kozbeszerzes";
+import { tervkuldes } from "@/content/articles/tervkuldes-emailben";
+import { arkeres } from "@/content/articles/arkeres-alvallalkozotol";
+import { utankovetes } from "@/content/articles/ajanlat-utankovetese";
+import { forditottAfa } from "@/content/articles/forditott-afa";
+import { atadasAtvetel } from "@/content/articles/atadas-atvetel";
+import { tervolvasas } from "@/content/articles/tervolvasas-alapok";
 
 export type Block =
   | { t: "p"; text: string }
@@ -38,7 +44,7 @@ export type Block =
   | { t: "steps"; items: { title: string; text: string }[] } // numbered cards
   | { t: "table"; head: string[]; rows: string[][]; caption?: string }
   | { t: "checklist"; id: string; title: string; items: string[] } // ticks saved in localStorage
-  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" | "egysegar" | "helyiseg" }
+  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" | "egysegar" | "helyiseg" | "fajlnev" | "afa" }
   | { t: "prompts"; items: { title: string; text: string }[] } // copyable AI prompts
   | { t: "note"; title: string; text: string }
   | { t: "template"; title: string; text: string };
@@ -80,6 +86,12 @@ export const ARTICLES: Article[] = [
   egysegarKalkulacio,
   mennyisegszamitas,
   elsoKozbeszerzes,
+  tervkuldes,
+  arkeres,
+  utankovetes,
+  forditottAfa,
+  atadasAtvetel,
+  tervolvasas,
 ];
 
 export function getArticle(slug: string): Article | undefined {
@@ -96,6 +108,8 @@ const TOOL_LABELS: Record<string, string> = {
   margin: "Árrés-kalkulátor",
   egysegar: "Egységár-kalkulátor",
   helyiseg: "Helyiség-kalkulátor",
+  fajlnev: "Fájlnév-készítő",
+  afa: "Fordított ÁFA eligazító",
 };
 
 /** Short labels of the tools in an article, for the cards on the index. */
