@@ -3,12 +3,12 @@ import type { Article } from "@/content/tudastar";
 export const arresHaszonkulcs: Article = {
   slug: "arres-vs-haszonkulcs",
   title: "Árrés vagy haszonkulcs? A különbség, amin az ajánlat haszna elcsúszik",
-  metaTitle: "Árrés vs. haszonkulcs: különbség és kalkulátor",
+  metaTitle: "Árrés: mit jelent, hogyan számold? Haszonkulcs vs. árrés",
   description: "Mi a különbség az árrés és a haszonkulcs között? Miért nem ugyanaz a 20% a kettőben, mennyit veszíthetsz rajta, és egy kalkulátor, ami átváltja őket.",
   excerpt: "A 20% haszonkulcs nem 20% árrés. Egy 10 milliós munkán ez fél millió forint. Táblázat és átváltó kalkulátor.",
   keywords: ["árrés haszonkulcs különbség", "árrés számítás", "haszonkulcs számítás", "árrés kalkulátor", "árrés képlet"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-13",
   readMinutes: 4,
   tldr: [
     "Haszonkulcs: a költségre teszed rá. Árrés: az eladási árból számolod.",
@@ -17,6 +17,7 @@ export const arresHaszonkulcs: Article = {
     "Lent egy kalkulátor, ami oda-vissza átváltja őket.",
   ],
   body: [
+    { t: "p", text: "Az árrés az eladási ár és az önköltség különbsége, az eladási ár százalékában. Képlet: árrés % = (eladási ár − önköltség) ÷ eladási ár × 100. Ha egy munkát 1 250 000 Ft-ért adsz el, és 1 000 000 Ft a költsége, az árrés 250 000 Ft, vagyis 20%." },
     { t: "p", text: "Az ajánlatban a haszon egyetlen szám. A gond az, hogy kétféleképpen lehet százalékként mondani, és a kettő nem ugyanaz." },
 
     { t: "h2", text: "A különbség egy mondatban" },

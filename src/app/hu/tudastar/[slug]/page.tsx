@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ARTICLES, AUTHOR, getArticle, headingId, type Block } from "@/content/tudastar";
+import { ARTICLES, AUTHOR, getArticle, headingId, relatedArticles, type Block } from "@/content/tudastar";
 import { Rich } from "@/components/tudastar/Rich";
 import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList, TemplateBlock, EgysegarCalc, HelyisegCalc, FajlnevKeszito, AfaCheck } from "@/components/tudastar/Tools";
 
@@ -128,7 +128,8 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   const a = getArticle(params.slug);
   if (!a) notFound();
   const url = `${BASE}/hu/tudastar/${a.slug}`;
-  const others = ARTICLES.filter((x) => x.slug !== a.slug);
+  const related = relatedArticles(a, 3);
+  const others = ARTICLES.filter((x) => x.slug !== a.slug && !related.includes(x));
   const toc = a.body.flatMap((b) => (b.t === "h2" ? [b.text] : []));
   const schema = [
     {
@@ -206,6 +207,21 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               ))}
             </div>
           </section>
+
+          {related.length > 0 && (
+            <section className="mt-16" aria-labelledby="kapcsolodo">
+              <h2 id="kapcsolodo" className="font-grotesk font-bold text-2xl text-cream tracking-tight mb-6">Kapcsolódó cikkek</h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {related.map((r) => (
+                  <Link key={r.slug} href={`/hu/tudastar/${r.slug}`} className="group flex flex-col rounded-2xl border border-white/[0.08] hover:border-gold/50 bg-[#111111] p-5 transition-colors">
+                    <p className="font-grotesk font-semibold text-cream leading-snug group-hover:text-gold transition-colors">{r.title}</p>
+                    <p className="font-inter text-text-muted text-sm leading-relaxed mt-2 line-clamp-3">{r.excerpt}</p>
+                    <span className="font-grotesk text-xs font-bold text-gold mt-auto pt-4">Elolvasom →</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="mt-14 rounded-3xl border border-gold/30 bg-[#111111] p-8 text-center">
             <p className="font-grotesk font-bold text-2xl text-cream mb-3">Nézd meg a saját kiírásodon</p>

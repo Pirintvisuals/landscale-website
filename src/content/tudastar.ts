@@ -98,6 +98,38 @@ export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
 }
 
+const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+/** Word stems (first 5 letters of words of 4+ letters) from an article's keywords and title. */
+function stems(a: Article): Set<string> {
+  const words = fold([a.title, ...a.keywords].join(" ")).match(/[a-z0-9]{4,}/g) ?? [];
+  return new Set(words.map((w) => w.slice(0, 5)));
+}
+
+/** True if article a links to article b anywhere in its body. */
+function linksTo(a: Article, b: Article): boolean {
+  return JSON.stringify(a.body).includes(`/hu/tudastar/${b.slug}`);
+}
+
+/**
+ * The n articles most related to `a`: shared keyword stems, plus a bonus when
+ * the two already link to each other. Ties go to the newer article, so fresh
+ * articles get linked from older, already-indexed ones.
+ */
+export function relatedArticles(a: Article, n = 3): Article[] {
+  const mine = stems(a);
+  return ARTICLES.filter((x) => x.slug !== a.slug)
+    .map((x) => {
+      let score = 0;
+      stems(x).forEach((s) => { if (mine.has(s)) score += 1; });
+      if (linksTo(a, x) || linksTo(x, a)) score += 3;
+      return { x, score };
+    })
+    .sort((p, q) => q.score - p.score || q.x.published.localeCompare(p.x.published))
+    .slice(0, n)
+    .map((p) => p.x);
+}
+
 const TOOL_LABELS: Record<string, string> = {
   letter: "Kérdéslevél-készítő",
   kotber: "Kötbér-kalkulátor",

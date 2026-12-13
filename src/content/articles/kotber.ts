@@ -41,6 +41,8 @@ export const kotber: Article = {
       "Le van-e írva, hogy a megrendelő késésénél (munkaterület, tervek, döntések) a határidő is tolódik.",
       "A meghiúsulási kötbér mértéke, és mikor léphet életbe.",
     ] },
+    { t: "tip", text: "Hogy időben teljesítettél-e, azt jellemzően az átadás-átvétel dátuma mutatja. Ezért érdemes jól előkészíteni: [műszaki átadás-átvétel lépésről lépésre](/hu/tudastar/muszaki-atadas-atvetel)." },
+
     { t: "h2", text: "Hogyan építsd be az árba?" },
     { t: "p", text: "Becsüld meg, mekkora esélye van a csúszásnak, és mennyibe kerülne. A kalkulátor ebben segít." },
     { t: "p", text: "Ha a határidő feszes és a kötbér magas, az vagy magasabb árat indokol (nagyobb csapat, gyorsabb beszerzés), vagy egy kérdést ajánlatadás előtt." },

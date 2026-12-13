@@ -82,7 +82,7 @@ Az ajánlat [30 napig] érvényes. Utána az anyagárakat felülvizsgáljuk.
 
 Elfogadás: az ajánlatot írásban (e-mailben) kérjük visszaigazolni.
 [Név], [cégnév]` },
-    { t: "p", text: "A jótállás, az ÁFA és a fizetés pontos szabályai a te helyzetedtől függnek (például fordított ÁFA, lakossági vagy céges megrendelő). Ezeket a könyvelőddel érdemes egyszer beállítani, utána a sablon mindig jó." },
+    { t: "p", text: "A jótállás, az ÁFA és a fizetés pontos szabályai a te helyzetedtől függnek (például [fordított ÁFA](/hu/tudastar/forditott-afa-epitoipar), lakossági vagy céges megrendelő). Ezeket a könyvelőddel érdemes egyszer beállítani, utána a sablon mindig jó." },
 
     { t: "h2", text: "Küldés előtt" },
     { t: "checklist", id: "arajanlat-kuldes", title: "Árajánlat, küldés előtt", items: [
@@ -97,6 +97,8 @@ Elfogadás: az ajánlatot írásban (e-mailben) kérjük visszaigazolni.
       "Benne van a jótállás.",
       "Átszámoltam a végösszeget, és stimmel a nettó, az ÁFA és a bruttó.",
     ] },
+
+    { t: "p", text: "Elküldted, és napok óta csend van? [Így kövesd utána az ajánlatot](/hu/tudastar/ajanlat-utankovetese), három másolható levéllel." },
 
     { t: "h2", text: "Ha kiírásra adsz ajánlatot" },
     { t: "p", text: "Ha a megrendelő adott kiírást vagy árazatlan költségvetést, a formát általában ő határozza meg. Ilyenkor a fenti pontok nagy része a szerződésben van." },

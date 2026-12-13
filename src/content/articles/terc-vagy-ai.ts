@@ -11,9 +11,9 @@ export const tercVagyAi: Article = {
   metaTitle: "TERC vagy AI a költségvetéshez? Mire jó melyik",
   description: "Kiváltja az AI a TERC-et? Nem. Mit csinál a költségvetés-készítő program, mit az AI, és hogyan dolgozik együtt a kettő egy ajánlatnál.",
   excerpt: "A TERC áraz, az AI átnéz. Mire jó a költségvetés-készítő program, mire az AI, és hol fér meg a kettő egy ajánlatban.",
-  keywords: ["TERC", "TERC VIP", "TERC vagy AI", "költségvetés készítő program", "építőipari költségvetés program", "AI költségvetés"],
+  keywords: ["TERC", "TERC VIP", "TERC program ára", "TERC vagy AI", "költségvetés készítő program", "építőipari költségvetés program", "AI költségvetés"],
   published: "2026-12-08",
-  updated: "2026-12-08",
+  updated: "2026-12-13",
   readMinutes: 4,
   tldr: [
     "A TERC és az AI nem ugyanazt a munkát végzi, ezért nem is versenytársak.",
@@ -29,6 +29,14 @@ export const tercVagyAi: Article = {
     { t: "p", text: "A TERC V.I.P. építőipari költségvetés-készítő program. Normagyűjteményre épül: a tételekhez anyag- és munkaidő-normák, egységárak tartoznak, és ebből áll össze az árazott költségvetés." },
     { t: "p", text: "Ebben erős: egységes tételszövegek, normák, árazás, formázott kimenet. A normagyűjteményt rendszeresen frissítik." },
     { t: "tip", text: "A TERC abból dolgozik, amit beleadsz. Ha a mennyiség rossz, az ár is rossz lesz, csak szépen formázva." },
+
+    { t: "h2", text: "Mennyibe kerül a TERC?" },
+    { t: "table", head: ["Csomag", "Éves díj (nettó)", "Havonta kb."], rows: [
+      ["TERC V.I.P. SILVER365", "175 000 Ft + ÁFA", "14 600 Ft + ÁFA"],
+      ["TERC V.I.P. GOLD365", "239 900 Ft + ÁFA", "20 000 Ft + ÁFA"],
+    ], caption: "A TERC 2026. január 5-től érvényes árlistája szerint, új éves licencre. A program hardverkulccsal működik, akciók idején olcsóbb lehet. A pontos ajánlatot a TERC-től kérd." },
+    { t: "p", text: "Forrás és a frissítési díjak: [TERC V.I.P. árlista](https://www.terc.hu/oldal/terc-vip-arlista)." },
+    { t: "p", text: "Egy AI-előfizetés ennek a töredéke, havi kb. 20 dollár ([melyik AI mennyibe kerül](/hu/tudastar/melyik-ai-kivitelezonek)). De ahogy lent látod, nem ugyanarra fizetsz." },
 
     { t: "h2", text: "Mit csinál az AI?" },
     { t: "p", text: "Az AI nem normákból áraz. Arra jó, hogy elolvassa és összevesse a dokumentumokat, mielőtt te árazni kezdesz." },

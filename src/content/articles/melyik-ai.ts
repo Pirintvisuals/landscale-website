@@ -12,7 +12,7 @@ export const melyikAi: Article = {
   excerpt: "Ingyen vagy havi díjért? ChatGPT, Gemini vagy Claude? Árak, erősségek kivitelezői szemmel, és egy választó, ami megmondja, mivel kezdj.",
   keywords: ["melyik AI-t használjam", "ChatGPT vagy Gemini", "Claude AI ár", "ChatGPT Plus ár forint", "AI kivitelezőknek", "mesterséges intelligencia építőipar"],
   published: "2026-12-06",
-  updated: "2026-12-06",
+  updated: "2026-12-13",
   readMinutes: 6,
   featured: true,
   tldr: [
@@ -62,6 +62,15 @@ export const melyikAi: Article = {
     ] },
     { t: "p", text: "Az ára: nehezebb használni. Többet kell beállítani, jobban át kell gondolni, mit adsz a kezébe, és jobban figyelni kell arra, amit csinál." },
     { t: "tip", text: "Egy asszisztensnek is meg kell mondani, mit csináljon, és ellenőrizni kell a munkáját. Ez itt sincs másképp." },
+
+    { t: "h2", text: "Melyik fizetős AI a legjobb?" },
+    { t: "p", text: "Nincs egy „legjobb”, de egy kivitelezőnek egyenes válasz is adható. Mindhárom napi munkához szánt csomagja nagyjából 20 dollár (vagy 8 790 Ft) havonta, tehát nem az ár dönt, hanem az, mire használod." },
+    { t: "table", head: ["Fizetős csomag", "Kinek a legjobb?", "Gyenge pontja"], rows: [
+      ["ChatGPT Plus", "Aki most kezd, és egy mindenest akar: levél, ajánlatszöveg, fotó, táblázat", "Hosszú, sok fájlos munkánál hamarabb elveszti a fonalat"],
+      ["Gemini AI Pro", "Akinek a cége Gmailen és Google Drive-on fut", "A Google-on kívül kevésbé kényelmes"],
+      ["Claude Pro", "Aki hosszú kiírásokat, szerződéseket dolgoz fel, és kész dokumentumot vár", "Több beállítást és több figyelmet kér"],
+    ] },
+    { t: "tip", text: "Ha egyet kell választanod: kezdőként a ChatGPT Plus, Google-os cégnél a Gemini AI Pro, kiírásokhoz és hosszú dokumentumokhoz a Claude Pro." },
 
     { t: "h2", text: "Válaszd ki a tiédet" },
     { t: "tool", tool: "ai" },
