@@ -33,6 +33,7 @@ import { utankovetes } from "@/content/articles/ajanlat-utankovetese";
 import { forditottAfa } from "@/content/articles/forditott-afa";
 import { atadasAtvetel } from "@/content/articles/atadas-atvetel";
 import { tervolvasas } from "@/content/articles/tervolvasas-alapok";
+import { tercEtalonLeallas } from "@/content/articles/terc-etalon-leallas";
 
 export type Block =
   | { t: "p"; text: string }
@@ -92,6 +93,7 @@ export const ARTICLES: Article[] = [
   forditottAfa,
   atadasAtvetel,
   tervolvasas,
+  tercEtalonLeallas,
 ];
 
 export function getArticle(slug: string): Article | undefined {

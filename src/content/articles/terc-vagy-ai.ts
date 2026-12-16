@@ -25,6 +25,8 @@ export const tercVagyAi: Article = {
     { t: "p", text: "Amikor egy kivitelezőnek AI-t említesz, gyakran ez az első válasz: „Mi TERC-cel dolgozunk.”" },
     { t: "p", text: "Jogos. A kérdés csak az, hogy a kettő ugyanarra való-e. Szerintem nem." },
 
+    { t: "note", title: "2026. december: áll a TERC-ETALON", text: "A TERC közleménye szerint az online ETALON-t kibertámadás miatt átmenetileg leállították. Mit tehetsz addig: [Leállt a TERC-ETALON](/hu/tudastar/terc-etalon-leallas)." },
+
     { t: "h2", text: "Mit csinál a TERC?" },
     { t: "p", text: "A TERC V.I.P. építőipari költségvetés-készítő program. Normagyűjteményre épül: a tételekhez anyag- és munkaidő-normák, egységárak tartoznak, és ebből áll össze az árazott költségvetés." },
     { t: "p", text: "Ebben erős: egységes tételszövegek, normák, árazás, formázott kimenet. A normagyűjteményt rendszeresen frissítik." },
