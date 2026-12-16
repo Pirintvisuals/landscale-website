@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { ARTICLES, AUTHOR, getArticle, headingId, relatedArticles, type Block } from "@/content/tudastar";
 import { Rich } from "@/components/tudastar/Rich";
 import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList, TemplateBlock, EgysegarCalc, HelyisegCalc, FajlnevKeszito, AfaCheck } from "@/components/tudastar/Tools";
@@ -8,6 +10,12 @@ import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPick
 const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker, rezsi: RezsiCalc, margin: MarginCalc, egysegar: EgysegarCalc, helyiseg: HelyisegCalc, fajlnev: FajlnevKeszito, afa: AfaCheck } as const;
 
 const BASE = "https://www.landscale.agency";
+
+/** Article share image made by scripts/make_og.py; falls back to the site image if not generated yet. */
+function ogImage(slug: string): string {
+  const file = join(process.cwd(), "public", "og", "tudastar", `${slug}.png`);
+  return existsSync(file) ? `${BASE}/og/tudastar/${slug}.png` : `${BASE}/og.png`;
+}
 
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
@@ -33,7 +41,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       publishedTime: a.published,
       modifiedTime: a.updated,
       authors: [AUTHOR.name],
-      images: [{ url: `${BASE}/og.png`, width: 1200, height: 630, alt: a.title }],
+      images: [{ url: ogImage(a.slug), width: 1200, height: 630, alt: a.title }],
     },
   };
 }
@@ -138,7 +146,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       datePublished: a.published, dateModified: a.updated,
       author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url },
       publisher: { "@type": "Organization", name: "Landscale", logo: { "@type": "ImageObject", url: `${BASE}/logo-schema.png` } },
-      mainEntityOfPage: url, image: `${BASE}/og.png`, keywords: a.keywords.join(", "),
+      mainEntityOfPage: url, image: ogImage(a.slug), keywords: a.keywords.join(", "),
     },
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
