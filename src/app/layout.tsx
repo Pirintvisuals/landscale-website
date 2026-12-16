@@ -1,29 +1,35 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Space_Grotesk, Cormorant_Garamond, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+// Self-hosted variable fonts (Latin + Latin Extended, so ő and ű render in the real font).
+// Built from Google Fonts' OFL sources; self-hosting keeps the build independent of fonts.googleapis.com.
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk.woff2",
+  weight: "300 700",
   variable: "--font-space-grotesk",
+  display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "600"],
+const cormorant = localFont({
+  src: [
+    { path: "./fonts/CormorantGaramond.woff2", weight: "300 600", style: "normal" },
+    { path: "./fonts/CormorantGaramond-Italic.woff2", weight: "300 600", style: "italic" },
+  ],
   variable: "--font-cormorant",
-  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const inter = localFont({
+  src: "./fonts/Inter.woff2",
+  weight: "400 500",
   variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
