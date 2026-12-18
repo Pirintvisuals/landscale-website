@@ -52,6 +52,8 @@ export const chatgptPromptok: Article = {
       { title: "Rezsióradíj átgondolása", text: "Segíts kiszámolni a rezsióradíjamat. Adataim: [létszám], [bruttó bér/fő], [havi egyéb költségek felsorolva], [kiszámlázható óra/fő/hó], [kívánt haszon %]. Mutasd meg a számítást lépésenként, és kérdezz rá arra, ami szerinted kimaradt a költségeim közül." },
     ] },
 
+    { t: "p", text: "Hogyan áll össze ezekből egy teljes árajánlat: [Árajánlat AI-val, lépésről lépésre](/hu/tudastar/arajanlat-ai-val)." },
+
     { t: "h2", text: "Mire figyelj?" },
     { t: "checklist", id: "ai-promptok", title: "Mielőtt elküldöd, amit az AI írt", items: [
       "A számokat visszanéztem az eredeti dokumentumban.",

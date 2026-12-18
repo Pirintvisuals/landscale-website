@@ -12,7 +12,7 @@ export const melyikAi: Article = {
   excerpt: "Ingyen vagy havi díjért? ChatGPT, Gemini vagy Claude? Árak, erősségek kivitelezői szemmel, és egy választó, ami megmondja, mivel kezdj.",
   keywords: ["melyik AI-t használjam", "ChatGPT vagy Gemini", "Claude AI ár", "ChatGPT Plus ár forint", "AI kivitelezőknek", "mesterséges intelligencia építőipar"],
   published: "2026-12-06",
-  updated: "2026-12-13",
+  updated: "2026-12-18",
   readMinutes: 6,
   featured: true,
   tldr: [
@@ -83,6 +83,8 @@ export const melyikAi: Article = {
       "Csapatban üzleti csomagot használunk (ott alapból nem tanítanak a céges adatokon).",
       "Ügyfél személyes adatait csak akkor töltöm fel, ha erre megvan a jogalapom.",
     ] },
+
+    { t: "p", text: "Mi történik azzal, amit feltöltesz, és hogyan kapcsold ki, hogy tanuljon belőle: [Feltölthetem a tervet a ChatGPT-be?](/hu/tudastar/ai-adatvedelem-feltoltes). Ha még csak most kezdenéd: [AI egy kivitelező cégnél: hol kezdd?](/hu/tudastar/ai-bevezetese-kivitelezo-cegnel)" },
 
     { t: "h2", text: "Ha ebben is segítség kell" },
     { t: "p", text: "Ha szeretnéd, hogy a cégedben az AI ne csak egy csevegőablak legyen, hanem tényleg levegyen rólad munkát, abban is tudok segíteni." },
