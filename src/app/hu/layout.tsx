@@ -27,5 +27,6 @@ export const metadata: Metadata = {
 };
 
 export default function HuLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  // The root <html> says lang="en"; this marks every Hungarian page as Hungarian for crawlers and screen readers.
+  return <div lang="hu">{children}</div>;
 }

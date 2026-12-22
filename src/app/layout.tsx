@@ -92,17 +92,32 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // One entity with a fixed @id, so search engines and AI assistants tie every page to the same company.
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Landscale Agency",
+    "@id": "https://www.landscale.agency/#organization",
+    name: "Landscale",
+    alternateName: ["Landscale Agency", "landscale.agency"],
     url: "https://www.landscale.agency",
     logo: "https://www.landscale.agency/logo-schema.png",
-    description: "AI quoting assistants, AI receptionists, plan & tender review and websites for trade, construction and service businesses.",
+    description: "Landscale is a Hungarian company that builds AI tools for contractors and trades: Tervolvasó (quantities from drawings, compared with the bill of quantities), Ajánlat-előkészítő (tender checking), AI quoting assistants and AI receptionists.",
     email: "milan@landscale.net",
-    founder: { "@type": "Person", name: "Milán Pirint" },
+    founder: {
+      "@type": "Person",
+      "@id": "https://www.landscale.agency/#milan-pirint",
+      name: "Pirint Milán",
+      alternateName: "Milán Pirint",
+      jobTitle: "Founder",
+      url: "https://www.landscale.agency/hu/about",
+      sameAs: [
+        "https://www.instagram.com/pirintmilan/",
+        "https://www.linkedin.com/in/mil%C3%A1n-pirint-0598413b7/",
+      ],
+    },
     telephone: "+36702501739",
     areaServed: ["HU", "AT", "GB"],
+    knowsAbout: ["mennyiségszámítás tervrajzból", "építőipari költségvetés ellenőrzése", "kiírás ellenőrzése", "quantity takeoff", "tender review", "AI quoting assistant", "AI receptionist"],
     sameAs: [
       "https://www.facebook.com/profile.php?id=100083279266241",
       "https://www.instagram.com/pirintmilan/",
@@ -113,29 +128,27 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Landscale Agency",
+    name: "Landscale",
+    alternateName: "Landscale Agency",
     url: "https://www.landscale.agency",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.landscale.agency/?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
+    inLanguage: ["en", "hu"],
+    publisher: { "@id": "https://www.landscale.agency/#organization" },
   };
 
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: "AI Lead Generation & Website Design",
-    provider: { "@type": "Organization", name: "Landscale Agency" },
+    serviceType: "AI tools for quoting and tender preparation",
+    provider: { "@id": "https://www.landscale.agency/#organization" },
     areaServed: ["HU", "AT", "GB"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Landscale Services",
       itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tervolvasó (Plan Reader)", url: "https://www.landscale.agency/hu/tervolvaso" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Ajánlat-előkészítő (Tender Prep)", url: "https://www.landscale.agency/hu/kiiras-ellenorzes" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Quoting Assistant" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Plan & Tender Review" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Receptionist" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Chatbot" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Design" } },
       ],
     },

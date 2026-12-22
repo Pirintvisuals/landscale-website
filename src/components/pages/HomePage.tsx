@@ -17,7 +17,7 @@ import { localize } from "@/lib/i18n";
 import { homeContent, TESTIMONIALS } from "@/content/home";
 import { FUNNEL } from "@/content/home-funnel";
 import { HERO_VARIANTS, DEFAULT_HERO, pickHero, type HeroKey, type HeroVisualKey } from "@/content/hero-variants";
-import { faqSchema, reviewSchema } from "@/content/home-schema";
+import { reviewSchema } from "@/content/home-schema";
 import { CALENDLY_URL } from "@/content/ui";
 
 const SPRING = [0.16, 1, 0.3, 1] as const;
@@ -112,7 +112,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(lang)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema(lang)) }} />
 
       {/* ── 1. HERO: one audience at a time, with its demo ── */}

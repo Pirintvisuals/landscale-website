@@ -22,6 +22,24 @@ export const metadata: Metadata = {
   },
 };
 
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Ajánlat-előkészítő",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  inLanguage: "hu",
+  url: "https://www.landscale.agency/hu/kiiras-ellenorzes",
+  description: "Árazás előtt összeveti a kiírást, a tételjegyzéket és a terveket: hibák, hiányzó adatok, ellentmondások és kérdéslevél, minden megállapításnál a forrással.",
+  audience: { "@type": "Audience", audienceType: "Kivitelezők, költségvetés-készítők, gyártók" },
+  provider: { "@id": "https://www.landscale.agency/#organization" },
+};
+
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      {children}
+    </>
+  );
 }

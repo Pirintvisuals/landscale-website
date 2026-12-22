@@ -1,9 +1,38 @@
-# Landscale
+import { ARTICLES } from "@/content/tudastar";
 
-> Landscale builds AI quoting assistants, AI receptionists, plan & tender review tools and websites for trade, construction and service businesses. The goal is to take the slow, repetitive part of quoting, phone calls and admin off a business's desk, while people keep making the decisions. Most clients are in Hungary, with clients in Austria and the United Kingdom.
+/**
+ * /llms.txt: a plain-text summary for AI assistants. Built from ARTICLES, so a new Tudástár
+ * article shows up here by itself. Studies found no measurable effect on AI citations, so
+ * keep it correct but don't spend time on it.
+ */
+export const dynamic = "force-static";
 
-Founder: Milán Pirint. Contact: milan@landscale.net | +36 70 250 1739. Website: https://www.landscale.agency (Hungarian: https://www.landscale.agency/hu)
+const BASE = "https://www.landscale.agency";
+
+const intro = `# Landscale
+
+> A Landscale magyar vállalkozás, amely AI-eszközöket készít kivitelezőknek és szakipari cégeknek. Fő eszközei: a Tervolvasó (mennyiségek a tervrajzból, soronként összevetve a tervezői költségvetéssel) és az Ajánlat-előkészítő (kiírás, tételjegyzék és tervek ellenőrzése árazás előtt).
+>
+> Landscale is a Hungarian company that builds AI tools for contractors, trades and garages: plan reading and quantity checks, tender review, AI quoting assistants, AI receptionists and websites. People keep making the decisions. Clients are in Hungary, Austria and the United Kingdom.
+
+Alapító / Founder: Pirint Milán. Contact: milan@landscale.net | +36 70 250 1739. Website: ${BASE}/hu (Hungarian), ${BASE} (English)
 Registered business: Pirint Frigyes E.V. (Hungarian sole trader), tax no. 91678270-1-35.
+
+---
+
+## Magyar oldalak
+
+- [Tervolvasó](${BASE}/hu/tervolvaso): kiméri a mennyiségeket az építészeti, statikai és gépészeti tervekből, a TERC mérési szabályait alapul véve, és soronként összeveti a tervezői költségvetéssel. Minden szám mellett ott a tervlap és a számítás. Az eredmény Excel. Független a TERC Kft.-től.
+- [Ajánlat-előkészítő](${BASE}/hu/kiiras-ellenorzes): összeveti a kiírást, a tételjegyzéket és a terveket, listázza a hibákat és a hiányzó adatokat, és kérdéslevelet ír. Egy valódi, 60 tételes kiírásban 11 hibát és 9 hiányzó adatot talált 110 másodperc alatt.
+- [Ingyenes próba](${BASE}/hu/ingyenes-proba): a saját terveden vagy kiírásodon, teljes titoktartással.
+- [AI recepciós](${BASE}/hu/services/ai-receptionist), [AI árajánló asszisztens](${BASE}/hu/services/ai-estimator), [Árajánlat-készítő szervizeknek](${BASE}/hu/services/mechanic-quoting)
+- [Rólam](${BASE}/hu/about), [Referenciák](${BASE}/hu/case-studies), [Kapcsolat](${BASE}/hu/contact)
+
+## Tudástár (cikkek kivitelezőknek, magyarul)
+
+`;
+
+const english = `
 
 ---
 
@@ -44,3 +73,13 @@ Full about page: https://www.landscale.agency/about
 - Contact page: https://www.landscale.agency/contact
 - Email: milan@landscale.net
 - Phone: +36 70 250 1739
+`;
+
+export function GET() {
+  const articles = ARTICLES.slice().reverse()
+    .map((a) => `- [${a.title}](${BASE}/hu/tudastar/${a.slug}): ${a.description}`)
+    .join("\n");
+  return new Response(intro + articles + english, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

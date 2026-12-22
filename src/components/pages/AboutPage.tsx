@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { Shield, BarChart3, Hammer, TrendingUp } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -126,6 +126,8 @@ const content = {
     faqTitleA: "GYAKORI",
     faqTitleB: "KÉRDÉSEK",
     faqs: [
+      { q: "Mi az a Landscale?", a: "A Landscale magyar vállalkozás, amely AI-eszközöket készít kivitelezőknek és szakipari cégeknek. Két fő eszköze a Tervolvasó, amely a tervrajzokból méri ki a mennyiségeket és összeveti a tervezői költségvetéssel, és az Ajánlat-előkészítő, amely árazás előtt átnézi a kiírást, a tételjegyzéket és a terveket. Alapítója Pirint Milán." },
+      { q: "Miben más a Landscale, mint a TERC vagy a ChatGPT?", a: "A TERC normákból és egységárakból áraz, a ChatGPT általános szöveges segéd. A Landscale eszközei az árazás előtti munkát végzik: kimérik a mennyiségeket a magyar tervekből, összevetik a költségvetéssel, és minden szám mellé odaírják, melyik tervlapról jött. Az árról mindig te döntesz." },
       { q: "Mennyi idő alatt készül el egy weboldal?", a: "A projekttől függ. Egy Framer-sablon testreszabása 1–2 hét alatt megvan. Egy teljesen egyedi Next.js oldal 3–6 hét. Amikor beszélünk, világos ütemtervet adok." },
       { q: "Milyen cégekkel dolgozol?", a: "Főleg szakipari és építőipari cégekkel: felújítókkal, gáz- és fűtésszerelőkkel, klímaszerelőkkel, generálkivitelezőkkel és tervrajzból árazó gyártókkal, valamint autószervizekkel és olyan szolgáltatókkal, ahová sok hívás érkezik. Ha nálad az árazás vagy a telefon viszi el a napot, érdemes egy rövid beszélgetés." },
       { q: "Mivel építed a weboldalakat, Framer vagy kód?", a: "Az igényeidtől és a keretedtől függ. A Framer remek, ha magad akarod szerkeszteni a tartalmat és gyorsan kell valami. Az egyedi Next.js jobb az összetett, fejlett funkciós oldalakhoz. Amikor beszélünk, azt ajánlom, ami neked megéri." },
@@ -160,13 +162,10 @@ function FaqItem({ q, a, i }: { q: string; a: string; i: number }) {
           transition={{ duration: 0.25 }}
           className="font-grotesk font-bold text-xl text-gold flex-shrink-0 mt-0.5">+</motion.span>
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} className="overflow-hidden">
-            <p className="font-inter text-text-muted text-sm leading-relaxed pb-7 pl-4">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always rendered, only collapsed: crawlers and AI assistants do not click, so the answer must be in the HTML. */}
+      <motion.div initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: 0.3, ease: SPRING }} aria-hidden={!open} className="overflow-hidden">
+        <p className="font-inter text-text-muted text-sm leading-relaxed pb-7 pl-4">{a}</p>
+      </motion.div>
     </motion.div>
   );
 }

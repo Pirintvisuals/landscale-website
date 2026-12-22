@@ -24,6 +24,24 @@ export const metadata: Metadata = {
   },
 };
 
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Tervolvasó",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  inLanguage: "hu",
+  url: "https://www.landscale.agency/hu/tervolvaso",
+  description: "Kiméri a mennyiségeket az építészeti, statikai és gépészeti tervekből, és soronként összeveti a tervezői költségvetéssel. Minden szám mellett ott a tervlap és a számítás, az eredmény Excel.",
+  audience: { "@type": "Audience", audienceType: "Kivitelezők, költségvetés-készítők, gyártók" },
+  provider: { "@id": "https://www.landscale.agency/#organization" },
+};
+
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      {children}
+    </>
+  );
 }

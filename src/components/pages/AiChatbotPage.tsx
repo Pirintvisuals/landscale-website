@@ -18,7 +18,7 @@ const content = {
     ctaDemo: "Ask for a Free Demo →",
     ctaAction: "See It In Action",
     defTitle: "What Is an AI Lead Qualification Chatbot?",
-    def: "An AI lead qualification chatbot is a 24/7 automated system that evaluates every visitor to a tradesman's website before they can make contact. The chatbot conducts a structured conversation covering budget, project type, location, and intended start date. Visitors outside the tradesman's service area, below minimum job size, or not ready to proceed are declined automatically with a polite message, the tradesman never sees these enquiries. Qualifying visitors have their full brief forwarded to the tradesman's inbox instantly: name, phone number, email, project description, budget, and postcode. The tool operates around the clock and typically increases the proportion of qualified to unqualified enquiries by 300%.",
+    def: "An AI lead qualification chatbot is a 24/7 automated system that evaluates every visitor to a tradesman's website before they can make contact. The chatbot conducts a structured conversation covering budget, project type, location, and intended start date. Visitors outside the tradesman's service area, below minimum job size, or not ready to proceed are declined automatically with a polite message, the tradesman never sees these enquiries. Qualifying visitors have their full brief forwarded to the tradesman's inbox instantly: name, phone number, email, project description, budget, and postcode.",
     howTitleA: "How the ",
     howTitleB: "Chatbot Works",
     steps: [
@@ -50,7 +50,7 @@ const content = {
     ctaDemo: "Kérj ingyenes demót →",
     ctaAction: "Nézd meg működés közben",
     defTitle: "Mi az az érdeklődőket szűrő AI chatbot?",
-    def: "Az érdeklődőket szűrő AI chatbot egy éjjel-nappal működő rendszer, amely a vállalkozó weboldalának minden látogatójával beszélget, mielőtt az felvenné a kapcsolatot a vállalkozóval. A chatbot strukturált beszélgetést folytat a keretről, a projekt típusáról, a helyszínről és a tervezett kezdési időpontról. A szolgáltatási területen kívüli, a minimális munkaméret alatti vagy még nem döntött látogatókat automatikusan, udvarias üzenettel elutasítja, ezeket a vállalkozó soha nem is látja. A megfelelő látogatók teljes leírását azonnal a vállalkozó postaládájába továbbítja: név, telefonszám, e-mail, projektleírás, keret és irányítószám. Az eszköz éjjel-nappal működik, és jellemzően 300%-kal növeli a minőségi érdeklődések arányát a komolytalanokhoz képest.",
+    def: "Az érdeklődőket szűrő AI chatbot egy éjjel-nappal működő rendszer, amely a vállalkozó weboldalának minden látogatójával beszélget, mielőtt az felvenné a kapcsolatot a vállalkozóval. A chatbot strukturált beszélgetést folytat a keretről, a projekt típusáról, a helyszínről és a tervezett kezdési időpontról. A szolgáltatási területen kívüli, a minimális munkaméret alatti vagy még nem döntött látogatókat automatikusan, udvarias üzenettel elutasítja, ezeket a vállalkozó soha nem is látja. A megfelelő látogatók teljes leírását azonnal a vállalkozó postaládájába továbbítja: név, telefonszám, e-mail, projektleírás, keret és irányítószám.",
     howTitleA: "Hogyan működik ",
     howTitleB: "a chatbot",
     steps: [
