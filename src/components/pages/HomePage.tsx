@@ -90,14 +90,6 @@ function spreadSamePerson<T extends { name: string }>(items: T[]): T[] {
   return out as T[];
 }
 
-function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-5">
-      <span className="w-8 h-px bg-gold" />{children}
-    </span>
-  );
-}
-
 export default function HomePage({ lang }: { lang: Locale }) {
   const c = homeContent[lang];
   const f = FUNNEL[lang];
@@ -127,21 +119,12 @@ export default function HomePage({ lang }: { lang: Locale }) {
       <section ref={heroRef} className="relative min-h-screen lg:h-screen overflow-hidden">
         <div className="absolute inset-0 overflow-hidden bg-[#080808]">
           <HeroOrbs />
-          <div className="absolute inset-0 opacity-[0.022] pointer-events-none"
-            style={{ backgroundImage: "linear-gradient(rgba(212,175,55,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.8) 1px, transparent 1px)", backgroundSize: "80px 80px" }} />
-        </div>
-        <div className="absolute bottom-0 right-0 font-grotesk font-bold text-[20vw] leading-none text-white/[0.04] select-none pointer-events-none tracking-[-0.05em] translate-y-[15%]">
-          LANDSCALE
         </div>
 
         <motion.div style={{ y: heroY, opacity: heroOpacity }}
           className="relative z-10 min-h-screen lg:h-full max-w-[1400px] mx-auto px-4 sm:px-8 md:px-14 w-full flex flex-col justify-center pt-28 pb-16 lg:pt-20 lg:pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-8 lg:gap-12 xl:gap-16 items-center">
             <div className="flex flex-col justify-center">
-              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="inline-flex items-center gap-2 mb-4">
-                <motion.span className="w-8 h-px bg-gold" animate={{ scaleX: [0, 1] }} transition={{ duration: 0.6, delay: 0.2 }} style={{ transformOrigin: "left" }} />
-                <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{h.eyebrow}</span>
-              </motion.div>
 
               <h1 className="font-grotesk font-bold leading-[0.88] tracking-[-0.04em] mb-4">
                 {[
@@ -209,7 +192,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16">
           <Reveal className="mb-12 md:mb-16 max-w-3xl">
-            <Eyebrow>{f.audience.eyebrow}</Eyebrow>
             <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,72px)] leading-[0.92] tracking-[-0.03em] text-cream mb-5">
               {f.audience.headA}<br /><span className="text-gradient-gold">{f.audience.headB}</span>
             </h2>
@@ -225,7 +207,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
                       <div className="w-11 h-11 rounded-xl bg-gold/10 border border-gold/25 flex items-center justify-center mb-6">
                         <Icon size={19} className="text-gold" aria-hidden="true" />
                       </div>
-                      <span className="font-grotesk text-[11px] font-bold uppercase tracking-[0.16em] text-gold/80 mb-2">{card.who}</span>
+                      <span className="font-grotesk text-[13px] font-bold text-gold/80 mb-2">{card.who}</span>
                       <h3 className="font-grotesk font-bold text-xl text-cream mb-3 tracking-tight group-hover:text-gold transition-colors duration-300">{card.title}</h3>
                       <p className="font-inter text-sm text-text-muted leading-relaxed mb-6 flex-1">{card.desc}</p>
                       <span className="font-grotesk font-semibold text-sm text-gold/60 group-hover:text-gold transition-colors duration-300">{card.cta}</span>
@@ -252,7 +234,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16">
           <Reveal className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div className="max-w-3xl">
-              <Eyebrow>{f.refs.eyebrow}</Eyebrow>
               <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,72px)] text-cream leading-[0.92] tracking-[-0.03em] mb-5">
                 {f.refs.headA}<br /><span className="text-gradient-gold">{f.refs.headB}</span>
               </h2>
@@ -283,7 +264,7 @@ export default function HomePage({ lang }: { lang: Locale }) {
                         className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
                     </div>
                     <div className="p-6">
-                      <span className="font-grotesk text-[10px] font-bold uppercase tracking-[0.18em] text-gold">{p.tag}</span>
+                      <span className="font-grotesk text-[13px] font-bold text-gold">{p.tag}</span>
                       <h4 className="font-grotesk font-bold text-lg text-cream mt-2 mb-1 tracking-tight">{p.name}</h4>
                       <p className="font-inter text-sm text-text-muted leading-relaxed">{p.tagline}</p>
                     </div>
@@ -306,7 +287,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16">
           <Reveal className="mb-12 md:mb-16">
-            <Eyebrow>{f.steps.eyebrow}</Eyebrow>
             <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,72px)] text-cream leading-[0.92] tracking-[-0.03em]">
               {f.steps.headA} <span className="text-gradient-gold">{f.steps.headB}</span>
             </h2>
@@ -332,7 +312,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-20 items-start">
             <Reveal>
-              <Eyebrow>{c.why.eyebrow}</Eyebrow>
               <h2 className="font-grotesk font-bold text-[clamp(32px,4vw,60px)] text-cream leading-[0.92] tracking-[-0.03em] mb-6">
                 {c.why.line1} {c.why.line2}<br /><span className="text-gradient-gold">{c.why.line3}</span>
               </h2>
@@ -366,7 +345,6 @@ export default function HomePage({ lang }: { lang: Locale }) {
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 relative z-10">
           <Reveal className="mb-12 md:mb-16 text-center max-w-2xl mx-auto">
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold block mb-5">{f.paths.eyebrow}</span>
             <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,72px)] text-cream leading-[0.92] tracking-[-0.03em] mb-5">
               {f.paths.headA} <span className="text-gradient-gold">{f.paths.headB}</span>
             </h2>

@@ -36,6 +36,7 @@ import { tervolvasas } from "@/content/articles/tervolvasas-alapok";
 import { tercEtalonLeallas } from "@/content/articles/terc-etalon-leallas";
 import { aiBevezetese } from "@/content/articles/ai-bevezetese";
 import { aiAdatvedelem } from "@/content/articles/ai-adatvedelem";
+import { tervolvasoPontossag } from "@/content/articles/tervolvaso-pontossag";
 import { arajanlatAiVal } from "@/content/articles/arajanlat-ai-val";
 
 export type Block =
@@ -100,6 +101,7 @@ export const ARTICLES: Article[] = [
   aiBevezetese,
   aiAdatvedelem,
   arajanlatAiVal,
+  tervolvasoPontossag,
 ];
 
 export function getArticle(slug: string): Article | undefined {

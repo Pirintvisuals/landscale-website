@@ -245,18 +245,9 @@ export default function CaseStudiesPage({ lang }: { lang: Locale }) {
           style={{ width: 500, height: 500, bottom: "0%", right: "-5%", background: "radial-gradient(circle, rgba(212,175,55,0.16) 0%, transparent 60%)", filter: "blur(70px)" }} />
         <div className="absolute rounded-full pointer-events-none orb-3"
           style={{ width: 350, height: 350, top: "35%", right: "25%", background: "radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 65%)", filter: "blur(60px)" }} />
-        <div className="absolute inset-0 opacity-[0.018]"
-          style={{ backgroundImage: "linear-gradient(rgba(212,175,55,1) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,1) 1px, transparent 1px)", backgroundSize: "80px 80px" }} />
 
-        <div className="absolute bottom-0 right-0 font-grotesk font-bold text-[15vw] leading-none text-white/[0.09] select-none pointer-events-none tracking-[-0.05em] translate-y-[25%]">
-          WORK
-        </div>
 
         <motion.div style={{ y: heroY, opacity: heroOpacity }} className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 w-full pb-4">
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="inline-flex items-center gap-3 mb-8">
-            <motion.span className="w-8 h-px bg-gold block" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.3 }} style={{ transformOrigin: "left" }} />
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{c.eyebrow}</span>
-          </motion.div>
 
           {c.h1.map((line, i) => (
             <div key={line} className="overflow-hidden">
@@ -312,9 +303,6 @@ export default function CaseStudiesPage({ lang }: { lang: Locale }) {
       <section className="relative py-20 md:py-44 bg-[#060606] overflow-hidden text-center">
         <div className="relative z-10 max-w-2xl mx-auto px-8">
           <Reveal>
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-8 justify-center">
-              <span className="w-8 h-px bg-gold" />{c.ctaEyebrow}
-            </span>
             <h2 className="font-grotesk font-bold text-[clamp(40px,6vw,88px)] text-cream leading-[0.92] tracking-[-0.04em] mb-6">
               {c.ctaTitleA}<br /><span className="text-gradient-gold">{c.ctaTitleB}</span>
             </h2>

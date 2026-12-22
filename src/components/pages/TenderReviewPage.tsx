@@ -126,6 +126,7 @@ const content: Record<Locale, {
         does: [
           "Beolvassa az építészeti, statikai és gépészeti terveket, a műszaki leírást és a tervező költségvetését",
           "Kiméri a helyiségeket, falakat, nyílászárókat, födémeket, a statikai vaslistákat és a gépészeti tételeket",
+          "A TERC mérési szabályaihoz igazodva mér, és a tételekhez odaírja a TERC-tételszámot; ahol nem egyértelmű, jelzi, és te választasz",
           "Soronként összeveti a költségvetéssel: mi egyezik, mi tér el, és mi maradhatott ki",
           "Minden szám mellé odaírja, melyik tervlapról és milyen számítással jön, mennyire biztos benne, és a rajzon piros kerettel meg is mutatja",
           "Ahol a terv nem ad pontos adatot, ott becsül, és leírja a képletet meg a feltételezést, hogy ellenőrizhető legyen",
@@ -197,11 +198,12 @@ const planContent: Record<Locale, Pick<typeof content["hu"], "eyebrow" | "h1a" |
     eyebrow: "Tervolvasó · mennyiségek a tervből",
     h1a: "MENNYISÉGEK A TERVBŐL, ",
     h1b: "FORRÁSSAL.",
-    sub: "Beolvassa az építészeti, statikai és gépészeti terveket, kiméri a mennyiségeket, és soronként összeveti a tervezői költségvetéssel. Minden szám mellett a tervlap és a számítás.",
+    sub: "Beolvassa az építészeti, statikai és gépészeti terveket, a TERC mérési szabályaihoz igazodva kiméri a mennyiségeket, és soronként összeveti a tervezői költségvetéssel. A tételek mellett ott a TERC-tételszám, a tervlap és a számítás.",
     ctaNote: "A demó mintaadatokkal fut. A saját tervcsomagodon ingyen kipróbálhatod: egy rövid hívásban vagy egy elküldött részleten, teljes titoktartással.",
     defTitle: "Mi az a Tervolvasó?",
-    def: "Fix áras ajánlatnál a tervezői költségvetés mennyiségei az alapod, de ezek sem tévedhetetlenek. Ha valami kimaradt vagy kevesebb, mint a terven, a különbözetet te fizeted. A Tervolvasó kiméri a mennyiségeket a tervből (helyiségek, falak, nyílászárók, födémek, vaslisták, gépészeti tételek), és soronként összeveti a költségvetéssel: mi egyezik, mi tér el, mi hiányzik. Minden szám mellé odaírja a tervlapot és a számítást, a rajzon meg is jelöli, az eredményt pedig Excelben adja ki. A döntés a költségvetés-készítőé marad.",
+    def: "Fix áras ajánlatnál a tervezői költségvetés mennyiségei az alapod, de ezek sem tévedhetetlenek. Ha valami kimaradt vagy kevesebb, mint a terven, a különbözetet te fizeted. A Tervolvasó kiméri a mennyiségeket a tervből (helyiségek, falak, nyílászárók, födémek, vaslisták, gépészeti tételek), és soronként összeveti a költségvetéssel: mi egyezik, mi tér el, mi hiányzik. A méréshez a TERC szabályait veszi alapul, és a tételekhez TERC-tételszámot is ír. Minden szám mellé odaírja a tervlapot és a számítást, a rajzon meg is jelöli, az eredményt pedig Excelben adja ki. A döntés a költségvetés-készítőé marad.",
     faq: [
+      { q: "TERC-cel dolgozom. Illeszkedik hozzá?", a: "Igen. A mennyiségeket a TERC mérési szabályaihoz igazodva méri, a tételekhez TERC-tételszámot ír, és TERC-importhoz előkészített Excelt is tud adni. Ahol a tételszám vagy az anyag nem egyértelmű, jelzi, és te választod ki. Az árazás továbbra is a TERC-ben, nálad történik. Az eszköz független a TERC Kft.-től." },
       { q: "Milyen terveket olvas be?", a: "Építészeti, statikai és gépészeti tervlapokat PDF-ben, a műszaki leírást és a tervezői költségvetést. A rossz minőségű, beszkennelt PDF-eknél gyengébb az eredmény." },
       { q: "Honnan tudom, hogy jó a szám?", a: "Minden mennyiség mellett ott a tervlap és a számítás, a rajzon pedig piros kerettel megjelölve. Ahol becsülni kell, leírja a képletet és a feltételezést." },
       { q: "Mit talált eddig?", a: "Egy valódi családi ház tervezői költségvetéséből kiszúrta, hogy teljesen kimaradt az egyik helyiség padlószigetelése." },
@@ -239,10 +241,6 @@ export default function TenderReviewPage({ lang, tool = "tender" }: { lang: Loca
         <div className="absolute inset-0 opacity-[0.06]" style={{ background: "radial-gradient(ellipse at 30% 60%, #D4AF37 0%, transparent 55%)" }} />
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-8 md:px-16 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
           <div>
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="inline-flex items-center gap-3 mb-8">
-              <span className="w-8 h-px bg-gold" />
-              <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{c.eyebrow}</span>
-            </motion.div>
             <div className="overflow-hidden mb-8">
               <motion.h1 initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: SPRING }} className="font-grotesk font-bold text-[clamp(40px,6vw,88px)] text-cream leading-[0.95] tracking-[-0.03em] max-w-4xl">
                 {c.h1a}
@@ -270,9 +268,7 @@ export default function TenderReviewPage({ lang, tool = "tender" }: { lang: Loca
       <section className="py-16 bg-[#080808] border-t border-white/[0.04]">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-8 md:px-16">
           <Reveal>
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-6">
-              <span className="w-8 h-px bg-gold" />{c.defTitle}
-            </span>
+            <h2 className="font-grotesk font-bold text-[clamp(28px,3.4vw,46px)] uppercase text-cream leading-[1.08] tracking-[-0.02em] mb-6">{c.defTitle}</h2>
             <p className="font-inter text-cream/65 text-base md:text-lg leading-relaxed max-w-3xl">{c.def}</p>
           </Reveal>
         </div>

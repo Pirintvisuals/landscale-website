@@ -44,10 +44,6 @@ export default function TudastarIndex() {
       <section className="relative pt-36 pb-16 bg-[#0A0A0A] overflow-hidden">
         <div className="absolute inset-0 opacity-[0.06]" style={{ background: "radial-gradient(ellipse at 30% 60%, #D4AF37 0%, transparent 55%)" }} />
         <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-8 md:px-16">
-          <div className="inline-flex items-center gap-3 mb-8">
-            <span className="w-8 h-px bg-gold" />
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">Tudástár</span>
-          </div>
           <h1 className="font-grotesk font-bold text-[clamp(40px,6vw,80px)] text-cream leading-[0.95] tracking-[-0.03em] max-w-4xl mb-8">
             Ajánlatadás, <span className="text-gradient-gold">kevesebb meglepetéssel.</span>
           </h1>

@@ -97,10 +97,6 @@ export default function FreeTrialPage({ lang }: { lang: Locale }) {
       <section className="relative pt-36 pb-16 bg-[#0A0A0A] overflow-hidden">
         <div className="absolute inset-0 opacity-[0.06]" style={{ background: "radial-gradient(ellipse at 30% 60%, #D4AF37 0%, transparent 55%)" }} />
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-8 md:px-16">
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="inline-flex items-center gap-3 mb-8">
-            <span className="w-8 h-px bg-gold" />
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{c.eyebrow}</span>
-          </motion.div>
           <div className="overflow-hidden mb-8">
             <motion.h1 initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: SPRING }} className="font-grotesk font-bold text-[clamp(40px,6vw,88px)] text-cream leading-[0.95] tracking-[-0.03em] max-w-5xl">
               {c.h1a}

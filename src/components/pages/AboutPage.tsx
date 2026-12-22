@@ -189,18 +189,9 @@ export default function AboutPage({ lang }: { lang: Locale }) {
           style={{ width: 600, height: 600, bottom: "-10%", right: "-5%", background: "radial-gradient(circle, rgba(212,175,55,0.18) 0%, transparent 60%)", filter: "blur(80px)" }} />
         <div className="absolute rounded-full pointer-events-none orb-3"
           style={{ width: 350, height: 350, top: "30%", right: "20%", background: "radial-gradient(circle, rgba(212,175,55,0.14) 0%, transparent 65%)", filter: "blur(60px)" }} />
-        <div className="absolute inset-0 opacity-[0.018]"
-          style={{ backgroundImage: "linear-gradient(rgba(212,175,55,1) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,1) 1px, transparent 1px)", backgroundSize: "80px 80px" }} />
 
-        <div className="absolute bottom-0 right-0 font-grotesk font-bold text-[14vw] leading-none text-white/[0.09] select-none pointer-events-none tracking-[-0.05em] translate-y-[25%]">
-          STORY
-        </div>
 
         <motion.div style={{ y: heroY, opacity: heroOpacity }} className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 w-full pb-4">
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="inline-flex items-center gap-3 mb-8">
-            <motion.span className="w-8 h-px bg-gold block" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.3 }} style={{ transformOrigin: "left" }} />
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{c.eyebrow}</span>
-          </motion.div>
 
           {c.h1.map((line, i) => (
             <div key={line} className="overflow-hidden">
@@ -221,17 +212,12 @@ export default function AboutPage({ lang }: { lang: Locale }) {
       {/* ── STORY ── */}
       <section className="py-16 md:py-32 lg:py-44 bg-[#0D0D0D] relative overflow-hidden">
         <div className="h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
-        <div className="absolute top-0 right-0 font-grotesk font-bold text-[16vw] leading-none text-white/[0.09] select-none pointer-events-none tracking-[-0.05em]">WHY</div>
         <div className="absolute rounded-full pointer-events-none orb-1"
           style={{ width: 700, height: 700, top: "-10%", right: "-20%", background: "radial-gradient(circle, rgba(212,175,55,0.14) 0%, transparent 60%)", filter: "blur(100px)" }} />
 
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 relative z-10 pt-20">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 lg:gap-28 items-start">
             <Reveal>
-              <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-6">
-                <motion.span className="w-8 h-px bg-gold block" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} style={{ transformOrigin: "left" }} />
-                {c.storyEyebrow}
-              </span>
               <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,72px)] text-cream leading-[0.92] tracking-[-0.03em] mb-6">
                 {c.storyTitleA}<br />{c.storyTitleMid}<span className="text-gradient-gold">{c.storyTitleB}</span>
               </h2>
@@ -277,9 +263,6 @@ export default function AboutPage({ lang }: { lang: Locale }) {
 
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 relative z-10 py-16 md:py-32 lg:py-44">
           <Reveal className="mb-20">
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-5">
-              <span className="w-8 h-px bg-gold" />{c.procEyebrow}
-            </span>
             <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,80px)] text-cream leading-[0.92] tracking-[-0.03em]">
               {c.procTitleA}<span className="text-gradient-gold">{c.procTitleB}</span>
             </h2>
@@ -312,7 +295,6 @@ export default function AboutPage({ lang }: { lang: Locale }) {
 
       {/* ── WHAT MAKES US DIFFERENT ── */}
       <section className="py-16 md:py-32 lg:py-44 bg-[#0A0A0A] relative overflow-hidden">
-        <div className="absolute left-0 top-0 font-grotesk font-bold text-[16vw] leading-none text-white/[0.09] select-none pointer-events-none tracking-[-0.05em]">EDGE</div>
         <div className="absolute rounded-full pointer-events-none orb-3"
           style={{ width: 700, height: 700, top: "20%", right: "-15%", background: "radial-gradient(circle, rgba(212,175,55,0.16) 0%, transparent 60%)", filter: "blur(90px)" }} />
 
@@ -320,7 +302,6 @@ export default function AboutPage({ lang }: { lang: Locale }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-start">
             <div className="md:sticky md:top-32">
               <Reveal>
-                <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-6"><span className="w-8 h-px bg-gold" />{c.diffEyebrow}</span>
                 <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,80px)] text-cream leading-[0.92] tracking-[-0.03em] mb-8">
                   {c.diffTitleA}<br />{c.diffTitleMid}<span className="text-gradient-gold">{c.diffTitleB}</span>
                 </h2>
@@ -359,7 +340,6 @@ export default function AboutPage({ lang }: { lang: Locale }) {
 
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 relative z-10 py-16 md:py-32 lg:py-40">
           <Reveal className="mb-20">
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-5"><span className="w-8 h-px bg-gold" />{c.valEyebrow}</span>
             <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,80px)] text-cream leading-[0.92] tracking-[-0.03em]">
               {c.valTitleA}<span className="text-gradient-gold">{c.valTitleB}</span>
             </h2>
@@ -396,7 +376,6 @@ export default function AboutPage({ lang }: { lang: Locale }) {
 
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-16 relative z-10">
           <Reveal className="mb-16">
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-5"><span className="w-8 h-px bg-gold" />{c.faqEyebrow}</span>
             <h2 className="font-grotesk font-bold text-[clamp(36px,5vw,72px)] text-cream leading-[0.92] tracking-[-0.03em]">
               {c.faqTitleA}<br /><span className="text-gradient-gold">{c.faqTitleB}</span>
             </h2>

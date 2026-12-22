@@ -84,10 +84,6 @@ export default function AiChatbotPage({ lang }: { lang: Locale }) {
       <section className="relative pt-36 pb-24 bg-[#0A0A0A] overflow-hidden">
         <div className="absolute inset-0 opacity-[0.06]" style={{ background: "radial-gradient(ellipse at 30% 60%, #D4AF37 0%, transparent 55%)" }} />
         <div className="relative z-10 max-w-[1400px] mx-auto px-8 md:px-16">
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="inline-flex items-center gap-3 mb-8">
-            <span className="w-8 h-px bg-gold" />
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{c.eyebrow}</span>
-          </motion.div>
           <div className="overflow-hidden mb-8">
             <motion.h1 initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: SPRING }} className="font-grotesk font-bold text-[clamp(44px,7vw,96px)] text-cream leading-[0.95] tracking-[-0.03em] max-w-4xl">
               {c.h1a}
@@ -112,9 +108,7 @@ export default function AiChatbotPage({ lang }: { lang: Locale }) {
       <section className="py-16 bg-[#080808] border-t border-white/[0.04]">
         <div className="max-w-[1400px] mx-auto px-8 md:px-16">
           <Reveal>
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-6">
-              <span className="w-8 h-px bg-gold" />{c.defTitle}
-            </span>
+            <h2 className="font-grotesk font-bold text-[clamp(28px,3.4vw,46px)] uppercase text-cream leading-[1.08] tracking-[-0.02em] mb-6">{c.defTitle}</h2>
             <p className="font-inter text-cream/65 text-base md:text-lg leading-relaxed max-w-3xl">
               {c.def}
             </p>

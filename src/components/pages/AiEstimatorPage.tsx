@@ -109,10 +109,6 @@ export default function AiEstimatorPage({ lang }: { lang: Locale }) {
         <div className="absolute inset-0 opacity-[0.06]" style={{ background: "radial-gradient(ellipse at 70% 40%, #D4AF37 0%, transparent 55%)" }} />
         <div className="relative z-10 max-w-[1400px] mx-auto px-8 md:px-16 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
           <div>
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="inline-flex items-center gap-3 mb-8">
-            <span className="w-8 h-px bg-gold" />
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold">{c.eyebrow}</span>
-          </motion.div>
           <div className="overflow-hidden mb-8">
             <motion.h1 initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: SPRING }} className="font-grotesk font-bold text-[clamp(40px,6vw,88px)] text-cream leading-[0.95] tracking-[-0.03em] max-w-4xl">
               {c.h1a}
@@ -142,9 +138,7 @@ export default function AiEstimatorPage({ lang }: { lang: Locale }) {
       <section className="py-16 bg-[#080808] border-t border-white/[0.04]">
         <div className="max-w-[1400px] mx-auto px-8 md:px-16">
           <Reveal>
-            <span className="font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold flex items-center gap-3 mb-6">
-              <span className="w-8 h-px bg-gold" />{c.defTitle}
-            </span>
+            <h2 className="font-grotesk font-bold text-[clamp(28px,3.4vw,46px)] uppercase text-cream leading-[1.08] tracking-[-0.02em] mb-6">{c.defTitle}</h2>
             <p className="font-inter text-cream/65 text-base md:text-lg leading-relaxed max-w-3xl">
               {c.def}
             </p>
@@ -158,10 +152,6 @@ export default function AiEstimatorPage({ lang }: { lang: Locale }) {
         <div className="relative z-10 max-w-[1400px] mx-auto px-8 md:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <Reveal>
-              <span className="inline-flex items-center gap-2 font-grotesk text-xs font-medium uppercase tracking-[0.2em] text-gold mb-6">
-                <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-                {c.liveEyebrow}
-              </span>
               <h2 className="font-grotesk font-bold text-[clamp(30px,4vw,52px)] text-cream tracking-[-0.02em] leading-[0.95] mb-5">
                 {c.liveTitleA}<br /><span className="text-gradient-gold">{c.liveTitleB}</span>
               </h2>
