@@ -39,6 +39,7 @@ import { aiAdatvedelem } from "@/content/articles/ai-adatvedelem";
 import { tervolvasoPontossag } from "@/content/articles/tervolvaso-pontossag";
 import { arajanlatAiVal } from "@/content/articles/arajanlat-ai-val";
 import { aiProgramok } from "@/content/articles/ai-programok-kivitelezoknek";
+import { pdfDwgIfc } from "@/content/articles/pdf-dwg-ifc";
 
 export type Block =
   | { t: "p"; text: string }
@@ -104,6 +105,7 @@ export const ARTICLES: Article[] = [
   arajanlatAiVal,
   tervolvasoPontossag,
   aiProgramok,
+  pdfDwgIfc,
 ];
 
 export function getArticle(slug: string): Article | undefined {

@@ -78,6 +78,7 @@ export const tervkuldes: Article = {
       ["Excel (költségvetés)", "Árazáshoz", "Mindig kérd el Excelben is, ne csak PDF-ben. Abba lehet beárazni."],
     ] },
     { t: "tip", text: "Ha te kapod a terveket: kérd el vektoros PDF-ben, a költségvetést pedig Excelben. Ez egy mondat a válaszlevélben, és órákat spórol az árazásnál." },
+    { t: "p", text: "Ha mennyiséget is számolsz a tervből, a DWG és az IFC is sokat segít. Hogy melyik mire jó, itt van részletesen: [PDF, DWG vagy IFC](/hu/tudastar/pdf-dwg-vagy-ifc)" },
 
     { t: "h2", text: "Kísérőlevél, amit másolhatsz" },
     { t: "p", text: "A link mellé mindig írj pár sort: mi van a csomagban, melyik a legfrissebb, és meddig kérsz választ. Így a címzettnek nem kell visszakérdeznie." },

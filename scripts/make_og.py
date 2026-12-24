@@ -1,8 +1,9 @@
 """Builds the share (Open Graph) images: public/og.png and public/og/tudastar/<slug>.png.
 
 Run after adding or renaming a Tudástár article:  python scripts/make_og.py
-Reads slug + title from src/content/articles/*.ts. Look: dark background, gold skyline
-icon (public/favicon.png), Space Grotesk title. 1200x630.
+Reads slug + title from src/content/articles/*.ts. Look: dark background, the site logo
+(scripts/logo.png, a transparent render of public/logo.svg), Space Grotesk title. 1200x630.
+Also writes public/logo-schema.png (square logo for Google).
 """
 import re
 from pathlib import Path
@@ -10,6 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "src" / "app" / "fonts"
+LOGO = ROOT / "scripts" / "logo.png"
 W, H = 1200, 630
 CREAM, GOLD, MUTED = (245, 240, 230), (212, 175, 55), (168, 168, 168)
 
@@ -40,9 +42,9 @@ def wrap(draw, text, font, width):
 def render(eyebrow: str, title: str, out: Path) -> None:
     img = background()
     d = ImageDraw.Draw(img)
-    icon = Image.open(ROOT / "public" / "favicon.png").convert("RGBA").resize((84, 84), Image.LANCZOS)
-    img.paste(icon, (72, 60), icon)
-    d.text((176, 102), "Landscale", font=ImageFont.truetype(str(FONTS / "SpaceGrotesk-Bold.ttf"), 42), fill=CREAM, anchor="lm")
+    logo = Image.open(LOGO).convert("RGBA")
+    logo = logo.resize((300, round(300 * logo.height / logo.width)), Image.LANCZOS)
+    img.paste(logo, (69, 52), logo)
 
     for size in (70, 62, 54, 48):  # biggest size that fits in 3 lines
         tf = ImageFont.truetype(str(FONTS / "SpaceGrotesk-Bold.ttf"), size)
@@ -61,7 +63,16 @@ def render(eyebrow: str, title: str, out: Path) -> None:
     img.save(out, optimize=True)
 
 
+def schema_logo() -> None:
+    tile = Image.new("RGB", (512, 512), (10, 10, 10))
+    logo = Image.open(LOGO).convert("RGBA")
+    logo = logo.resize((400, round(400 * logo.height / logo.width)), Image.LANCZOS)
+    tile.paste(logo, (56, (512 - logo.height) // 2), logo)
+    tile.save(ROOT / "public" / "logo-schema.png", optimize=True)
+
+
 def main() -> None:
+    schema_logo()
     render("AI eszközök kivitelezőknek", "Kiírás-ellenőrzés, tervolvasás és árajánlat, gyorsabban", ROOT / "public" / "og.png")
     n = 0
     for f in sorted((ROOT / "src" / "content" / "articles").glob("*.ts")):

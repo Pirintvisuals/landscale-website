@@ -83,16 +83,15 @@ export default function Navigation() {
 
           {/* ── Logo ── */}
           <Link href={homeHref} className="flex items-center flex-shrink-0 z-10">
-            <div className="relative w-[140px] h-[47px] sm:w-[180px] sm:h-[60px] overflow-hidden rounded-xl">
-              <Image
-                src="/landscape_1.png"
-                alt="Landscale Agency"
-                fill
-                style={{ objectFit: "cover", objectPosition: "center 38%" }}
-                priority
-                sizes="180px"
-              />
-            </div>
+            <Image
+              src="/logo.svg"
+              alt="Landscale Agency"
+              width={168}
+              height={58}
+              className="w-[138px] sm:w-[168px] h-auto"
+              priority
+              unoptimized
+            />
           </Link>
 
           {/* ── Desktop Nav ── */}
