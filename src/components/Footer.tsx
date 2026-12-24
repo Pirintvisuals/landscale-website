@@ -99,6 +99,7 @@ export default function Footer() {
         </div>
         <p className="mt-4 font-inter text-text-muted/40 text-[11px] text-center md:text-left">
           {BUSINESS.name} · {lang === "hu" ? "Adószám" : "Tax no."}: {BUSINESS.taxId} · {lang === "hu" ? "Nyilvántartási szám" : "Sole-trader reg. no."}: {BUSINESS.regNo} · {BUSINESS.town[lang]}
+          {" · "}<Link href={localize("/privacy", lang)} className="underline underline-offset-2 hover:text-gold transition-colors">{lang === "hu" ? "Adatkezelési tájékoztató" : "Privacy notice"}</Link>
         </p>
       </div>
     </footer>

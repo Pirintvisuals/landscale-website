@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import type { Locale } from "@/lib/i18n";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -32,7 +33,7 @@ const inter = localFont({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export const baseMetadata: Metadata = {
   metadataBase: new URL("https://www.landscale.agency"),
   robots: {
     index: true,
@@ -87,11 +88,12 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+/**
+ * The whole page frame (fonts, schema, nav, footer, analytics). Used by the two root
+ * layouts, (en)/layout.tsx and (hu)/layout.tsx, so <html lang> is right for each language
+ * while every page stays static.
+ */
+export default function SiteShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   // One entity with a fixed @id, so search engines and AI assistants tie every page to the same company.
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -155,7 +157,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />

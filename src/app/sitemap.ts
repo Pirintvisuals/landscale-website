@@ -34,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ARTICLES.map((a) => ({ url: `${base}/hu/tudastar/${a.slug}`, lastModified: a.updated, changeFrequency: "monthly" as const, priority: 0.8 })),
     { url: `${base}/hu/services/ai-receptionist`,   lastModified: "2026-11-24", changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/hu/case-studies`,                lastModified: "2026-08-05", changeFrequency: "monthly", priority: 0.75 },
+    { url: `${base}/privacy`,                        lastModified: "2026-12-24", changeFrequency: "yearly",  priority: 0.2 },
+    { url: `${base}/hu/adatkezeles`,                 lastModified: "2026-12-24", changeFrequency: "yearly",  priority: 0.2 },
     { url: `${base}/hu/contact`,                     lastModified: "2026-08-05", changeFrequency: "yearly",  priority: 0.55 },
   ];
 }

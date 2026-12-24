@@ -22,7 +22,7 @@ Registered business: Pirint Frigyes E.V. (Hungarian sole trader), tax no. 916782
 
 ## Magyar oldalak
 
-- [Tervolvasó](${BASE}/hu/tervolvaso): kiméri a mennyiségeket az építészeti, statikai és gépészeti tervekből, a TERC mérési szabályait alapul véve, és soronként összeveti a tervezői költségvetéssel. Minden szám mellett ott a tervlap és a számítás. Az eredmény Excel. Független a TERC Kft.-től.
+- [Tervolvasó](${BASE}/hu/tervolvaso): kiméri a mennyiségeket az építészeti, statikai és gépészeti tervekből, a TERC mérési szabályait alapul véve. Feltölthető: tervlapok (PDF, DWG, DXF, IFC), műszaki leírás (PDF) és opcionálisan a költségvetés (Excel), amellyel soronként összeveti. Minden szám mellett ott a tervlap és a számítás. Az eredmény Excel. Független a TERC Kft.-től.
 - [Ajánlat-előkészítő](${BASE}/hu/kiiras-ellenorzes): összeveti a kiírást, a tételjegyzéket és a terveket, listázza a hibákat és a hiányzó adatokat, és kérdéslevelet ír. Egy valódi, 60 tételes kiírásban 11 hibát és 9 hiányzó adatot talált 110 másodperc alatt.
 - [Ingyenes próba](${BASE}/hu/ingyenes-proba): a saját terveden vagy kiírásodon, teljes titoktartással.
 - [AI recepciós](${BASE}/hu/services/ai-receptionist), [AI árajánló asszisztens](${BASE}/hu/services/ai-estimator), [Árajánlat-készítő szervizeknek](${BASE}/hu/services/mechanic-quoting)

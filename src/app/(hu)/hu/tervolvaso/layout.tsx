@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const desc = "Mennyiségkiírás a tervrajzokból, soronként összevetve a tervezői költségvetéssel: eltérések, hiányzó tételek, minden szám mellett a tervlap és a számítás. Ingyenes próba.";
+const desc = "Mennyiségkiírás a tervrajzokból, minden szám mellett a tervlap és a számítás. Ha van tervezői költségvetésed, soronként összeveti vele. Ingyenes próba.";
 
 export const metadata: Metadata = {
   title: "Tervolvasó: mennyiségek a tervből, költségvetés-ellenőrzés | Landscale",
@@ -32,7 +32,7 @@ const schema = {
   operatingSystem: "Web",
   inLanguage: "hu",
   url: "https://www.landscale.agency/hu/tervolvaso",
-  description: "Kiméri a mennyiségeket az építészeti, statikai és gépészeti tervekből, és soronként összeveti a tervezői költségvetéssel. Minden szám mellett ott a tervlap és a számítás, az eredmény Excel.",
+  description: "Kiméri a mennyiségeket az építészeti, statikai és gépészeti tervekből, és ha van tervezői költségvetés, soronként összeveti vele. Minden szám mellett ott a tervlap és a számítás, az eredmény Excel.",
   audience: { "@type": "Audience", audienceType: "Kivitelezők, költségvetés-készítők, gyártók" },
   provider: { "@id": "https://www.landscale.agency/#organization" },
 };

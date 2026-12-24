@@ -36,7 +36,7 @@ const content = {
     safeTitleA: "Az anyagod ",
     safeTitleB: "biztonságban van",
     safe: [
-      { title: "Teljes titoktartás", desc: "Az anyagodat csak a próbához használom, senkinek nem mutatom meg és nem adom tovább." },
+      { title: "Teljes titoktartás", desc: "Az anyagodat csak a próbához használom, más cégnek nem mutatom meg. Az elemzést AI-szolgáltatók (Anthropic, Google) rendszere végzi, ehhez a tartalma hozzájuk kerül." },
       { title: "Titoktartási nyilatkozat, ha kéred", desc: "Nem feltétel. De ha jobban érzed magad tőle, előbb aláírom, és csak utána küldöd el az anyagot." },
       { title: "A próba után törlöm", desc: "Amint megkaptad az eredményt, törlöm a fájlokat." },
       { title: "Nincs kötelezettség", desc: "A próba ingyenes, és semmire nem kötelez. Ha nem hasznos neked, ennyi volt." },
@@ -69,7 +69,7 @@ const content = {
     safeTitleA: "Your documents ",
     safeTitleB: "stay safe",
     safe: [
-      { title: "Full confidentiality", desc: "Your documents are used only for the trial. I don't show them to anyone or pass them on." },
+      { title: "Full confidentiality", desc: "Your documents are used only for the trial, and I don't show them to other companies. The analysis runs on AI providers' systems (Anthropic, Google), so the content is sent to them." },
       { title: "An NDA if you want one", desc: "Not required. But if it makes you more comfortable, I'll sign one first and you send the documents after." },
       { title: "Deleted after the trial", desc: "Once you have the result, I delete the files." },
       { title: "No obligation", desc: "The trial is free and commits you to nothing. If it isn't useful, that's the end of it." },

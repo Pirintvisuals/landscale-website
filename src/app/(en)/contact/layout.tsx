@@ -6,6 +6,14 @@ export const metadata: Metadata = {
     "Book a free call with Landscale, send a message or ring +36 70 250 1739. Replies usually come the same day.",
   keywords:
     "contact Landscale Agency, AI quoting assistant for tradesmen, contractor website quote, trade business website UK",
+  alternates: {
+    canonical: "https://www.landscale.agency/contact",
+    languages: {
+      en: "https://www.landscale.agency/contact",
+      hu: "https://www.landscale.agency/hu/contact",
+      "x-default": "https://www.landscale.agency/contact",
+    },
+  },
   openGraph: {
     title: "Contact, Landscale Agency",
     description:

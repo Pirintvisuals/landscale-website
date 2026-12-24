@@ -47,6 +47,7 @@ const content = {
     lblMessage: "Tell Me About Your Business",
     phMessage: "What takes up most of your time: quoting, calls, checking plans?",
     sending: "Sending...", submit: "Send Message →",
+    privacyNote: "I use what you send only to reply. ", privacyLink: "Privacy notice",
     errorMsg: "Something went wrong. Please email me directly.",
     infoTitle: "Contact Info",
     infoSub: "Book a call, send a message or just ring me. I'll get back to you within 24 hours.",
@@ -100,6 +101,7 @@ const content = {
     lblMessage: "Mesélj a cégedről",
     phMessage: "Mire megy el a legtöbb időd: árazásra, telefonokra, tervek átnézésére?",
     sending: "Küldés...", submit: "Üzenet küldése →",
+    privacyNote: "Amit elküldesz, csak a válaszadáshoz használom. ", privacyLink: "Adatkezelési tájékoztató",
     errorMsg: "Valami hiba történt. Kérlek, írj nekem közvetlenül e-mailben.",
     infoTitle: "Elérhetőség",
     infoSub: "Foglalj időpontot, írj üzenetet, vagy egyszerűen hívj fel. 24 órán belül jelentkezem.",
@@ -313,6 +315,10 @@ export default function ContactPage({ lang }: { lang: Locale }) {
                           className="w-full relative bg-gold text-deep-black font-grotesk font-bold text-base py-5 btn-shine hover:bg-bright-gold transition-all duration-300 hover:shadow-[0_0_40px_rgba(212,175,55,0.4)] hover:-translate-y-0.5 disabled:opacity-50 overflow-hidden group">
                           <span className="relative z-10">{status === "loading" ? c.sending : c.submit}</span>
                         </button>
+                        <p className="font-inter text-text-muted text-xs text-center">
+                          {c.privacyNote}
+                          <Link href={localize("/privacy", lang)} className="underline underline-offset-2 hover:text-gold transition-colors">{c.privacyLink}</Link>
+                        </p>
                         {status === "error" && <p className="font-inter text-red-400 text-xs text-center">{c.errorMsg}</p>}
                       </form>
                     )}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const desc = "Quantity takeoff from drawings, compared line by line with the designer's bill of quantities: differences, missing items, and the sheet and calculation behind every number.";
+const desc = "Quantity takeoff from drawings, with the sheet and calculation behind every number. If you have the designer's bill of quantities, it's compared line by line.";
 
 export const metadata: Metadata = {
   title: "Plan Reader: Quantities From Drawings, Checked | Landscale",

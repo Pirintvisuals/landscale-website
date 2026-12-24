@@ -24,6 +24,7 @@ export const HU_ROUTES = new Set<string>([
   "/case-studies",
   "/free-trial",
   "/services/plan-reader",
+  "/privacy",
 ]);
 
 /**
@@ -34,6 +35,7 @@ export const HU_SLUGS: Record<string, string> = {
   "/services/tender-review": "/hu/kiiras-ellenorzes",
   "/free-trial": "/hu/ingyenes-proba",
   "/services/plan-reader": "/hu/tervolvaso",
+  "/privacy": "/hu/adatkezeles",
 };
 
 /** Sections that exist only in Hungarian (no English page to switch to). */

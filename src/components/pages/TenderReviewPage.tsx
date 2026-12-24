@@ -43,9 +43,9 @@ const content: Record<Locale, {
         title: "Quantities from the drawings, checked against the bill of quantities",
         lead: "For general contractors and estimators who price houses and apartment buildings from a full plan set.",
         does: [
-          "Reads the architectural, structural and MEP drawings, specifications and the designer's bill of quantities",
+          "Reads the architectural, structural and MEP drawings, the specification and, if you have it, the designer's bill of quantities",
           "Measures rooms, walls, openings, slabs, rebar schedules and MEP items",
-          "Compares line by line with the bill of quantities: what matches, what differs, what may be missing",
+          "If it gets the bill of quantities too, compares line by line: what matches, what differs, what may be missing",
           "Writes the sheet and the calculation next to every number, with a confidence level, and marks the spot on the drawing with a red frame",
           "Where the drawings don't say exactly, it estimates and writes down the formula and the assumption so you can check it",
           "Exports to Excel in the usual cost-estimate layout",
@@ -98,9 +98,9 @@ const content: Record<Locale, {
     faqTitle: "Frequently Asked Questions",
     faq: [
       { q: "How long does a tender review take?", a: "Reading and cross-checking a typical package takes minutes. On a real 60-item tender it took 110 seconds. Your estimator then reviews only the flagged and uncertain items." },
-      { q: "What files does it work with?", a: "PDF drawings, specifications, Excel item lists and contract documents. Poor-quality scanned PDFs give weaker results." },
+      { q: "What files does it work with?", a: "PDF drawings, specifications, Excel item lists and contract documents. PDFs saved from the design software give the best results." },
       { q: "Does it replace my estimator?", a: "No. It gives a checked first version that a person reviews and approves. Pricing stays your decision." },
-      { q: "Are my documents safe?", a: "I keep everything fully confidential, sign an NDA if you ask, and delete the files after the trial." },
+      { q: "Are my documents safe?", a: "I keep everything fully confidential, sign an NDA if you ask, and delete the files after the trial. The analysis runs on an AI provider's system (Google Gemini), so the content of the documents is sent there." },
       { q: "Does it work for public tenders?", a: "Yes. The 60-item test run was a public furniture tender, with drawings, data sheets and an item list." },
       { q: "How much does it cost?", a: "The trial is free. The price depends on the size and number of your jobs, so I give it after a short call." },
     ],
@@ -124,10 +124,10 @@ const content: Record<Locale, {
         title: "Mennyiségek a tervrajzokból, összevetve a költségvetéssel",
         lead: "Generálkivitelezőknek és költségvetés-készítőknek, akik teljes tervcsomagból áraznak családi házat vagy társasházat.",
         does: [
-          "Beolvassa az építészeti, statikai és gépészeti terveket, a műszaki leírást és a tervező költségvetését",
+          "Beolvassa az építészeti, statikai és gépészeti terveket, a műszaki leírást, és ha van, a tervező költségvetését",
           "Kiméri a helyiségeket, falakat, nyílászárókat, födémeket, a statikai vaslistákat és a gépészeti tételeket",
           "A TERC mérési szabályaihoz igazodva mér, és a tételekhez odaírja a TERC-tételszámot; ahol nem egyértelmű, jelzi, és te választasz",
-          "Soronként összeveti a költségvetéssel: mi egyezik, mi tér el, és mi maradhatott ki",
+          "Ha a költségvetést is megkapja, soronként összeveti vele: mi egyezik, mi tér el, és mi maradhatott ki",
           "Minden szám mellé odaírja, melyik tervlapról és milyen számítással jön, mennyire biztos benne, és a rajzon piros kerettel meg is mutatja",
           "Ahol a terv nem ad pontos adatot, ott becsül, és leírja a képletet meg a feltételezést, hogy ellenőrizhető legyen",
           "Az eredményt Excelben adja ki, a megszokott költségvetési formában",
@@ -180,9 +180,9 @@ const content: Record<Locale, {
     faqTitle: "Gyakori kérdések",
     faq: [
       { q: "Mennyi idő alatt nézi át a kiírást?", a: "Egy átlagos ajánlatkérés beolvasása és összevetése perceken belül megvan, egy valódi, 60 tételes kiírásnál 110 másodperc volt. Utána a kollégád csak a megjelölt és a bizonytalan tételeket nézi át." },
-      { q: "Milyen fájlokkal dolgozik?", a: "PDF tervlapokkal, műszaki leírásokkal, Excel tételjegyzékekkel és szerződéses dokumentumokkal. A rossz minőségű, beszkennelt PDF-eknél gyengébb az eredmény." },
+      { q: "Milyen fájlokkal dolgozik?", a: "PDF tervlapokkal, műszaki leírásokkal, Excel tételjegyzékekkel és szerződéses dokumentumokkal. A legjobb eredményt a tervezőprogramból mentett PDF adja." },
       { q: "Helyettesíti a költségvetés-készítőt?", a: "Nem. Egy ellenőrzött első változatot ad, amit ember néz át és hagy jóvá. Az árazás a te döntésed marad." },
-      { q: "Biztonságban van az anyagom?", a: "Teljes titoktartást vállalok, kérésre titoktartási nyilatkozatot is aláírok, a próba után pedig törlöm a fájlokat." },
+      { q: "Biztonságban van az anyagom?", a: "Teljes titoktartást vállalok, kérésre titoktartási nyilatkozatot is aláírok, a próba után pedig törlöm a fájlokat. Az elemzést egy AI-szolgáltató (Google Gemini) rendszere végzi, ehhez az anyag tartalma hozzá kerül." },
       { q: "Közbeszerzésnél is használható?", a: "Igen. A 60 tételes tesztfuttatás is egy bútor-közbeszerzés volt, tervrajzokkal, műszaki lapokkal és tételjegyzékkel." },
       { q: "Mennyibe kerül?", a: "A próba ingyenes. Az ár a munkáid méretétől és számától függ, ezért egy rövid hívás után mondom meg." },
     ],
@@ -198,13 +198,14 @@ const planContent: Record<Locale, Pick<typeof content["hu"], "eyebrow" | "h1a" |
     eyebrow: "Tervolvasó · mennyiségek a tervből",
     h1a: "MENNYISÉGEK A TERVBŐL, ",
     h1b: "FORRÁSSAL.",
-    sub: "Beolvassa az építészeti, statikai és gépészeti terveket, a TERC mérési szabályaihoz igazodva kiméri a mennyiségeket, és soronként összeveti a tervezői költségvetéssel. A tételek mellett ott a TERC-tételszám, a tervlap és a számítás.",
+    sub: "Beolvassa az építészeti, statikai és gépészeti terveket, a TERC mérési szabályaihoz igazodva kiméri a mennyiségeket. Ha van tervezői költségvetésed, soronként összeveti vele. A tételek mellett ott a TERC-tételszám, a tervlap és a számítás.",
     ctaNote: "A demó mintaadatokkal fut. A saját tervcsomagodon ingyen kipróbálhatod: egy rövid hívásban vagy egy elküldött részleten, teljes titoktartással.",
     defTitle: "Mi az a Tervolvasó?",
-    def: "Fix áras ajánlatnál a tervezői költségvetés mennyiségei az alapod, de ezek sem tévedhetetlenek. Ha valami kimaradt vagy kevesebb, mint a terven, a különbözetet te fizeted. A Tervolvasó kiméri a mennyiségeket a tervből (helyiségek, falak, nyílászárók, födémek, vaslisták, gépészeti tételek), és soronként összeveti a költségvetéssel: mi egyezik, mi tér el, mi hiányzik. A méréshez a TERC szabályait veszi alapul, és a tételekhez TERC-tételszámot is ír. Minden szám mellé odaírja a tervlapot és a számítást, a rajzon meg is jelöli, az eredményt pedig Excelben adja ki. A döntés a költségvetés-készítőé marad.",
+    def: "Fix áras ajánlatnál a tervezői költségvetés mennyiségei az alapod, de ezek sem tévedhetetlenek. Ha valami kimaradt vagy kevesebb, mint a terven, a különbözetet te fizeted. A Tervolvasó kiméri a mennyiségeket a tervből (helyiségek, falak, nyílászárók, födémek, vaslisták, gépészeti tételek), és soronként összeveti a költségvetéssel: mi egyezik, mi tér el, mi hiányzik. A méréshez a TERC szabályait veszi alapul, és a tételekhez TERC-tételszámot is ír. A költségvetés feltöltése opcionális: nélküle családi háznál a tervekből állít össze egy árazatlan tétellistát. Minden szám mellé odaírja a tervlapot és a számítást, a rajzon meg is jelöli, az eredményt pedig Excelben adja ki. A döntés a költségvetés-készítőé marad.",
     faq: [
       { q: "TERC-cel dolgozom. Illeszkedik hozzá?", a: "Igen. A mennyiségeket a TERC mérési szabályaihoz igazodva méri, a tételekhez TERC-tételszámot ír, és TERC-importhoz előkészített Excelt is tud adni. Ahol a tételszám vagy az anyag nem egyértelmű, jelzi, és te választod ki. Az árazás továbbra is a TERC-ben, nálad történik. Az eszköz független a TERC Kft.-től." },
-      { q: "Milyen terveket olvas be?", a: "Építészeti, statikai és gépészeti tervlapokat PDF-ben, a műszaki leírást és a tervezői költségvetést. A rossz minőségű, beszkennelt PDF-eknél gyengébb az eredmény." },
+      { q: "Milyen fájlokat tölthetek fel?", a: "Építészeti, statikai és gépészeti tervlapokat PDF-ben, DWG-ben, DXF-ben vagy IFC-ben, a műszaki leírást PDF-ben, a költségvetést Excelben. Az egész mappát egy zipben is küldheted. A legjobb eredményt a tervezőprogramból mentett PDF és a DWG adja." },
+      { q: "Kell hozzá költségvetés?", a: "Nem, a költségvetés opcionális. Ha feltöltöd, soronként összeveti a tervvel. Nélküle családi háznál a tervekből állít össze egy árazatlan tétellistát, a kimért mennyiségekkel." },
       { q: "Honnan tudom, hogy jó a szám?", a: "Minden mennyiség mellett ott a tervlap és a számítás, a rajzon pedig piros kerettel megjelölve. Ahol becsülni kell, leírja a képletet és a feltételezést." },
       { q: "Mit talált eddig?", a: "Egy valódi családi ház tervezői költségvetéséből kiszúrta, hogy teljesen kimaradt az egyik helyiség padlószigetelése." },
       { q: "Helyettesíti a költségvetés-készítőt?", a: "Nem. Egy ellenőrzött első változatot ad, a kolléga az eltéréseket és a bizonytalan tételeket nézi át." },
@@ -216,12 +217,13 @@ const planContent: Record<Locale, Pick<typeof content["hu"], "eyebrow" | "h1a" |
     eyebrow: "Plan Reader · quantities from drawings",
     h1a: "QUANTITIES FROM THE DRAWINGS, ",
     h1b: "WITH SOURCES.",
-    sub: "It reads the architectural, structural and MEP drawings, measures the quantities and compares them line by line with the designer's bill of quantities. Every number shows its sheet and its calculation.",
+    sub: "It reads the architectural, structural and MEP drawings and measures the quantities. If you have the designer's bill of quantities, it compares the two line by line. Every number shows its sheet and its calculation.",
     ctaNote: "The demo runs on sample data. Try it free on your own plan set: on a short call, or on an excerpt you email over, in full confidence.",
     defTitle: "What Is Plan Reader?",
-    def: "On a fixed-price bid the designer's bill of quantities is your basis, but it isn't infallible. If something is missing or lower than on the drawings, you pay the difference. Plan Reader measures the quantities from the drawings (rooms, walls, openings, slabs, rebar schedules, MEP items) and compares them line by line with the bill of quantities: what matches, what differs, what's missing. Every number shows its sheet and calculation, it's marked on the drawing, and the result comes out in Excel. The decision stays with your estimator.",
+    def: "On a fixed-price bid the designer's bill of quantities is your basis, but it isn't infallible. If something is missing or lower than on the drawings, you pay the difference. Plan Reader measures the quantities from the drawings (rooms, walls, openings, slabs, rebar schedules, MEP items) and compares them line by line with the bill of quantities: what matches, what differs, what's missing. Uploading the bill of quantities is optional: without it, for a family house, it builds an unpriced item list from the drawings. Every number shows its sheet and calculation, it's marked on the drawing, and the result comes out in Excel. The decision stays with your estimator.",
     faq: [
-      { q: "What drawings does it read?", a: "Architectural, structural and MEP sheets as PDF, the specification and the designer's bill of quantities. Poor-quality scans give weaker results." },
+      { q: "What files can I upload?", a: "Architectural, structural and MEP drawings as PDF, DWG, DXF or IFC, the specification as PDF, and the bill of quantities in Excel. You can also send the whole folder as one zip. PDFs saved from the design software and DWGs give the best results." },
+      { q: "Do I need a bill of quantities?", a: "No, it's optional. If you upload it, every line is compared with the drawings. Without it, for a family house, it builds an unpriced item list from the drawings, with the measured quantities." },
       { q: "How do I know a number is right?", a: "Every quantity shows its sheet and calculation and is marked on the drawing. Where it has to estimate, it writes down the formula and the assumption." },
       { q: "What has it found so far?", a: "On a real family house it caught that the designer's bill of quantities had left out one room's floor insulation entirely." },
       { q: "Does it replace my estimator?", a: "No. It gives a checked first version; your estimator reviews the differences and the uncertain items." },
@@ -231,22 +233,53 @@ const planContent: Record<Locale, Pick<typeof content["hu"], "eyebrow" | "h1a" |
   },
 };
 
+/** What can go into a Tervolvasó run. Formats: UPLOAD_EXT in the program's portal/web.py; "no BoQ" = its S12 item list (family houses). */
+const uploads: Record<Locale, { titleA: string; titleB: string; lead: string; optional: string; items: { name: string; desc: string; formats: string; optional?: boolean }[]; tip: string }> = {
+  hu: {
+    titleA: "Mit ",
+    titleB: "tölthetsz fel?",
+    lead: "A tervlapokkal már indulhat. A többi segít, ha kéznél van.",
+    optional: "Opcionális",
+    items: [
+      { name: "Tervlapok", desc: "Építészeti, statikai és gépészeti tervek.", formats: "PDF, DWG, DXF, IFC" },
+      { name: "Műszaki leírás", desc: "Rétegrendek, anyagok, gépészeti leírás.", formats: "PDF", optional: true },
+      { name: "Költségvetés", desc: "Ha feltöltöd, soronként összeveti a tervvel. Nélküle családi háznál a tervekből állít össze egy árazatlan tétellistát.", formats: "Excel (XLS, XLSX)", optional: true },
+    ],
+    tip: "Az egész mappát is feltöltheted egyben, zipben. Ha van DWG, küldd azt is: több mennyiséget tud belőle kiszámolni.",
+  },
+  en: {
+    titleA: "What You ",
+    titleB: "Can Upload",
+    lead: "The drawings are enough to start. The rest helps if you have it.",
+    optional: "Optional",
+    items: [
+      { name: "Drawings", desc: "Architectural, structural and MEP sheets.", formats: "PDF, DWG, DXF, IFC" },
+      { name: "Specification", desc: "Build-ups, materials, MEP description.", formats: "PDF", optional: true },
+      { name: "Bill of quantities", desc: "Upload it and every line is compared with the drawings. Without it, for a family house, it builds an unpriced item list from the drawings.", formats: "Excel (XLS, XLSX)", optional: true },
+    ],
+    tip: "You can upload the whole folder as one zip. If you have the DWG, send that too: it can work out more quantities from it.",
+  },
+};
+
 export default function TenderReviewPage({ lang, tool = "tender" }: { lang: Locale; tool?: "tender" | "plans" }) {
   const base = content[lang];
-  const c = tool === "plans" ? { ...base, ...planContent[lang], tools: [base.tools[0], base.tools[1]] } : { ...base, tools: [base.tools[1], base.tools[0]] };
+  const plans = tool === "plans";
+  const up = uploads[lang];
+  const c = plans ? { ...base, ...planContent[lang], tools: [base.tools[0], base.tools[1]] } : { ...base, tools: [base.tools[1], base.tools[0]] };
   return (
     <>
       {/* Hero */}
       <section className="relative pt-36 pb-24 bg-[#0A0A0A] overflow-hidden">
         <div className="absolute inset-0 opacity-[0.06]" style={{ background: "radial-gradient(ellipse at 30% 60%, #D4AF37 0%, transparent 55%)" }} />
-        <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-8 md:px-16 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
-          <div>
-            <div className="overflow-hidden mb-8">
+        <div className={`relative z-10 max-w-[1400px] mx-auto px-6 sm:px-8 md:px-16 ${plans ? "" : "grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center"}`}>
+          <div className={plans ? "grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-x-16 items-end mb-12 lg:mb-14" : ""}>
+            <div className={`overflow-hidden mb-8 ${plans ? "lg:mb-0" : ""}`}>
               <motion.h1 initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.2, ease: SPRING }} className="font-grotesk font-bold text-[clamp(40px,6vw,88px)] text-cream leading-[0.95] tracking-[-0.03em] max-w-4xl">
                 {c.h1a}
                 <span className="text-gradient-gold">{c.h1b}</span>
               </motion.h1>
             </div>
+            <div>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5, ease: SPRING }} className="font-cormorant text-xl md:text-2xl text-cream/50 font-light italic leading-relaxed max-w-xl mb-10">
               {c.sub}
             </motion.p>
@@ -256,10 +289,11 @@ export default function TenderReviewPage({ lang, tool = "tender" }: { lang: Loca
               </Link>
               <p className="font-inter text-xs text-text-muted mt-4">{c.ctaNote}</p>
             </motion.div>
+            </div>
           </div>
-          <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.5, ease: SPRING }}
-            className="w-full h-[570px] bg-white/[0.025] border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(212,175,55,0.07)] flex flex-col">
-            {tool === "plans" ? <PlanReaderVisual lang={lang} /> : <TenderVisual lang={lang} />}
+          <motion.div initial={{ opacity: 0, ...(plans ? { y: 30 } : { x: 40 }) }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 1, delay: 0.5, ease: SPRING }}
+            className={plans ? "" : "w-full h-[620px] lg:h-[570px] bg-white/[0.025] border border-white/[0.07] rounded-2xl overflow-hidden shadow-[0_0_80px_rgba(212,175,55,0.07)] flex flex-col"}>
+            {plans ? <PlanReaderVisual lang={lang} /> : <TenderVisual lang={lang} />}
           </motion.div>
         </div>
       </section>
@@ -273,6 +307,35 @@ export default function TenderReviewPage({ lang, tool = "tender" }: { lang: Loca
           </Reveal>
         </div>
       </section>
+
+      {/* What can be uploaded (Tervolvasó only) */}
+      {plans && (
+        <section className="py-20 bg-[#0A0A0A] border-t border-white/[0.04]">
+          <div className="max-w-[1400px] mx-auto px-6 sm:px-8 md:px-16">
+            <Reveal className="mb-10">
+              <h2 className="font-grotesk font-bold text-[clamp(32px,4vw,56px)] text-cream tracking-[-0.02em]">
+                {up.titleA}<span className="text-gradient-gold">{up.titleB}</span>
+              </h2>
+              <p className="font-inter text-cream/65 text-base md:text-lg leading-relaxed mt-4">{up.lead}</p>
+            </Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {up.items.map((item, i) => (
+                <Reveal key={item.name} delay={i * 0.1}>
+                  <div className="bg-[#111111] border border-white/[0.08] rounded-2xl p-6 md:p-7 h-full flex flex-col">
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <h3 className="font-grotesk font-bold text-lg md:text-xl text-cream tracking-tight">{item.name}</h3>
+                      {item.optional && <span className="font-inter text-xs text-gold border border-gold/40 rounded-full px-2.5 py-0.5 whitespace-nowrap">{up.optional}</span>}
+                    </div>
+                    <p className="font-inter text-cream/65 text-sm leading-relaxed mb-5">{item.desc}</p>
+                    <p className="font-grotesk font-bold text-sm text-cream mt-auto">{item.formats}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <p className="font-inter text-cream/65 text-sm leading-relaxed mt-6 max-w-3xl">{up.tip}</p>
+          </div>
+        </section>
+      )}
 
       {/* The two tools */}
       <section className="py-24 bg-[#0D0D0D]">
