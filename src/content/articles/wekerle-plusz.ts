@@ -137,7 +137,7 @@ A válaszok alapján a fizetési ütemet hozzáigazítom a bank szakaszaihoz.
     ], caption: "A felújítási program adatai előzetesek. Forrás: wekerle.kormany.hu" },
     { t: "p", text: "A felújítási programról kormányrendeletet 2026. december 28-án még nem találtunk. Addig ne ígérj támogatást a megrendelőnek, és ne árazz úgy, mintha már biztos lenne. Hogy mire készülhetsz előre, azt az [évkezdő ellenőrzőlistában](/hu/tudastar/evkezdo-ellenorzolista-kivitelezoknek) találod." },
 
-    { t: "note", title: "Felújítással foglalkozol?", text: "Erről a programról Áron többet tud nálunk, őt az [AronDigital](https://www.arondigital.co/hu/#wekerle) oldalán éred el. Ott összeszedte a program tervezett feltételeit. Abban segít a kivitelezőknek, hogy a támogatás iránt érdeklődők őket találják meg. A támogatás igénylését nem ő intézi." },
+    { t: "note", title: "Felújítással foglalkozol?", text: "Erről a programról az [AronDigital](https://www.arondigital.co/hu/#wekerle) tud többet mondani. Ez egy tőlünk független cég, Áron vezeti. Az oldalán összeszedte a program tervezett feltételeit. Abban segít a kivitelezőknek, hogy a támogatás iránt érdeklődők őket találják meg. A támogatás igénylését nem ő intézi." },
 
     { t: "h2", text: "Ellenőrzőlista aláírás előtt" },
     { t: "checklist", id: "wekerle-plusz", title: "Wekerle Pluszból épül a ház", items: [
