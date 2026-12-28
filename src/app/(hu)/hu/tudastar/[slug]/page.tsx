@@ -1,13 +1,14 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ARTICLES, AUTHOR, getArticle, headingId, relatedArticles, type Block } from "@/content/tudastar";
+import { ARTICLES, AUTHOR, CATEGORIES, articleTools, categoryOf, getArticle, headingId, relatedArticles, type Block } from "@/content/tudastar";
 import { Rich } from "@/components/tudastar/Rich";
-import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList, TemplateBlock, EgysegarCalc, HelyisegCalc, FajlnevKeszito, AfaCheck } from "@/components/tudastar/Tools";
+import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList, TemplateBlock, EgysegarCalc, HelyisegCalc, FajlnevKeszito, AfaCheck, AjanlatKoltseg } from "@/components/tudastar/Tools";
 
-const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker, rezsi: RezsiCalc, margin: MarginCalc, egysegar: EgysegarCalc, helyiseg: HelyisegCalc, fajlnev: FajlnevKeszito, afa: AfaCheck } as const;
+const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker, rezsi: RezsiCalc, margin: MarginCalc, egysegar: EgysegarCalc, helyiseg: HelyisegCalc, fajlnev: FajlnevKeszito, afa: AfaCheck, ajanlat: AjanlatKoltseg } as const;
 
 const BASE = "https://www.landscale.agency";
 
@@ -45,6 +46,28 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     },
   };
 }
+
+/** `mid` is the one-line offer shown halfway through the article. */
+const CTA = {
+  mid: "Nem kell kézzel kigyűjtened a mennyiségeket. Küldj egy tervet vagy kiírást, és megmutatom, mit olvas ki belőle a program. Az első próba ingyenes.",
+  title: "Nézd meg a saját kiírásodon", text: "Ingyenes, bizalmas, kötelezettség nélkül. Elég egy hívás vagy egy elküldött részlet.",
+  href: "/hu/ingyenes-proba", label: "Ingyenes próba",
+};
+const CTA_WEB = {
+  mid: "Olyan weboldalt szeretnél, ami érdeklődőt is hoz? Kivitelezőknek készítek ilyet, sablon nélkül.",
+  title: "Inkább rám bíznád a weboldaladat?", text: "Nézd meg, milyen oldalakat készítek kivitelezőknek, és mi van benne.",
+  href: "/hu/services/website-design", label: "Megnézem",
+};
+
+const CTA_AI = {
+  mid: "Kíváncsi vagy, hogyan válaszolna egy ilyen asszisztens a te ügyfeleidnek? Megmutatom a saját munkáidon, ingyen.",
+  title: "Nézd meg a saját munkáidon", text: "Ingyenes bemutató, a te áraiddal és a te kérdéseiddel. Ha neked még nem éri meg, azt is megmondom.",
+  href: "/hu/services/ai-estimator", label: "Kérek bemutatót",
+};
+const CTA_BY_SLUG: Record<string, typeof CTA> = {
+  "ai-asszisztens-kivitelezoknek": CTA_AI,
+  "ai-asszisztens-rossz-arat-mond": CTA_AI,
+};
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("hu-HU", { year: "numeric", month: "long", day: "numeric" });
 
@@ -127,6 +150,14 @@ function BlockView({ b }: { b: Block }) {
       const Tool = TOOLS[b.tool];
       return <Tool />;
     }
+    case "download":
+      return (
+        <div className="my-10 rounded-3xl border border-gold/50 bg-gradient-to-br from-gold/[0.16] to-gold/[0.03] p-6 md:p-8">
+          <p className="font-grotesk font-bold text-xl md:text-2xl text-cream tracking-tight mb-2.5">{b.title}</p>
+          <p className="font-inter text-cream/70 text-[15px] leading-relaxed mb-6">{b.text}</p>
+          <a href={b.href} download className="inline-flex items-center gap-2 bg-gold text-deep-black font-grotesk font-bold text-sm px-7 py-3.5 rounded-full hover:bg-bright-gold transition-colors">↓ {b.label}</a>
+        </div>
+      );
     case "template":
       return <TemplateBlock title={b.title} text={b.text} />;
   }
@@ -136,8 +167,11 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   const a = getArticle(params.slug);
   if (!a) notFound();
   const url = `${BASE}/hu/tudastar/${a.slug}`;
-  const related = relatedArticles(a, 3);
-  const others = ARTICLES.filter((x) => x.slug !== a.slug && !related.includes(x));
+  const cat = categoryOf(a);
+  const [next, ...more] = relatedArticles(a, 4);
+  const cta = CTA_BY_SLUG[a.slug] ?? (cat.id === "ugyfel" ? CTA_WEB : CTA);
+  const h2At = a.body.flatMap((b, i) => (b.t === "h2" ? [i] : []));
+  const midAt = h2At.length > 2 ? h2At[Math.ceil(h2At.length / 2)] : -1; // before the middle heading
   const toc = a.body.flatMap((b) => (b.t === "h2" ? [b.text] : []));
   const schema = [
     {
@@ -168,7 +202,8 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         <div className="max-w-[760px] mx-auto px-6 sm:px-8">
           <nav aria-label="Morzsamenü" className="font-inter text-xs text-text-muted mb-8">
             <Link href="/hu" className="hover:text-gold">Főoldal</Link> <span className="mx-1.5">/</span>
-            <Link href="/hu/tudastar" className="hover:text-gold">Tudástár</Link>
+            <Link href="/hu/tudastar" className="hover:text-gold">Tudástár</Link> <span className="mx-1.5">/</span>
+            <Link href={`/hu/tudastar#${cat.id}`} className="hover:text-gold">{cat.title}</Link>
           </nav>
           <h1 className="font-grotesk font-bold text-[clamp(32px,5vw,54px)] text-cream leading-[1.05] tracking-[-0.02em] mb-6">{a.title}</h1>
           <p className="font-inter text-sm text-text-muted mb-12">
@@ -200,7 +235,17 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             </nav>
           )}
 
-          {a.body.map((b, i) => <BlockView key={i} b={b} />)}
+          {a.body.map((b, i) => (
+            <Fragment key={i}>
+              {i === midAt && (
+                <Link href={cta.href} className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 rounded-2xl border border-gold/30 hover:border-gold bg-gold/[0.05] p-5 md:p-6 mt-14 -mb-4 transition-colors">
+                  <span className="font-inter text-cream/85 text-[15px] leading-relaxed">{cta.mid}</span>
+                  <span className="font-grotesk text-sm font-bold text-gold whitespace-nowrap">{cta.label} →</span>
+                </Link>
+              )}
+              <BlockView b={b} />
+            </Fragment>
+          ))}
 
           <section className="mt-16 pt-10 border-t border-white/[0.06]">
             <h2 id="gyik" className="font-grotesk font-bold text-2xl text-cream tracking-tight mb-6 scroll-mt-28">Gyakori kérdések</h2>
@@ -216,41 +261,48 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             </div>
           </section>
 
-          {related.length > 0 && (
-            <section className="mt-16" aria-labelledby="kapcsolodo">
-              <h2 id="kapcsolodo" className="font-grotesk font-bold text-2xl text-cream tracking-tight mb-6">Kapcsolódó cikkek</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {related.map((r) => (
-                  <Link key={r.slug} href={`/hu/tudastar/${r.slug}`} className="group flex flex-col rounded-2xl border border-white/[0.08] hover:border-gold/50 bg-[#111111] p-5 transition-colors">
-                    <p className="font-grotesk font-semibold text-cream leading-snug group-hover:text-gold transition-colors">{r.title}</p>
-                    <p className="font-inter text-text-muted text-sm leading-relaxed mt-2 line-clamp-3">{r.excerpt}</p>
-                    <span className="font-grotesk text-xs font-bold text-gold mt-auto pt-4">Elolvasom →</span>
+          <section className="mt-16" aria-labelledby="kapcsolodo">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-6">
+              <h2 id="kapcsolodo" className="font-grotesk font-bold text-2xl text-cream tracking-tight">Olvasd el ezt utána</h2>
+              <Link href={`/hu/tudastar#${cat.id}`} className="font-grotesk text-sm font-semibold text-gold/80 hover:text-gold">Mind: {cat.title} →</Link>
+            </div>
+            <Link href={`/hu/tudastar/${next.slug}`} className="group block rounded-3xl border border-gold/35 hover:border-gold bg-gradient-to-br from-gold/[0.13] to-[#14110A] p-6 md:p-8 transition-colors">
+              <p className="font-inter text-xs text-cream/50 mb-3">{next.readMinutes} perc{articleTools(next)[0] ? ` · ${articleTools(next)[0]}` : ""}</p>
+              <p className="font-grotesk font-bold text-xl md:text-2xl text-cream leading-snug tracking-tight group-hover:text-gold transition-colors">{next.title}</p>
+              <p className="font-inter text-cream/65 text-[15px] leading-relaxed mt-3">{next.excerpt}</p>
+              <span className="inline-block font-grotesk text-sm font-bold text-gold mt-5">Elolvasom →</span>
+            </Link>
+            <ul className="mt-3 divide-y divide-white/[0.06]">
+              {more.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/hu/tudastar/${r.slug}`} className="group flex items-center justify-between gap-6 py-4">
+                    <span className="font-grotesk font-semibold text-cream/85 leading-snug group-hover:text-gold transition-colors">{r.title}</span>
+                    <span className="font-inter text-xs text-cream/40 whitespace-nowrap">{r.readMinutes} perc <span className="text-gold" aria-hidden="true">→</span></span>
                   </Link>
-                ))}
-              </div>
-            </section>
-          )}
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <div className="mt-14 rounded-3xl border border-gold/30 bg-[#111111] p-8 text-center">
-            <p className="font-grotesk font-bold text-2xl text-cream mb-3">Nézd meg a saját kiírásodon</p>
-            <p className="font-inter text-text-muted text-sm leading-relaxed mb-6 max-w-md mx-auto">Ingyenes, bizalmas, kötelezettség nélkül. Elég egy hívás vagy egy elküldött részlet.</p>
-            <Link href="/hu/ingyenes-proba" className="inline-flex items-center gap-2 bg-gold text-deep-black font-grotesk font-bold text-sm px-8 py-4 btn-shine hover:bg-bright-gold transition-all duration-300">
-              Ingyenes próba →
+            <p className="font-grotesk font-bold text-2xl text-cream mb-3">{cta.title}</p>
+            <p className="font-inter text-text-muted text-sm leading-relaxed mb-6 max-w-md mx-auto">{cta.text}</p>
+            <Link href={cta.href} className="inline-flex items-center gap-2 bg-gold text-deep-black font-grotesk font-bold text-sm px-8 py-4 btn-shine hover:bg-bright-gold transition-all duration-300">
+              {cta.label} →
             </Link>
           </div>
 
-          {others.length > 0 && (
-            <section className="mt-16">
-              <p className="font-grotesk text-[11px] font-bold uppercase tracking-[0.2em] text-cream/40 mb-5">További cikkek</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {others.map((o) => (
-                  <Link key={o.slug} href={`/hu/tudastar/${o.slug}`} className="block rounded-2xl border border-white/[0.07] hover:border-gold/40 p-5 transition-colors">
-                    <p className="font-grotesk font-semibold text-cream leading-snug">{o.title}</p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
+          <section className="mt-16" aria-labelledby="mas-temak">
+            <h2 id="mas-temak" className="font-grotesk font-bold text-lg text-cream tracking-tight mb-4">Más témák</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {CATEGORIES.filter((c) => c !== cat).map((c) => (
+                <Link key={c.id} href={`/hu/tudastar#${c.id}`} className="group rounded-2xl border border-white/[0.08] hover:border-gold/45 p-5 transition-colors">
+                  <p className="font-grotesk font-semibold text-cream group-hover:text-gold transition-colors">{c.title} <span className="font-inter font-normal text-xs text-cream/40 ml-1">{c.slugs.length} cikk</span></p>
+                  <p className="font-inter text-sm text-text-muted leading-relaxed mt-1.5">{c.desc}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
       </article>
     </>

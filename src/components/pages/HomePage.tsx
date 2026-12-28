@@ -159,13 +159,13 @@ export default function HomePage({ lang }: { lang: Locale }) {
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2 }} className="flex items-center gap-4">
                 <div className="flex -space-x-2">
                   {[
-                    { src: "/images/nmbau-logo.png", alt: "NM Bau" },
-                    { src: "/images/lavotha-logo.jpg", alt: "Lavotha Kert Kft" },
-                    { src: "/images/mimosa-logo.jpg", alt: "Mimosa Gardens" },
-                    { src: "/images/viszcad-logo.png", alt: "ViszCAD" },
+                    { src: "/images/circle-nmbau.png", alt: "NM Bau" },
+                    { src: "/images/circle-viszcad.png", alt: "ViszCAD" },
+                    { src: "/images/circle-tiszaujvaros-transz.png", alt: "Tiszaújváros Transz" },
+                    { src: "/images/circle-aqua-system.png", alt: "Aqua System" },
                   ].map(({ src, alt }) => (
-                    <div key={src} className="w-8 h-8 rounded-full bg-white border-2 border-[#111] overflow-hidden flex-shrink-0">
-                      <Image src={src} alt={alt} width={32} height={32} className="object-contain w-full h-full" priority />
+                    <div key={src} className="w-10 h-10 rounded-full bg-white border-2 border-[#111] overflow-hidden flex-shrink-0">
+                      <Image src={src} alt={alt} width={40} height={40} className="object-contain w-full h-full" priority />
                     </div>
                   ))}
                 </div>

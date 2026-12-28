@@ -44,6 +44,11 @@ import { valtozasok2027 } from "@/content/articles/valtozasok-2027";
 import { oradij2027 } from "@/content/articles/oradij-2027";
 import { evkezdoLista2027 } from "@/content/articles/evkezdo-lista-2027";
 import { wekerlePlusz } from "@/content/articles/wekerle-plusz";
+import { weboldalAiVal } from "@/content/articles/weboldal-ai-val";
+import { aiAsszisztensKivitelezoknek } from "@/content/articles/ai-asszisztens-kivitelezoknek";
+import { aiAsszisztensRosszAr } from "@/content/articles/ai-asszisztens-rossz-ar";
+import { kifogasokAi } from "@/content/articles/kifogasok-ai";
+import { ingyenesArajanlat } from "@/content/articles/ingyenes-arajanlat";
 
 export type Block =
   | { t: "p"; text: string }
@@ -55,9 +60,10 @@ export type Block =
   | { t: "steps"; items: { title: string; text: string }[] } // numbered cards
   | { t: "table"; head: string[]; rows: string[][]; caption?: string }
   | { t: "checklist"; id: string; title: string; items: string[] } // ticks saved in localStorage
-  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" | "egysegar" | "helyiseg" | "fajlnev" | "afa" }
+  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" | "egysegar" | "helyiseg" | "fajlnev" | "afa" | "ajanlat" }
   | { t: "prompts"; items: { title: string; text: string }[] } // copyable AI prompts
   | { t: "note"; title: string; text: string }
+  | { t: "download"; title: string; text: string; href: string; label: string } // file in public/letoltes
   | { t: "template"; title: string; text: string };
 
 export type Article = {
@@ -114,7 +120,55 @@ export const ARTICLES: Article[] = [
   oradij2027,
   evkezdoLista2027,
   wekerlePlusz,
+  weboldalAiVal,
+  aiAsszisztensRosszAr,
+  aiAsszisztensKivitelezoknek,
+  kifogasokAi,
+  ingyenesArajanlat,
 ];
+
+export type Category = { id: string; title: string; desc: string; slugs: string[] };
+
+/** Topics on /hu/tudastar. Every article belongs to exactly one; the check below stops the build otherwise. */
+export const CATEGORIES: Category[] = [
+  {
+    id: "arazas", title: "Árazás és ajánlat", desc: "Mennyit kérj, hogy maradjon is belőle, és hogyan készül egy jó ajánlat.",
+    slugs: ["rezsioradij-kiszamitasa", "arres-vs-haszonkulcs", "egysegar-kalkulacio-lepesrol-lepesre", "oradij-es-ajanlati-arak-2027", "kivitelezoi-arajanlat-tartalma", "arkeres-alvallalkozotol-beszallitotol", "helyszini-felmeres-ellenorzolista", "mennyibe-kerul-egy-ingyenes-arajanlat"],
+  },
+  {
+    id: "ai", title: "AI a kivitelezésben", desc: "Melyik program mire jó, mennyibe kerül, és hol téved.",
+    slugs: ["melyik-ai-kivitelezonek", "ai-adatvedelem-feltoltes", "ai-bevezetese-kivitelezo-cegnel", "ai-megbizhatosag-koltsegvetes-ellenorzes", "ai-programok-kivitelezoknek", "arajanlat-ai-val", "chatgpt-promptok-kivitelezoknek", "terc-vagy-ai-koltsegvetes", "tervolvaso-pontossag-csaladi-haz", "kivitelezok-kifogasai-ai-ellen"],
+  },
+  {
+    id: "terv", title: "Terv, kiírás, költségvetés", desc: "Mit nézz meg, mielőtt árat adsz, és hogyan lesz a tervből mennyiség.",
+    slugs: ["kiiras-ellenorzese-ajanlatadas-elott", "kerdeslevel-ajanlatkeresre", "tervezoi-koltsegvetes-ellenorzese", "arazatlan-koltsegvetes-arazasa", "mennyisegszamitas-tervbol", "tervolvasas-ajanlatadashoz", "egyszeru-bejelentes-terv-arazasa", "pdf-dwg-vagy-ifc", "tervlapok-kuldese-emailben", "terc-etalon-leallas", "elso-epitesi-kozbeszerzes-lepesrol-lepesre"],
+  },
+  {
+    id: "szerzodes", title: "Szerződés, pénz, szabályok", desc: "Kötbér, pótmunka, ÁFA, és ami 2027-ben változik.",
+    slugs: ["kotber-epitesi-szerzodesben", "potmunka-vs-tobbletmunka", "forditott-afa-epitoipar", "muszaki-atadas-atvetel", "valtozasok-2027-kivitelezoknek", "evkezdo-ellenorzolista-kivitelezoknek", "wekerle-plusz-kivitelezoknek"],
+  },
+  {
+    id: "ugyfel", title: "Weboldal és ügyfélszerzés", desc: "Hogy megtaláljanak, válaszolj nekik, és ne tűnjenek el az ajánlat után.",
+    slugs: ["ajanlat-utankovetese", "ai-asszisztens-kivitelezoknek", "ai-asszisztens-rossz-arat-mond", "weboldal-keszitese-ai-val-kivitelezonek"],
+  },
+];
+
+for (const a of ARTICLES) {
+  const n = CATEGORIES.filter((c) => c.slugs.includes(a.slug)).length;
+  if (n !== 1) throw new Error(`Tudástár: "${a.slug}" is in ${n} categories, must be in exactly 1 (CATEGORIES in tudastar.ts)`);
+}
+for (const s of CATEGORIES.flatMap((c) => c.slugs)) {
+  if (!ARTICLES.some((a) => a.slug === s)) throw new Error(`Tudástár: no article with slug "${s}" (CATEGORIES in tudastar.ts)`);
+}
+
+export function categoryOf(a: Article): Category {
+  return CATEGORIES.find((c) => c.slugs.includes(a.slug))!;
+}
+
+/** Articles of a category, newest first (later in ARTICLES = newer on the same day). */
+export function articlesIn(c: Category): Article[] {
+  return ARTICLES.filter((a) => c.slugs.includes(a.slug)).reverse().sort((p, q) => q.published.localeCompare(p.published));
+}
 
 export function getArticle(slug: string): Article | undefined {
   return ARTICLES.find((a) => a.slug === slug);
@@ -134,20 +188,22 @@ function linksTo(a: Article, b: Article): boolean {
 }
 
 /**
- * The n articles most related to `a`: shared keyword stems, plus a bonus when
+ * The n articles most related to `a`: same category first (filled from the others
+ * only if the category is too small), then shared keyword stems, plus a bonus when
  * the two already link to each other. Ties go to the newer article, so fresh
  * articles get linked from older, already-indexed ones.
  */
 export function relatedArticles(a: Article, n = 3): Article[] {
   const mine = stems(a);
+  const cat = categoryOf(a);
   return ARTICLES.filter((x) => x.slug !== a.slug)
     .map((x) => {
       let score = 0;
       stems(x).forEach((s) => { if (mine.has(s)) score += 1; });
       if (linksTo(a, x) || linksTo(x, a)) score += 3;
-      return { x, score };
+      return { x, score, same: cat.slugs.includes(x.slug) ? 1 : 0 };
     })
-    .sort((p, q) => q.score - p.score || q.x.published.localeCompare(p.x.published))
+    .sort((p, q) => q.same - p.same || q.score - p.score || q.x.published.localeCompare(p.x.published))
     .slice(0, n)
     .map((p) => p.x);
 }
@@ -164,13 +220,14 @@ const TOOL_LABELS: Record<string, string> = {
   helyiseg: "Helyiség-kalkulátor",
   fajlnev: "Fájlnév-készítő",
   afa: "Fordított ÁFA eligazító",
+  ajanlat: "Ajánlatköltség-kalkulátor",
 };
 
 /** Short labels of the tools in an article, for the cards on the index. */
 export function articleTools(a: Article): string[] {
   const out: string[] = [];
   for (const b of a.body) {
-    const label = b.t === "tool" ? TOOL_LABELS[b.tool] : b.t === "checklist" ? "Ellenőrzőlista" : b.t === "prompts" ? "Másolható promptok" : b.t === "template" ? "Másolható sablon" : null;
+    const label = b.t === "tool" ? TOOL_LABELS[b.tool] : b.t === "checklist" ? "Ellenőrzőlista" : b.t === "prompts" ? "Másolható promptok" : b.t === "template" ? "Másolható sablon" : b.t === "download" ? "Letölthető Excel" : null;
     if (label && !out.includes(label)) out.push(label);
   }
   return out;

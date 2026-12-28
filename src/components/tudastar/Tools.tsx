@@ -927,3 +927,69 @@ export function AfaCheck() {
     </ToolFrame>
   );
 }
+
+/* ───────────────────────── 12. What do free quotes cost? ───────────────────────── */
+
+export function AjanlatKoltseg() {
+  const [count, setCount] = useState("6");
+  const [hours, setHours] = useState("8");
+  const [rate, setRate] = useState("8 000");
+  const [won, setWon] = useState("25");
+  const [profit, setProfit] = useState("500 000");
+
+  const r = useMemo(() => {
+    const quotes = Math.max(num(count), 0) * 12;
+    const h = Math.max(num(hours), 0);
+    const hourly = Math.max(num(rate), 0);
+    const share = Math.min(Math.max(num(won), 0), 100) / 100;
+    const total = quotes * h;
+    const each = h * hourly;
+    return {
+      total, each, lost: total * (1 - share), money: total * hourly,
+      perJob: share > 0 ? each / share : 0,
+      breakEven: num(profit) > 0 ? (each / num(profit)) * 100 : 0,
+      share: share * 100,
+    };
+  }, [count, hours, rate, won, profit]);
+
+  const n = (v: number) => Math.round(v).toLocaleString("hu-HU");
+  const loses = r.breakEven > 0 && r.share < r.breakEven;
+
+  return (
+    <ToolFrame label="Eszköz · ajánlatköltség-kalkulátor" title="Mennyibe kerülnek neked az ingyenes ajánlatok?">
+      <div className="grid sm:grid-cols-2 gap-4 mb-7">
+        <NumField id="ak-count" label="Ajánlat havonta" v={count} set={setCount} suffix="db" />
+        <NumField id="ak-hours" label="Munkaóra / ajánlat" v={hours} set={setHours} suffix="óra" hint="Telefon, felmérés, út, mennyiség, árazás, levél" />
+        <NumField id="ak-rate" label="Egy órád költsége" v={rate} set={setRate} suffix="Ft" hint="Bér, járulék, rezsi. Haszon nélkül" />
+        <NumField id="ak-won" label="Hány százalékból lesz munka?" v={won} set={setWon} suffix="%" hint="Négyből egy = 25%" />
+        <NumField id="ak-profit" label="Átlagos hasznod egy munkán" v={profit} set={setProfit} suffix="Ft" />
+      </div>
+      <div className="grid sm:grid-cols-3 gap-3">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Ajánlatadás évente</p>
+          <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{n(r.total)} óra</p>
+          <p className="font-inter text-xs text-cream/40 mt-1">kb. {n(r.total / 8)} munkanap</p>
+        </div>
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Ebből elvesztett munkákra</p>
+          <p className="font-grotesk font-bold text-xl text-[#D9675F] tabular-nums">{n(r.lost)} óra</p>
+          <p className="font-inter text-xs text-cream/40 mt-1">kb. {n(r.lost / 8)} munkanap</p>
+        </div>
+        <div className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Éves költség</p>
+          <p className="font-grotesk font-bold text-xl text-gold tabular-nums">{huf(r.money)}</p>
+          <p className="font-inter text-xs text-cream/40 mt-1">{huf(r.each)} / ajánlat</p>
+        </div>
+      </div>
+      <ul className="font-inter text-sm text-cream/70 leading-relaxed space-y-2.5 mt-6">
+        {r.perJob > 0 && <li>→ Minden megnyert munkádra <strong className="text-cream">{huf(r.perJob)}</strong> ajánlatköltség jut. Ennek benne kell lennie az áradban.</li>}
+        {r.breakEven > 0 && (
+          <li>→ Legalább <strong className={loses ? "text-[#D9675F]" : "text-cream"}>{r.breakEven.toLocaleString("hu-HU", { maximumFractionDigits: 1 })}%</strong> nyerési arány kell, hogy az ajánlatadás ne vigye el a hasznot. {loses ? "Most ez alatt vagy: az ajánlatok többe kerülnek, mint amennyi hasznot hoznak." : "Most e fölött vagy."}</li>
+        )}
+        <li>→ Ha minden negyedik kérésre nem adsz teljes ajánlatot: <strong className="text-cream">{n(r.total * 0.25)} óra</strong> szabadul fel évente.</li>
+        <li>→ Ha feleannyi idő alatt készül el egy ajánlat: <strong className="text-cream">{n(r.total * 0.5)} óra</strong>.</li>
+      </ul>
+      <p className="font-inter text-xs text-cream/35 mt-5">A beírt számok példák, nem átlagok: írd át a sajátodra. 12 hónappal és 8 órás munkanappal számol.</p>
+    </ToolFrame>
+  );
+}

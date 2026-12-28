@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
@@ -38,10 +39,9 @@ export default function Footer() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-16">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <div className="mb-5">
-              <span className="font-grotesk font-bold text-2xl tracking-[0.05em] text-gold">LANDSCALE</span>
-              <div className="font-grotesk font-medium text-[10px] tracking-[0.25em] uppercase text-[#666666] mt-0.5">Agency</div>
-            </div>
+            <Link href={localize("/", lang)} className="inline-block mb-5">
+              <Image src="/logo.svg" alt="Landscale Agency" width={168} height={58} className="w-[168px] h-auto" unoptimized />
+            </Link>
             <p className="font-inter text-text-muted text-sm leading-relaxed mb-4">{t.brandTagline}</p>
             <a href={`mailto:${EMAIL}`} className="font-inter text-gold text-sm hover:text-bright-gold transition-colors">{EMAIL}</a>
           </div>
