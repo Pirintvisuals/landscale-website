@@ -98,7 +98,7 @@ Köszönöm!
     { t: "p", text: "Ha egy termékhez nem kapsz papírt, még a beépítés előtt kérdezd meg a felelős műszaki vezetőt." },
 
     { t: "h2", text: "Ha támogatott felújításra készülsz" },
-    { t: "p", text: "A családi házak energetikai felújítási programja a tervek szerint februárban indul. A végleges feltételek még nem jelentek meg, ezért ne ígérj a megrendelőnek támogatást." },
+    { t: "p", text: "A családi házak energetikai felújítási programja a tervek szerint februárban indul. A végleges feltételek még nem jelentek meg, ezért ne ígérj a megrendelőnek támogatást. Ez nem ugyanaz, mint az építésre már elérhető [Wekerle Plusz hitel](/hu/tudastar/wekerle-plusz-kivitelezoknek)." },
     { t: "p", text: "Az [előzetes tájékoztató](https://wekerle.kormany.hu/) szerint ezekre lehet számítani:" },
     { t: "ul", items: [
       "Minden költséget számlával kell igazolni.",

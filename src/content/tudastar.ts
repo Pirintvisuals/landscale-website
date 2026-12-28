@@ -43,6 +43,7 @@ import { pdfDwgIfc } from "@/content/articles/pdf-dwg-ifc";
 import { valtozasok2027 } from "@/content/articles/valtozasok-2027";
 import { oradij2027 } from "@/content/articles/oradij-2027";
 import { evkezdoLista2027 } from "@/content/articles/evkezdo-lista-2027";
+import { wekerlePlusz } from "@/content/articles/wekerle-plusz";
 
 export type Block =
   | { t: "p"; text: string }
@@ -112,6 +113,7 @@ export const ARTICLES: Article[] = [
   valtozasok2027,
   oradij2027,
   evkezdoLista2027,
+  wekerlePlusz,
 ];
 
 export function getArticle(slug: string): Article | undefined {

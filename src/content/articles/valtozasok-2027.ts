@@ -95,7 +95,7 @@ export const valtozasok2027: Article = {
     { t: "p", text: "A gyakorlatban: már az árkérésnél kérd el a nyilatkozatot a kereskedőtől. Mintaszöveget az [évkezdő ellenőrzőlistában](/hu/tudastar/evkezdo-ellenorzolista-kivitelezoknek) találsz." },
 
     { t: "h2", text: "Honnan jöhet munka 2027-ben?" },
-    { t: "p", text: "A [Wekerle Plusz](https://wekerle.kormany.hu/) hitel már elérhető. Családi ház építésére is használható, legfeljebb 50 millió forintig, 3%-os kamattal." },
+    { t: "p", text: "A [Wekerle Plusz](https://wekerle.kormany.hu/) hitel már elérhető. Családi ház építésére is használható, legfeljebb 50 millió forintig, 3%-os kamattal. Hogy ez mit jelent a számláidnál és a fizetési ütemnél, azt [külön cikkben](/hu/tudastar/wekerle-plusz-kivitelezoknek) írtuk le." },
     { t: "p", text: "Az energetikai felújítási program a tervek szerint februárban indul. Az előzetes tájékoztató szerint minden költséget számlával kell igazolni. Vagyis a megrendelőnek tételes, rendes számla kell majd tőled." },
     { t: "p", text: "Az árak közben nőnek. A [KSH szerint](https://www.ksh.hu/gyorstajekoztatok/epi/epi2609.html) 2026 harmadik negyedévében az építőipari termelői árak 5,5%-kal voltak magasabbak, mint egy évvel korábban. A speciális szaképítésben 6,2% volt az emelkedés." },
 
