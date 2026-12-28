@@ -40,6 +40,9 @@ import { tervolvasoPontossag } from "@/content/articles/tervolvaso-pontossag";
 import { arajanlatAiVal } from "@/content/articles/arajanlat-ai-val";
 import { aiProgramok } from "@/content/articles/ai-programok-kivitelezoknek";
 import { pdfDwgIfc } from "@/content/articles/pdf-dwg-ifc";
+import { valtozasok2027 } from "@/content/articles/valtozasok-2027";
+import { oradij2027 } from "@/content/articles/oradij-2027";
+import { evkezdoLista2027 } from "@/content/articles/evkezdo-lista-2027";
 
 export type Block =
   | { t: "p"; text: string }
@@ -106,6 +109,9 @@ export const ARTICLES: Article[] = [
   tervolvasoPontossag,
   aiProgramok,
   pdfDwgIfc,
+  valtozasok2027,
+  oradij2027,
+  evkezdoLista2027,
 ];
 
 export function getArticle(slug: string): Article | undefined {
