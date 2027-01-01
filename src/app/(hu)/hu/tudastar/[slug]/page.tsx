@@ -6,9 +6,9 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ARTICLES, AUTHOR, CATEGORIES, articleTools, categoryOf, getArticle, headingId, relatedArticles, type Block } from "@/content/tudastar";
 import { Rich } from "@/components/tudastar/Rich";
-import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList, TemplateBlock, EgysegarCalc, HelyisegCalc, FajlnevKeszito, AfaCheck, AjanlatKoltseg } from "@/components/tudastar/Tools";
+import { Checklist, LetterBuilder, KotberCalc, QtyCompare, PotmunkaCheck, AiPicker, RezsiCalc, MarginCalc, PromptList, TemplateBlock, EgysegarCalc, HelyisegCalc, FajlnevKeszito, AfaCheck, AjanlatKoltseg, TetoCalc, AcelCalc } from "@/components/tudastar/Tools";
 
-const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker, rezsi: RezsiCalc, margin: MarginCalc, egysegar: EgysegarCalc, helyiseg: HelyisegCalc, fajlnev: FajlnevKeszito, afa: AfaCheck, ajanlat: AjanlatKoltseg } as const;
+const TOOLS = { letter: LetterBuilder, kotber: KotberCalc, qty: QtyCompare, potmunka: PotmunkaCheck, ai: AiPicker, rezsi: RezsiCalc, margin: MarginCalc, egysegar: EgysegarCalc, helyiseg: HelyisegCalc, fajlnev: FajlnevKeszito, afa: AfaCheck, ajanlat: AjanlatKoltseg, teto: TetoCalc, acel: AcelCalc } as const;
 
 const BASE = "https://www.landscale.agency";
 

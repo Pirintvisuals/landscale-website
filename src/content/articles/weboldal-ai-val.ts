@@ -9,7 +9,7 @@ export const weboldalAiVal: Article = {
   excerpt: "Igen, meg tudod csinálni magad. Mennyibe kerül, melyik programot ajánlom és melyiket nem, másolható prompt, és a kötelező adatok.",
   keywords: ["weboldal készítés AI-val", "weboldal kivitelezőknek", "ingyenes weboldal készítés", "weboldal készítés házilag", "AI weboldal készítő", "weboldal ára"],
   published: "2026-12-28",
-  updated: "2026-12-28",
+  updated: "2027-01-01",
   readMinutes: 8,
   tldr: [
     "Igen, egy egyszerű bemutatkozó oldalt egy hétvége alatt össze tudsz rakni AI-val, programozás nélkül.",
@@ -29,6 +29,8 @@ export const weboldalAiVal: Article = {
       ["ChatGPT, Gemini vagy Claude", "Ingyen, vagy kb. 20 $/hó", "Szöveget és kész oldalt is ír, de azt neked kell feltenni egy tárhelyre"],
       [".hu domain", "Az első évben kb. 600–1 200 Ft, utána 3 000–3 700 Ft évente", "A megújítás ára számít, nem az akció"],
     ], caption: "A szolgáltatók oldalain látott árak 2026. december 28-án. A Wix ára éves fizetésnél értendő, a domain ára bruttó, két magyar szolgáltatónál. Változhatnak." },
+
+    { t: "p", text: "Három évre kiszámolva, a rejtett díjakkal együtt itt van: [mennyibe kerül egy AI-val készült weboldal](/hu/tudastar/mennyibe-kerul-egy-ai-weboldal)." },
 
     { t: "h2", text: "Melyiket mennyire ajánlom?" },
     { t: "p", text: "Ez az én véleményem, nem mérés. Weboldalakat készítek, és ezeket az eszközöket ebből a szemszögből nézem: milyen lesz az oldal, amit az ügyfeled meglát." },

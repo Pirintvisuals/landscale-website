@@ -993,3 +993,167 @@ export function AjanlatKoltseg() {
     </ToolFrame>
   );
 }
+
+/* ───────────────────────── 14. Roof area from a floor plan ───────────────────────── */
+
+type RoofKind = "nyereg" | "konty" | "felnyereg";
+const ROOFS: { k: RoofKind; label: string }[] = [
+  { k: "nyereg", label: "Nyeregtető" },
+  { k: "konty", label: "Kontytető" },
+  { k: "felnyereg", label: "Félnyeregtető" },
+];
+
+/** Roof surface = plan area ÷ cos(pitch). Sides are measured from eaves to eaves, overhang included. */
+export function TetoCalc() {
+  const [kind, setKind] = useState<RoofKind>("nyereg");
+  const [len, setLen] = useState("11,20");
+  const [wid, setWid] = useState("8,60");
+  const [over, setOver] = useState("0,80");
+  const [deg, setDeg] = useState("35");
+  const [per, setPer] = useState("9,8");
+  const [loss, setLoss] = useState("5");
+
+  const r = useMemo(() => {
+    const house = [Math.max(num(len), 0), Math.max(num(wid), 0)];
+    const o = Math.max(num(over), 0);
+    const pitch = num(deg);
+    if (!house[0] || !house[1] || pitch < 0 || pitch > 75) return null;
+    // On gable and mono-pitch roofs the direction matters (length = along the ridge); a hip ridge always follows the longer side.
+    const [L, W] = (kind === "konty" ? [Math.max(...house), Math.min(...house)] : house).map((s) => s + 2 * o);
+    const rad = (pitch * Math.PI) / 180;
+    const plan = L * W;
+    const area = plan / Math.cos(rad);
+    const run = kind === "felnyereg" ? W : W / 2;
+    const hip = (W / 2) * Math.sqrt(2 + Math.tan(rad) ** 2);
+    return {
+      plan, area, factor: 1 / Math.cos(rad), rafter: run / Math.cos(rad),
+      ridge: kind === "konty" ? L - W : kind === "nyereg" ? L : 0,
+      hips: kind === "konty" ? 4 * hip : 0,
+      eaves: kind === "konty" ? 2 * (L + W) : kind === "nyereg" ? 2 * L : L,
+      tiles: Math.ceil(area * Math.max(num(per), 0) * (1 + Math.max(num(loss), 0) / 100)),
+    };
+  }, [kind, len, wid, over, deg, per, loss]);
+
+  const f = (n: number, d = 1) => n.toLocaleString("hu-HU", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  return (
+    <ToolFrame label="Eszköz · tetőfelület-kalkulátor" title="Tetőfelület az alaprajzból">
+      <div className="flex flex-wrap gap-2 mb-6">
+        {ROOFS.map((o) => (
+          <button key={o.k} type="button" onClick={() => setKind(o.k)} aria-pressed={kind === o.k}
+            className={`rounded-full px-5 py-2 font-grotesk text-sm font-semibold border transition-colors ${kind === o.k ? "bg-gold text-deep-black border-gold" : "border-white/15 text-cream/70 hover:border-gold/50"}`}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+      <div className="grid sm:grid-cols-2 gap-4 mb-7">
+        <NumField id="tf-len" label="Ház hossza" v={len} set={setLen} suffix="m" hint={kind === "konty" ? "Külső falsíktól falsíkig" : "A gerinccel párhuzamos oldal, falsíktól falsíkig"} />
+        <NumField id="tf-wid" label="Ház szélessége" v={wid} set={setWid} suffix="m" hint={kind === "konty" ? "Külső falsíktól falsíkig" : "Az oromfal felőli oldal"} />
+        <NumField id="tf-over" label="Túlnyúlás oldalanként" v={over} set={setOver} suffix="m" hint="Vízszintesen mérve, mind a négy oldalon ennyivel számol" />
+        <NumField id="tf-deg" label="Hajlásszög" v={deg} set={setDeg} suffix="°" hint="A metszeten találod" />
+        <NumField id="tf-per" label="Cserépszükséglet" v={per} set={setPer} suffix="db/m²" hint="A gyártó táblázatából, a hajlásszögedhez" />
+        <NumField id="tf-loss" label="Vágás, törés, tartalék" v={loss} set={setLoss} suffix="%" />
+      </div>
+      {r ? (
+        <>
+          <div className="grid sm:grid-cols-3 gap-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+              <p className="font-inter text-xs text-cream/50 mb-1.5">Alapterület eresszel</p>
+              <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{f(r.plan)} m²</p>
+              <p className="font-inter text-xs text-cream/40 mt-1">szorzó: {f(r.factor, 3)}</p>
+            </div>
+            <div className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
+              <p className="font-inter text-xs text-cream/50 mb-1.5">Tényleges tetőfelület</p>
+              <p className="font-grotesk font-bold text-xl text-gold tabular-nums">{f(r.area)} m²</p>
+              <p className="font-inter text-xs text-cream/40 mt-1">{f(r.area - r.plan)} m²-rel több az alaprajzinál</p>
+            </div>
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+              <p className="font-inter text-xs text-cream/50 mb-1.5">Alapcserép, tartalékkal</p>
+              <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{f(r.tiles, 0)} db</p>
+            </div>
+          </div>
+          <ul className="font-inter text-sm text-cream/70 leading-relaxed space-y-2.5 mt-6">
+            <li>→ Ferde hossz az eresztől a {kind === "felnyereg" ? "felső élig" : "gerincig"}: <strong className="text-cream">{f(r.rafter, 2)} m</strong></li>
+            {r.ridge > 0 && <li>→ Gerinc: <strong className="text-cream">{f(r.ridge, 2)} fm</strong></li>}
+            {r.hips > 0 && <li>→ Élgerinc, a négy összesen: <strong className="text-cream">{f(r.hips, 2)} fm</strong></li>}
+            <li>→ Eresz, tehát ereszcsatorna: <strong className="text-cream">{f(r.eaves, 2)} fm</strong></li>
+          </ul>
+        </>
+      ) : <p className="font-inter text-sm text-[#D9675F]">Adj meg hosszt, szélességet és 0–75° közötti hajlásszöget.</p>}
+      <p className="font-inter text-xs text-cream/35 mt-5">Téglalap alaprajzra, minden oldalon azonos hajlásszögre. A beírt számok példák. A tetőablakot, kéményt nem vonja le, a szegély-, gerinc- és kúpcserepet nem számolja.</p>
+    </ToolFrame>
+  );
+}
+
+/* ───────────────────────── 15. Reinforcement steel weight ───────────────────────── */
+
+/** Nominal mass in kg/m (7,85 kg/dm³). */
+const BAR_KG: Record<string, number> = { "6": 0.222, "8": 0.395, "10": 0.617, "12": 0.888, "14": 1.21, "16": 1.58, "20": 2.47, "25": 3.85 };
+type Bar = { name: string; d: string; len: string; n: string };
+
+export function AcelCalc() {
+  const [bars, setBars] = useState<Bar[]>([
+    { name: "Hosszvas", d: "12", len: "40", n: "4" },
+    { name: "Kengyel", d: "8", len: "1,50", n: "161" },
+  ]);
+  const [loss, setLoss] = useState("8");
+
+  const r = useMemo(() => {
+    const by: Record<string, { m: number; kg: number }> = {};
+    let kg = 0;
+    for (const b of bars) {
+      const m = Math.max(num(b.len), 0) * Math.max(num(b.n), 0);
+      const w = m * BAR_KG[b.d];
+      by[b.d] = { m: (by[b.d]?.m ?? 0) + m, kg: (by[b.d]?.kg ?? 0) + w };
+      kg += w;
+    }
+    return { by: Object.entries(by).sort((a, b) => Number(a[0]) - Number(b[0])), kg, order: kg * (1 + Math.max(num(loss), 0) / 100) };
+  }, [bars, loss]);
+
+  const f = (n: number) => n.toLocaleString("hu-HU", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const upd = (i: number, k: keyof Bar, v: string) => setBars(bars.map((b, j) => (j === i ? { ...b, [k]: v } : b)));
+
+  return (
+    <ToolFrame label="Eszköz · acélsúly-kalkulátor" title="Betonacél súlya a vaskimutatásból">
+      <div className="space-y-4 sm:space-y-2.5 mb-3">
+        <p className="sm:hidden font-inter text-xs text-cream/50">Soronként: átmérő, egy szál hossza (m), darab</p>
+        <div className="hidden sm:grid grid-cols-[1.4fr_0.8fr_1fr_0.8fr_2rem] gap-2 font-inter text-xs text-cream/50">
+          <span>Megnevezés</span><span>Átmérő</span><span>Egy szál hossza (m)</span><span>Darab</span><span />
+        </div>
+        {bars.map((b, i) => (
+          <div key={i} className="grid grid-cols-[1.2fr_1fr_1fr_2rem] sm:grid-cols-[1.4fr_0.8fr_1fr_0.8fr_2rem] gap-2 items-center">
+            <input aria-label="Megnevezés" className={`${inputCls} col-span-4 sm:col-span-1`} value={b.name} onChange={(e) => upd(i, "name", e.target.value)} />
+            <select aria-label="Átmérő" className={`${inputCls} !px-2.5`} value={b.d} onChange={(e) => upd(i, "d", e.target.value)}>
+              {Object.keys(BAR_KG).map((d) => <option key={d} value={d}>Ø{d}</option>)}
+            </select>
+            <input aria-label="Egy szál hossza méterben" inputMode="decimal" className={inputCls} value={b.len} onChange={(e) => upd(i, "len", e.target.value)} placeholder="m" />
+            <input aria-label="Darab" inputMode="decimal" className={inputCls} value={b.n} onChange={(e) => upd(i, "n", e.target.value)} placeholder="db" />
+            <button type="button" aria-label="Sor törlése" onClick={() => setBars(bars.filter((_, j) => j !== i))} className="w-8 h-8 flex items-center justify-center text-cream/40 hover:text-[#D9675F] transition-colors">
+              <Trash2 size={15} />
+            </button>
+          </div>
+        ))}
+      </div>
+      <button type="button" onClick={() => setBars([...bars, { name: "", d: "10", len: "", n: "1" }])} className="inline-flex items-center gap-1.5 font-grotesk text-xs font-semibold text-gold/80 hover:text-gold mb-7">
+        <Plus size={14} /> Sor hozzáadása
+      </button>
+      <div className="grid sm:grid-cols-2 gap-4 mb-7">
+        <NumField id="ac-loss" label="Ráhagyás a rendeléshez" v={loss} set={setLoss} suffix="%" hint="Vágási hulladék, és a toldás, ha a kimutatásban nincs benne" />
+      </div>
+      <div className="grid sm:grid-cols-2 gap-3">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Számított súly</p>
+          <p className="font-grotesk font-bold text-xl text-cream tabular-nums">{f(r.kg)} kg</p>
+        </div>
+        <div className="rounded-2xl border border-gold/40 bg-gold/[0.06] p-5">
+          <p className="font-inter text-xs text-cream/50 mb-1.5">Rendelendő, ráhagyással</p>
+          <p className="font-grotesk font-bold text-xl text-gold tabular-nums">{f(r.order)} kg</p>
+        </div>
+      </div>
+      <ul className="font-inter text-sm text-cream/70 leading-relaxed space-y-2 mt-6">
+        {r.by.map(([d, v]) => <li key={d}>→ Ø{d}: {f(v.m)} m, <strong className="text-cream">{f(v.kg)} kg</strong></li>)}
+      </ul>
+      <p className="font-inter text-xs text-cream/35 mt-5">Névleges méterenkénti súllyal számol. A beírt számok példák, a vasalást mindig a statikus terve adja meg.</p>
+    </ToolFrame>
+  );
+}

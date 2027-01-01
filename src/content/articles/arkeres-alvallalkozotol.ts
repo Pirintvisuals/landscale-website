@@ -8,7 +8,7 @@ export const arkeres: Article = {
   excerpt: "Három ajánlat, háromféle tartalom, és egyik sem hasonlítható a másikhoz. Mit írj az árkérésbe, hogyan vesd össze a válaszokat, és mire figyelj a legolcsóbbnál.",
   keywords: ["árkérés alvállalkozótól", "ajánlatkérés minta", "árajánlat kérés levél", "alvállalkozói ajánlat összehasonlítása", "beszállítói árajánlat kérés"],
   published: "2026-12-10",
-  updated: "2026-12-10",
+  updated: "2027-01-01",
   readMinutes: 8,
   tldr: [
     "Az ajánlatok azért nem hasonlíthatók össze, mert mindenki mást árazott be. Ezt az árkérés dönti el, nem az ajánlat.",
@@ -87,6 +87,8 @@ Köszönöm,
       ["Vállalja a kötbért és a jótállást?", "", "", ""],
       ["Összehasonlítható összeg (a hiányokkal korrigálva)", "", "", ""],
     ], caption: "Az utolsó sor a lényeg: ha egy ajánlatból kimaradt a szállítás, tedd hozzá a becsült árát, és úgy hasonlítsd össze." },
+
+    { t: "p", text: "Ha fordítva van, és az ügyfeled hasonlít téged máshoz, ehhez adj neki [összehasonlító táblázatot](/hu/tudastar/ket-ajanlat-ugyanarra-a-hazra)." },
 
     { t: "h2", text: "A legolcsóbb ajánlatnál" },
     { t: "checklist", id: "arkeres-legolcsobb", title: "Mielőtt a legolcsóbbat beárazod", items: [

@@ -15,7 +15,7 @@ export const mennyisegszamitas: Article = {
   excerpt: "Padló, fal, lábazat, rétegrend: egy fürdőszobát végigszámolunk a tervből, megmutatjuk, hol szoktak elcsúszni a mennyiségek, és adunk egy helyiség-kalkulátort.",
   keywords: ["mennyiségszámítás tervből", "mennyiségkiírás", "falfelület számítás", "burkolat mennyiség számítás", "alapterület számítás tervből", "mennyiség kimérése tervrajzról"],
   published: "2026-12-09",
-  updated: "2026-12-09",
+  updated: "2027-01-01",
   readMinutes: 9,
   tldr: [
     "Helyiségenként haladj, és minden számot írj le úgy, hogy később visszakereshető legyen, honnan jött.",
@@ -73,6 +73,8 @@ export const mennyisegszamitas: Article = {
     ] },
     { t: "p", text: "A tipikus hiba nem a számolás, hanem a kimaradt réteg: valaki beárazza a burkolatot és az esztrichet, de a padló alatti szigetelés kimarad, mert az egy másik tervlapon, a metszeten szerepelt." },
     { t: "p", text: "Ezért minden helyiségnél vesd össze a rétegrendet a saját tétellistáddal: minden rétegnek legyen tétele." },
+
+    { t: "p", text: "A tetőt ne az alaprajzi négyzetméterrel számold: a hajlásszög és az eresz miatt jóval nagyobb. Kalkulátor hozzá: [tetőfelület számítása alaprajzból](/hu/tudastar/tetofelulet-szamitasa-alaprajzbol)." },
 
     { t: "h2", text: "Hogyan rendezd a számaidat?" },
     { t: "p", text: "A legjobb egy egyszerű táblázat, helyiségenként egy sor. Így a végén minden tétel mennyisége egy oszlop összege, és ha valami változik, csak egy cellát írsz át." },

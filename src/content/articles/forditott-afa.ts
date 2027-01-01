@@ -12,8 +12,8 @@ import type { Article } from "@/content/tudastar";
 export const forditottAfa: Article = {
   slug: "forditott-afa-epitoipar",
   title: "Fordított ÁFA az építőiparban: mikor kell, mikor nem, és mi kerül a számlára",
-  metaTitle: "Fordított ÁFA az építőiparban: mikor alkalmazandó?",
-  description: "Mikor kell fordított ÁFA-val számlázni építési munkánál? A három feltétel a NAV álláspontja szerint, példák, alvállalkozói lánc, és mi kerüljön a számlára.",
+  metaTitle: "Fordított ÁFA építőipar: kell vagy nem? 3 kérdéses teszt",
+  description: "Nem minden építési számla fordított ÁFÁ-s. Válaszolj 3 kérdésre, és kiderül, a tiéd az-e. Példák alvállalkozóval és magánszeméllyel, és mi kerüljön a számlára.",
   excerpt: "Három feltétel, és ha egy is hiányzik, normál ÁFA. Mikor fordított az adózás építési munkánál, mit kérj a megrendelőtől, és mi kerül a számlára.",
   keywords: ["fordított áfa építőipar", "fordított adózás építőipar", "fordított áfa feltételei", "építési szerelési munka fordított áfa", "fordított adózás alvállalkozó", "fordított áfa számla"],
   published: "2026-12-10",

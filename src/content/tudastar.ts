@@ -49,6 +49,11 @@ import { aiAsszisztensKivitelezoknek } from "@/content/articles/ai-asszisztens-k
 import { aiAsszisztensRosszAr } from "@/content/articles/ai-asszisztens-rossz-ar";
 import { kifogasokAi } from "@/content/articles/kifogasok-ai";
 import { ingyenesArajanlat } from "@/content/articles/ingyenes-arajanlat";
+import { tetofelulet } from "@/content/articles/tetofelulet-szamitas";
+import { vasalasiTerv } from "@/content/articles/vasalasi-terv";
+import { kivitelezoiBiztositas } from "@/content/articles/kivitelezoi-biztositas";
+import { ketAjanlat } from "@/content/articles/ket-ajanlat";
+import { aiWeboldalAra } from "@/content/articles/ai-weboldal-ara";
 
 export type Block =
   | { t: "p"; text: string }
@@ -60,7 +65,7 @@ export type Block =
   | { t: "steps"; items: { title: string; text: string }[] } // numbered cards
   | { t: "table"; head: string[]; rows: string[][]; caption?: string }
   | { t: "checklist"; id: string; title: string; items: string[] } // ticks saved in localStorage
-  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" | "egysegar" | "helyiseg" | "fajlnev" | "afa" | "ajanlat" }
+  | { t: "tool"; tool: "letter" | "kotber" | "qty" | "potmunka" | "ai" | "rezsi" | "margin" | "egysegar" | "helyiseg" | "fajlnev" | "afa" | "ajanlat" | "teto" | "acel" }
   | { t: "prompts"; items: { title: string; text: string }[] } // copyable AI prompts
   | { t: "note"; title: string; text: string }
   | { t: "download"; title: string; text: string; href: string; label: string } // file in public/letoltes
@@ -125,6 +130,11 @@ export const ARTICLES: Article[] = [
   aiAsszisztensKivitelezoknek,
   kifogasokAi,
   ingyenesArajanlat,
+  aiWeboldalAra,
+  ketAjanlat,
+  kivitelezoiBiztositas,
+  vasalasiTerv,
+  tetofelulet,
 ];
 
 export type Category = { id: string; title: string; desc: string; slugs: string[] };
@@ -133,7 +143,7 @@ export type Category = { id: string; title: string; desc: string; slugs: string[
 export const CATEGORIES: Category[] = [
   {
     id: "arazas", title: "Árazás és ajánlat", desc: "Mennyit kérj, hogy maradjon is belőle, és hogyan készül egy jó ajánlat.",
-    slugs: ["rezsioradij-kiszamitasa", "arres-vs-haszonkulcs", "egysegar-kalkulacio-lepesrol-lepesre", "oradij-es-ajanlati-arak-2027", "kivitelezoi-arajanlat-tartalma", "arkeres-alvallalkozotol-beszallitotol", "helyszini-felmeres-ellenorzolista", "mennyibe-kerul-egy-ingyenes-arajanlat"],
+    slugs: ["rezsioradij-kiszamitasa", "arres-vs-haszonkulcs", "egysegar-kalkulacio-lepesrol-lepesre", "oradij-es-ajanlati-arak-2027", "kivitelezoi-arajanlat-tartalma", "arkeres-alvallalkozotol-beszallitotol", "helyszini-felmeres-ellenorzolista", "mennyibe-kerul-egy-ingyenes-arajanlat", "ket-ajanlat-ugyanarra-a-hazra"],
   },
   {
     id: "ai", title: "AI a kivitelezésben", desc: "Melyik program mire jó, mennyibe kerül, és hol téved.",
@@ -141,15 +151,15 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "terv", title: "Terv, kiírás, költségvetés", desc: "Mit nézz meg, mielőtt árat adsz, és hogyan lesz a tervből mennyiség.",
-    slugs: ["kiiras-ellenorzese-ajanlatadas-elott", "kerdeslevel-ajanlatkeresre", "tervezoi-koltsegvetes-ellenorzese", "arazatlan-koltsegvetes-arazasa", "mennyisegszamitas-tervbol", "tervolvasas-ajanlatadashoz", "egyszeru-bejelentes-terv-arazasa", "pdf-dwg-vagy-ifc", "tervlapok-kuldese-emailben", "terc-etalon-leallas", "elso-epitesi-kozbeszerzes-lepesrol-lepesre"],
+    slugs: ["kiiras-ellenorzese-ajanlatadas-elott", "kerdeslevel-ajanlatkeresre", "tervezoi-koltsegvetes-ellenorzese", "arazatlan-koltsegvetes-arazasa", "mennyisegszamitas-tervbol", "tervolvasas-ajanlatadashoz", "egyszeru-bejelentes-terv-arazasa", "pdf-dwg-vagy-ifc", "tervlapok-kuldese-emailben", "terc-etalon-leallas", "elso-epitesi-kozbeszerzes-lepesrol-lepesre", "tetofelulet-szamitasa-alaprajzbol", "vasalasi-terv-jelolesei"],
   },
   {
     id: "szerzodes", title: "Szerződés, pénz, szabályok", desc: "Kötbér, pótmunka, ÁFA, és ami 2027-ben változik.",
-    slugs: ["kotber-epitesi-szerzodesben", "potmunka-vs-tobbletmunka", "forditott-afa-epitoipar", "muszaki-atadas-atvetel", "valtozasok-2027-kivitelezoknek", "evkezdo-ellenorzolista-kivitelezoknek", "wekerle-plusz-kivitelezoknek"],
+    slugs: ["kotber-epitesi-szerzodesben", "potmunka-vs-tobbletmunka", "forditott-afa-epitoipar", "muszaki-atadas-atvetel", "valtozasok-2027-kivitelezoknek", "evkezdo-ellenorzolista-kivitelezoknek", "wekerle-plusz-kivitelezoknek", "kivitelezoi-felelossegbiztositas"],
   },
   {
     id: "ugyfel", title: "Weboldal és ügyfélszerzés", desc: "Hogy megtaláljanak, válaszolj nekik, és ne tűnjenek el az ajánlat után.",
-    slugs: ["ajanlat-utankovetese", "ai-asszisztens-kivitelezoknek", "ai-asszisztens-rossz-arat-mond", "weboldal-keszitese-ai-val-kivitelezonek"],
+    slugs: ["ajanlat-utankovetese", "ai-asszisztens-kivitelezoknek", "ai-asszisztens-rossz-arat-mond", "weboldal-keszitese-ai-val-kivitelezonek", "mennyibe-kerul-egy-ai-weboldal"],
   },
 ];
 
@@ -221,6 +231,8 @@ const TOOL_LABELS: Record<string, string> = {
   fajlnev: "Fájlnév-készítő",
   afa: "Fordított ÁFA eligazító",
   ajanlat: "Ajánlatköltség-kalkulátor",
+  teto: "Tetőfelület-kalkulátor",
+  acel: "Acélsúly-kalkulátor",
 };
 
 /** Short labels of the tools in an article, for the cards on the index. */

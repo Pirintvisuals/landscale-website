@@ -8,12 +8,12 @@ import type { Article } from "@/content/tudastar";
 export const tervolvasas: Article = {
   slug: "tervolvasas-ajanlatadashoz",
   title: "Tervolvasás ajánlatadáshoz: mit hol találsz a tervcsomagban, és mit jelentenek a jelölések",
-  metaTitle: "Tervolvasás alapjai: jelölések, rövidítések, tervlapok",
-  description: "Melyik tervlapon mit keress árazás előtt? Alaprajz, metszet, konszignáció, rétegrend, szintkóták, nyílászáró-jelölés, rövidítések, és hol szoktak ellentmondani egymásnak.",
+  metaTitle: "Tervolvasás: jelölések és rövidítések magyarázata",
+  description: "Mit jelent a tervrajzon a ±0,00, a 90/210, a pm vagy az Ø? Jelmagyarázat táblázatban, és hogy melyik tervlapon mit keress, mielőtt árat adsz.",
   excerpt: "Alaprajz, metszet, konszignáció, ±0,00, 90/210, A–A: mit hol találsz egy tervcsomagban, mit jelentenek a jelölések, és hol mond ellent egymásnak két tervlap.",
   keywords: ["tervolvasás", "tervrajz olvasás", "építészeti terv jelölések", "tervjelek", "nyílászáró jelölés 90/210", "szintkóta ±0,00", "parapet magasság"],
   published: "2026-12-10",
-  updated: "2026-12-10",
+  updated: "2027-01-01",
   readMinutes: 8,
   tldr: [
     "Egy tételt ritkán lehet egyetlen tervlapról beárazni: a méret az alaprajzon, a rétegrend a metszeten, a típus a konszignációban van.",
@@ -62,6 +62,8 @@ export const tervolvasas: Article = {
       ["É vagy északi nyíl", "Égtáj", "A homlokzatok elnevezése (északi, déli) ehhez igazodik"],
     ], caption: "A jelölések tervezőnként eltérhetnek. Kétség esetén mindig a tervlap jelmagyarázata és a műszaki leírás az irányadó." },
     { t: "tip", text: "A sraffozás (anyagjelölés) tervezőnként más lehet. Ne fejből értelmezd: nézd meg a jelmagyarázatot." },
+
+    { t: "p", text: "A vasalási lapok jeleit (4Ø12, Ø8/15, B500B) külön cikkben szedtem össze, acélsúly-kalkulátorral: [vasalási terv jelölései](/hu/tudastar/vasalasi-terv-jelolesei)." },
 
     { t: "h2", text: "Hol mond ellent egymásnak két tervlap?" },
     { t: "p", text: "A tervcsomag lapjait sokszor különböző emberek, különböző időpontban készítik. Ahol két lap ugyanazt az adatot tartalmazza, ott lehet eltérés. Ezeket érdemes tudatosan összevetni." },
